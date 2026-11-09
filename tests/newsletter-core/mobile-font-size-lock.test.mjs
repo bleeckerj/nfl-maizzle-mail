@@ -244,14 +244,19 @@ test('dense-discovery layout keeps mobile body copy at the approved readable sca
 });
 
 test('shared ad footer and label retain the preview metadata scale across templates', async () => {
-  const section = { containerStyles: {}, items: [{ label: 'Ad label', sponsor: 'Sponsor',
+  const section = { containerStyles: {}, items: [{ label: 'Ad label', title: 'Ad title', sponsor: 'Sponsor',
+    link: 'https://example.com',
     readMoreLink: 'https://example.com', readMoreText: 'Details' }] };
   const html = await renderNewsletterComponent(DENSE_DISCOVERY_AD_COMPONENT, { section });
   const document = new JSDOM(html).window.document;
   const label = document.querySelector('[data-ad-card-label]');
   const sponsor = document.querySelector('[data-ad-card-sponsor]');
   const footer = sponsor.closest('table');
-  assert.equal(label.style.fontSize, '11.2px');
+  assert.equal(label.style.fontSize, '9px');
+  const title = document.querySelector('[data-ad-card-title]');
+  assert.equal(title.style.fontSize, '9px');
+  assert.equal(title.querySelector('a').style.fontSize, '9px');
+  assert.equal(sponsor.style.fontSize, '9px');
   assert.equal(footer.style.fontSize, '10.4px');
   assert.equal(footer.querySelector('a').textContent, 'Details');
   assert.equal(footer.querySelector('a').style.fontSize, '10.4px');

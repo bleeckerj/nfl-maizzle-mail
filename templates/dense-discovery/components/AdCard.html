@@ -17,7 +17,7 @@
       <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;border-spacing:0;table-layout:fixed;">
         <if condition="item.label && item.renderMode !== 'snapshot'">
           <tr><td style="padding:0 0 6.4px;">
-            <div data-ad-card-label style="font-family:InputMono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.2px !important;line-height:18.144px !important;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:#333333;margin:0;">{{ item.label }}</div>
+            <div data-ad-card-label style="font-family:InputMono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px !important;line-height:13px !important;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:#333333;margin:0;">{{ item.label }}</div>
           </td></tr>
         </if>
         <if condition="item.image">
@@ -40,8 +40,8 @@
         </if>
         <if condition="item.title && item.renderMode !== 'snapshot'">
           <tr><td style="padding:3.2px 0 5.6px;">
-            <h3 data-ad-card-title style="font-family:InputMono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.8px !important;line-height:14.08px !important;font-weight:600;color:#202638;margin:0;">
-              <if condition="item.link"><a href="{{ item.link }}" style="font-size:12.8px !important;line-height:14.08px !important;color:inherit;text-decoration:none;">{{ item.title }}</a></if><if condition="!item.link">{{ item.title }}</if>
+            <h3 data-ad-card-title style="font-family:InputMono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px !important;line-height:13px !important;font-weight:600;color:#202638;margin:0;">
+              <if condition="item.link"><a href="{{ item.link }}" style="font-size:9px !important;line-height:13px !important;color:inherit;text-decoration:none;">{{ item.title }}</a></if><if condition="!item.link">{{ item.title }}</if>
             </h3>
           </td></tr>
         </if>
@@ -54,7 +54,7 @@
           <tr><td style="padding:9.6px 0 0;">
             <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;border-spacing:0;font-family:InputMono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.4px !important;line-height:11.44px !important;color:#202638;">
               <tr>
-                <td valign="bottom" style="padding:0;"><if condition="item.sponsor"><span data-ad-card-sponsor style="font-size:10.4px !important;line-height:11.44px !important;">{{ item.sponsor }}</span></if></td>
+                <td valign="bottom" style="padding:0;"><if condition="item.sponsor"><span data-ad-card-sponsor style="font-size:9px !important;line-height:11px !important;">{{ item.sponsor }}</span></if></td>
                 <td align="right" valign="bottom" style="padding:0;text-align:right;"><if condition="(item.readMoreLink || item.link) && item.readMoreText"><a href="{{ item.readMoreLink || item.link }}" style="font-size:10.4px !important;line-height:11.44px !important;color:inherit;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px dashed #1c1c1c;">{{ item.readMoreText }}</a></if></td>
               </tr>
             </table>
