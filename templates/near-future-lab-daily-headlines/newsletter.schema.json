@@ -867,7 +867,8 @@
                         },
                         "hideAdFooter": {
                           "type": "boolean",
-                          "description": "Hide the sponsor and text link below the image while retaining the image link."
+                          "description": "Hide the sponsor and text link below the image while retaining the image link.",
+                          "examples": [false]
                         },
                         "adRenderMode": {
                           "type": "string",
