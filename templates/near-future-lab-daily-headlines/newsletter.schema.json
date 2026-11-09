@@ -865,6 +865,10 @@
                             "Read more →"
                           ]
                         },
+                        "hideAdFooter": {
+                          "type": "boolean",
+                          "description": "Hide the sponsor and text link below the image while retaining the image link."
+                        },
                         "adRenderMode": {
                           "type": "string",
                           "description": "Use snapshot to embed the canonical hosted ad snapshot for media-only interstitials. Other ads retain the normal hydrated layout when omitted; live Compact Band commerce ads keep their existing presentation.",
@@ -908,6 +912,7 @@
                   ],
                   "itemFields": [
                     "adId",
+                    "hideAdFooter",
                     "adRenderMode",
                     "adSnapshotPreset"
                   ],

@@ -359,6 +359,8 @@ A standalone ad belongs directly in `sections`, aligned with an article group or
   - adId: apple-watch-inframaximal-6502-commerce-01
 ```
 
+Set `hideAdFooter: true` on an ad item to hide the sponsor and text link beneath the image while keeping the image linked. The label above the image remains visible.
+
 Omitting `adRenderMode` uses the ordinary live card. To request a composed snapshot, add `adRenderMode: snapshot` and `adSnapshotPreset: native` beneath the same `- adId:` item, as in the interstitial example. One ad block contains one item. Use separate blocks for several ads.
 
 The inventory is `/Users/julian/Code/nfl-editorial/src/content/ads.json`. Verify the chosen ID there or through the Editorial tools. The build supplies the image, copy, destination, sponsor, and tracking metadata. A missing ID is a build error. Standalone, intro, and article placements all use the shared card. Section titles and optional divider rules sit outside its frame; snapshots retain their composed presentation.

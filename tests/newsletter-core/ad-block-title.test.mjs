@@ -85,3 +85,19 @@ test('schema discovery retains the canonical ad title authoring contract', () =>
   assert.deepEqual(field(JSON.parse(readFileSync(output, 'utf8'))),
     field(JSON.parse(readFileSync(path.join(TEMPLATE_ROOT, 'newsletter.schema.json'), 'utf8'))));
 });
+
+// A placement may hide the text beneath the image without removing its link.
+test('ad footer can be hidden while the image remains linked', async () => {
+  const data = { template: 'near-future-lab-daily-headlines', sections: [{ type: 'ad-block', items: [{ adId: ad.id, hideAdFooter: true }] }] };
+  ad.link = { url: 'https://example.com/sponsor', label: 'Visit sponsor' };
+  writeFileSync(path.join(inventoryDir, 'ads.json'), JSON.stringify([ad]));
+  validateNewsletterDataAgainstSchema(data, 'near-future-lab-daily-headlines', { repoRoot: REPO_ROOT, logger: { log() {} } });
+  hydrateAdBlockSections(data, fixtureRepo, { logger: { log() {} } });
+  const section = { ...data.sections[0], containerStyles: {}, contentStyles: {}, descriptionStyles: {} };
+  const html = await renderNewsletterComponent(path.join(TEMPLATE_ROOT, 'components', 'AdBlock.html'), { section });
+  const document = new JSDOM(html).window.document;
+  assert.equal(document.querySelector('[data-ad-card-sponsor]'), null);
+  assert.equal(JSON.parse(document.querySelector('img').closest('a').getAttribute('href')).href, ad.link.url);
+  assert.doesNotMatch(document.body.textContent, /Visit sponsor/);
+  assert.ok(document.querySelector('[data-ad-card-label]'));
+});

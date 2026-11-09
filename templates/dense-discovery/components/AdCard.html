@@ -50,7 +50,7 @@
             <div data-ad-card-copy style="font-family:Geist,ui-sans-serif,Arial,sans-serif;font-size:14px !important;line-height:21px !important;color:#374151;margin:0;">{{{ item.description }}}</div>
           </td></tr>
         </if>
-        <if condition="item.renderMode !== 'snapshot' && (item.sponsor || ((item.readMoreLink || item.link) && item.readMoreText))">
+        <if condition="item.renderMode !== 'snapshot' && !item.hideAdFooter && (item.sponsor || ((item.readMoreLink || item.link) && item.readMoreText))">
           <tr><td style="padding:9.6px 0 0;">
             <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;border-spacing:0;font-family:InputMono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.4px !important;line-height:11.44px !important;color:#202638;">
               <tr>
