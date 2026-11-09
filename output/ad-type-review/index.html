@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter ad typography comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#171717;font:15px/1.5 Arial,sans-serif}main{max-width:1100px;margin:auto;padding:32px 20px 60px}h1{font-size:24px;margin:0 0 8px}p{margin:0 0 14px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}button{background:#fff;border:1px solid #666;padding:8px 12px;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#111;color:white}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.option h2{font-size:17px;margin:0 0 3px}.sizes{font-size:13px;color:#555;min-height:42px}.newsletter{background:#fff;width:100%;max-width:640px;margin:auto}.card{border:.5px solid #a0a0a0;background:#fafafb;box-shadow:1px 1px 0 #2c2c2c;padding:12px}.daily .card{padding:8px}.label,.title,.sponsor{font-family:InputMono,ui-monospace,SFMono-Regular,Menlo,monospace;color:#202638}.label{font-size:var(--label);line-height:var(--label-line);font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#333;margin:0 0 6.4px}.title{font-size:var(--title);line-height:var(--title-line);font-weight:600;margin:3.2px 0 5.6px}.sponsor{font-size:var(--sponsor);line-height:var(--sponsor-line);margin:9.6px 0 0}.card img{display:block;width:100%;height:auto}.copy{font:14px/21px Arial,sans-serif;color:#374151;margin:8px 0 0}.current{--label:11.2px;--label-line:18.144px;--title:12.8px;--title-line:14.08px;--sponsor:10.4px;--sponsor-line:11.44px}.moderate{--label:10px;--label-line:15px;--title:11.5px;--title-line:14px;--sponsor:9.5px;--sponsor-line:12px}.compact{--label:9px;--label-line:13px;--title:10.5px;--title-line:13px;--sponsor:9px;--sponsor-line:11px}.mobile .grid{grid-template-columns:1fr}.mobile .newsletter{max-width:320px}.mobile .option{max-width:420px}.note{margin-top:24px;font-size:13px;color:#555}@media(max-width:720px){.grid{grid-template-columns:1fr}.option{max-width:640px}}
+</style>
+</head>
+<body><main>
+<h1>Ad typography in newsletters</h1>
+<p>Compare the existing card with two smaller treatments. The ad artwork and copy stay the same in each option.</p>
+<div class="controls" aria-label="Preview settings"><button type="button" data-template="dense" aria-pressed="true">Dense Discovery</button><button type="button" data-template="daily" aria-pressed="false">Daily Headlines</button><button type="button" data-width="desktop" aria-pressed="true">Wide comparison</button><button type="button" data-width="mobile" aria-pressed="false">320 px card</button></div>
+<div class="grid">
+<section class="option current"><h2>Current</h2><p class="sizes">Label 11.2 px · Title 12.8 px · Sponsor 10.4 px</p><div class="newsletter"><article class="card"><div class="label">Sponsored: Estate Sale</div><img src="https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/1e49e7e2-d1df-4e6e-2cd8-25cf5df5eb00/w=900?format=webp" alt="Vintage local language model hardware"><h3 class="title">Vintage, Estate, Heirloom LLMs</h3><p class="copy">Estate lot of local and regional models. Small, medium, languid, loosely coupled.</p><p class="sponsor">Birnbaum Salvage &amp; Reclamation</p></article></div></section>
+<section class="option moderate"><h2>A · Smaller</h2><p class="sizes">Label 10 px · Title 11.5 px · Sponsor 9.5 px</p><div class="newsletter"><article class="card"><div class="label">Sponsored: Estate Sale</div><img src="https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/1e49e7e2-d1df-4e6e-2cd8-25cf5df5eb00/w=900?format=webp" alt="Vintage local language model hardware"><h3 class="title">Vintage, Estate, Heirloom LLMs</h3><p class="copy">Estate lot of local and regional models. Small, medium, languid, loosely coupled.</p><p class="sponsor">Birnbaum Salvage &amp; Reclamation</p></article></div></section>
+<section class="option compact"><h2>B · Smallest</h2><p class="sizes">Label 9 px · Title 10.5 px · Sponsor 9 px</p><div class="newsletter"><article class="card"><div class="label">Sponsored: Estate Sale</div><img src="https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/1e49e7e2-d1df-4e6e-2cd8-25cf5df5eb00/w=900?format=webp" alt="Vintage local language model hardware"><h3 class="title">Vintage, Estate, Heirloom LLMs</h3><p class="copy">Estate lot of local and regional models. Small, medium, languid, loosely coupled.</p><p class="sponsor">Birnbaum Salvage &amp; Reclamation</p></article></div></section>
+</div><p class="note">The current card uses InputMono when available and falls back to a system monospace font. Email clients may substitute fonts.</p>
+</main><script>
+// Buttons switch the card padding and comparison width without changing the ad content.
+for (const button of document.querySelectorAll('button')) button.addEventListener('click', () => {
+  const key = button.dataset.template ? 'template' : 'width';
+  for (const peer of document.querySelectorAll(`button[data-${key}]`)) peer.setAttribute('aria-pressed', String(peer === button));
+  document.body.classList.toggle('daily', document.querySelector('[data-template="daily"]').getAttribute('aria-pressed') === 'true');
+  document.body.classList.toggle('mobile', document.querySelector('[data-width="mobile"]').getAttribute('aria-pressed') === 'true');
+});
+</script></body></html>
