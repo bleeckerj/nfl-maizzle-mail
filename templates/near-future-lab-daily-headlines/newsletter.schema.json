@@ -803,6 +803,18 @@
               },
               {
                 "type": "object",
+                "title": "Visual Dingbat",
+                "description": "A centered, uncropped illustration between newsletter sections.",
+                "properties": {
+                  "type": { "const": "visual_dingbat" },
+                  "image_src": { "type": "string", "format": "uri", "pattern": "^https?://" },
+                  "image_alt": { "type": "string", "minLength": 1, "pattern": "\\S" }
+                },
+                "required": ["type", "image_src", "image_alt"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
                 "title": "Ad Block",
                 "description": "Inventory-backed ad card hydrated from nfl-editorial/src/content/ads.json. All newsletter templates use the shared preview-matched card: 0.5px gray border, 12px inner padding, subtle shadow, and monospaced label. Composed snapshots retain their own chrome. Commerce uses Compact Band: original image, live logo and price, optional rating strip, then sponsor. Supply items[0].adId.",
                 "properties": {
