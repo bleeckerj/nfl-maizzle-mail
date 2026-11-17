@@ -27,6 +27,16 @@ This template renders compact daily-headline emails from a `sections` array. The
 
 Backoffice authoring tools discover the section vocabulary, field shapes, and starter fields directly from `newsletter.schema.json`.
 
+## Visual divider illustrations
+
+Use `visual_dingbat` between sections for a centered illustration. `image_src` is a required HTTP or HTTPS image URL; `image_alt` is required, nonempty descriptive text. The complete image is displayed at 45% of the available width with its natural aspect ratio. The optional `containerStyles` field supports the shared section background settings. In platform exports, the illustration and its alt text remain in the same position as an image block.
+
+```yaml
+- type: visual_dingbat
+  image_src: https://example.com/illustration.png
+  image_alt: A robot dog carrying a computer chip.
+```
+
 ## Footer service icons
 
 Set `footer.socialLinks` to platform arrays using `{ url, title }` entries. Each `url` accepts the tracked-link object with `href`, `label`, and `category`. Supported platforms are `github`, `applepodcasts`, `spotify`, `instagram`, `linkedin`, `youtube`, `discord`, `patreon`, and `substack`; multiple accounts on one platform receive separate icons.

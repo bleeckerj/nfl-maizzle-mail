@@ -807,8 +807,9 @@
                 "description": "A centered, uncropped illustration between newsletter sections.",
                 "properties": {
                   "type": { "const": "visual_dingbat" },
-                  "image_src": { "type": "string", "format": "uri", "pattern": "^https?://" },
-                  "image_alt": { "type": "string", "minLength": 1, "pattern": "\\S" }
+                  "containerStyles": { "$ref": "#/definitions/sectionContainerStyles" },
+                  "image_src": { "type": "string", "format": "uri", "pattern": "^https?://", "examples": ["https://example.com/illustration.png"] },
+                  "image_alt": { "type": "string", "minLength": 1, "pattern": "\\S", "examples": ["A small illustration between newsletter sections"] }
                 },
                 "required": ["type", "image_src", "image_alt"],
                 "additionalProperties": false
