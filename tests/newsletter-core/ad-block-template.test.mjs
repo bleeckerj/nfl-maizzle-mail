@@ -66,6 +66,20 @@ test('AdBlock suppresses label and sponsor when renderMode is snapshot', async (
   assert.equal(card.style.boxShadow, '');
 });
 
+
+// Complete image-only ads keep their link without an extra card around the artwork.
+test('image-only ad with a hidden footer renders without a wrapper border or inset', async () => {
+  const image = 'https://example.com/complete-ad.png';
+  const link = 'https://example.com/book';
+  const html = await renderAdBlock({ items: [{ adId: 'complete-ad', image, link, hideAdFooter: true }] });
+  const card = new JSDOM(html).window.document.querySelector('[data-ad-card]');
+  assert.equal(card.style.borderWidth, '0px');
+  assert.equal(card.style.boxShadow, '');
+  assert.equal(card.querySelector('td').style.padding, '0px');
+  assert.equal(card.querySelector('img').src, image);
+  assert.equal(card.querySelector('img').closest('a').href, link);
+});
+
 test('every ad renderer encloses the Kessler label and full image in the preview frame', async () => {
   const item = {
     adId: 'interstitial-nfl-news-kesller-ablation-all-of-tomorrows-news',

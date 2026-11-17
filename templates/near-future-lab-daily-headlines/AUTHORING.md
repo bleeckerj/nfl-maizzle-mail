@@ -359,7 +359,7 @@ A standalone ad belongs directly in `sections`, aligned with an article group or
   - adId: apple-watch-inframaximal-6502-commerce-01
 ```
 
-Set `hideAdFooter: true` on an ad item to hide the sponsor and text link beneath the image while keeping the image linked. The label above the image remains visible.
+Set `hideAdFooter: true` on an ad item to hide the sponsor and text link beneath the image while keeping the image linked. The label above the image remains visible. When no other card content is present, the complete image displays without an additional border, shadow, or inset.
 
 Omitting `adRenderMode` uses the ordinary live card. To request a composed snapshot, add `adRenderMode: snapshot` and `adSnapshotPreset: native` beneath the same `- adId:` item, as in the interstitial example. One ad block contains one item. Use separate blocks for several ads.
 

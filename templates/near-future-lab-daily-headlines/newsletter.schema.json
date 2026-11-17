@@ -880,7 +880,7 @@
                         },
                         "hideAdFooter": {
                           "type": "boolean",
-                          "description": "Hide the sponsor and text link below the image while retaining the image link.",
+                          "description": "Hide the sponsor and text link below the image while retaining the image link. When the ad has no other card content, display its complete image without an added border, shadow, or inset.",
                           "examples": [false]
                         },
                         "adRenderMode": {
