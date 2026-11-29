@@ -288,6 +288,22 @@ These are the established destinations used for these two entries. Their URL pat
 
 Keep the cover in `image_src` when adding interior images. Body images need `alt`, while the cover uses `image_alt`. A caption is visible copy; alt text describes the image for accessibility. Both article layouts preserve the full supplied image: `feature` places it above the copy; `row` places it beside the copy on desktop and above it on mobile.
 
+## Image captions
+
+Put `image_caption` beside `image_src` and `image_alt` for an article’s lead image, the intro image, or a visual divider. It appears below the image in both `feature` and `row` articles. Keep the image in its current position.
+
+```yaml
+image_src: https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/5b0556fb-138e-4c9e-eb20-c784d3b68c00/w=600?format=webp
+image_alt: Two graphs compare the AI 2027 forecast with measured AI task lengths.
+image_caption: Ramez Naam compares the AI 2027 forecast with results from OpenAI and Google’s internal AI tests.
+```
+
+- For an image inside `body_blocks`, put `caption` beside that block’s `src` and `alt`.
+- For a Short Take, ad card, or speculative job, put `imageCaption` on the item beside `shortTakeId`, `adId`, or `jobRef`. Use `logoCaption` on a job item for its company mark.
+- For masthead artwork, use `logo_caption` or `title_caption`. Legacy masthead and inline ad bars use one `image_caption` for their desktop and mobile ad images.
+
+Captions are optional plain text. Keep alt text in its own field.
+
 ## Primary links and normal follow-up links
 
 | Field | Position | Effect |

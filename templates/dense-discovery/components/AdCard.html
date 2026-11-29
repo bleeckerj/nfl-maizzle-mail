@@ -33,7 +33,8 @@
             <if condition="!((typeof item.image === 'object' && item.image.link) || item.link || item.readMoreLink)">
               <img src="{{ (typeof item.image === 'object' && item.image.src) || item.image }}" alt="{{ (typeof item.image === 'object' && item.image.alt) || item.imageAlt || item.title || 'Advertisement' }}" border="0" width="100%" style="display:block;width:100%;max-width:100%;height:auto;border:0;">
             </if>
-            <if condition="typeof item.image === 'object' && item.image.caption">
+            <if condition="item.imageCaption"><p class="image-caption" style="color:#555;font:14px/20px georgia,serif;margin:8px 0 0">{{ item.imageCaption }}</p></if>
+            <if condition="!item.imageCaption && typeof item.image === 'object' && item.image.caption">
               <p style="margin:8px 0 0;font:12px/16px Arial,sans-serif;color:#495263;">{{{ item.image.caption }}}</p>
             </if>
           </td></tr>

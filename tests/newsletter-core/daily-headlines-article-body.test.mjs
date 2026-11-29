@@ -21,6 +21,16 @@ test('articles accept ordered text/image blocks and retain legacy ledes', () => 
   assert.equal(validate(issue({ lede: '<p>Existing article.</p>' })), true);
 });
 
+test('lead images accept a plain-text caption in row and feature layouts', () => {
+  const lead = { image_src: image.src, image_alt: image.alt };
+  for (const article_layout of ['row', 'feature']) {
+    const article = { ...lead, article_layout };
+    assert.equal(validate(issue(article)), true);
+    assert.equal(validate(issue({ ...article, image_caption: 'A field trial.' })), true);
+    assert.equal(validate(issue({ ...article, image_caption: { text: 'Invalid object' } })), false);
+  }
+});
+
 test('article images require alt text and reject undeclared block fields', () => {
   assert.equal(validate(issue({ body_blocks: [{ type: 'image', src: image.src }] })), false);
   assert.equal(validate(issue({ body_blocks: [{ ...image, crop: true }] })), false);

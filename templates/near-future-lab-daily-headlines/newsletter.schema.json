@@ -524,6 +524,7 @@
                     "$ref": "#/definitions/trackedLink",
                     "description": "Tracked sponsor URL the ad image links to."
                   },
+                  "image_caption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption shared by the desktop and mobile ad artwork." },
                   "ad_src_desktop": {
                     "type": "string",
                     "description": "Desktop ad image src (600px)",
@@ -581,6 +582,7 @@
                       "Image description for accessibility"
                     ]
                   },
+                  "logo_caption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below the publisher logo." },
                   "logo_width": {
                     "type": "number",
                     "description": "Rendered masthead logo width in pixels. Defaults to 190 for a reserved reference-style masthead.",
@@ -602,6 +604,7 @@
                       "Image description for accessibility"
                     ]
                   },
+                  "title_caption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below the title artwork." },
                   "title_width": {
                     "type": "number",
                     "description": "Rendered newsletter title image width in pixels. Defaults to 300.",
@@ -809,7 +812,8 @@
                   "type": { "const": "visual_dingbat" },
                   "containerStyles": { "$ref": "#/definitions/sectionContainerStyles" },
                   "image_src": { "type": "string", "format": "uri", "pattern": "^https?://", "examples": ["https://example.com/illustration.png"] },
-                  "image_alt": { "type": "string", "minLength": 1, "pattern": "\\S", "examples": ["A small illustration between newsletter sections"] }
+                  "image_alt": { "type": "string", "minLength": 1, "pattern": "\\S", "examples": ["A small illustration between newsletter sections"] },
+                  "image_caption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below the divider illustration." }
                 },
                 "required": ["type", "image_src", "image_alt"],
                 "additionalProperties": false
@@ -878,6 +882,7 @@
                             "Read more →"
                           ]
                         },
+                        "imageCaption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional issue-specific caption below the ad image." },
                         "hideAdFooter": {
                           "type": "boolean",
                           "description": "Hide the sponsor and text link below the image while retaining the image link. When the ad has no other card content, display its complete image without an added border, shadow, or inset.",
@@ -928,7 +933,8 @@
                     "adId",
                     "hideAdFooter",
                     "adRenderMode",
-                    "adSnapshotPreset"
+                    "adSnapshotPreset",
+                    "imageCaption"
                   ],
                   "requiredSectionFields": [
                     "type",
@@ -965,6 +971,7 @@
                             "example-short-take-id"
                           ]
                         },
+                        "imageCaption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below the registry image, separate from the Short Take text." },
                         "snapshotImage": {
                           "type": "object",
                           "description": "Legacy snapshot accepted for compatibility; email renders the registry image and text instead.",
@@ -1005,7 +1012,8 @@
                   ],
                   "itemFields": [
                     "shortTakeId",
-                    "snapshotImage"
+                    "snapshotImage",
+                    "imageCaption"
                   ],
                   "requiredSectionFields": [
                     "type",
@@ -1252,6 +1260,8 @@
                             "jobs/example-role"
                           ]
                         },
+                        "imageCaption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below the resolved job image." },
+                        "logoCaption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below the resolved company logo." },
                         "cardStyles": {
                           "$ref": "#/definitions/speculativeJobSurfaceStyles"
                         },
@@ -1454,6 +1464,7 @@
                             "Image description for accessibility"
                           ]
                         },
+                        "image_caption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below this article\u2019s image in both row and feature layouts." },
                         "article_layout": {
                           "type": "string",
                           "enum": [
@@ -1687,6 +1698,7 @@
                     "$ref": "#/definitions/trackedLink",
                     "description": "Tracked sponsor URL the ad images link to."
                   },
+                  "image_caption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption shared by the desktop and mobile ad artwork." },
                   "ad_src_desktop": {
                     "type": "string",
                     "description": "Desktop ad image src (600px)",
@@ -2084,6 +2096,7 @@
     "sections"
   ],
   "definitions": {
+    "visibleImageCaption": { "type": "string", "default": "", "description": "Optional plain-text caption below the image." },
     "moreLink": {
       "type": "object",
       "description": "Normal underlined follow-up text link with visible label and an explicit destination.",
