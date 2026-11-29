@@ -12,7 +12,7 @@
       <if condition="bodyBlock.type === 'ad-block'"><component src="templates/near-future-lab-daily-headlines/components/AdBlock.html" locals='{"adSectionIndex": "{{bodySectionIndex}}", "adArticleIndex": "{{bodyArticleIndex}}", "adBodyBlockIndex": "{{bodyBlockIndex}}"}'></component></if>
       <if condition="bodyBlock.type === 'image'">
         <img src="{{ bodyBlock.src }}" alt="{{ bodyBlock.alt }}" width="600" class="article-image article-body-image" style="display:block;width:100%;max-width:600px;height:auto">
-        <if condition="bodyBlock.caption"><p class="article-body-caption" style="color:#555;font:14px/20px georgia,serif;margin:8px 0 0">{{ bodyBlock.caption }}</p></if>
+        <if condition="bodyBlock.caption"><p class="article-body-caption image-caption" style="color:#333;font:12px/16px Arial,Helvetica,sans-serif;margin:4px 0 0;text-align:left">{{ bodyBlock.caption }}</p></if>
       </if>
     </td></tr>
   </each>

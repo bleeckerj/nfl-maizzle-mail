@@ -43,3 +43,15 @@ test('intro captions accept plain text alongside the image', () => {
   assert.ok(captionStart > imageStart && captionStart < imageEnd, 'Caption must be conditional within the image block');
   assert.ok(template.slice(captionStart, imageEnd).includes('{{ section.image_caption }}'), 'Caption must use escaped interpolation');
 });
+
+// Caption text must stay distinct from the larger mobile body copy.
+test('Daily Headlines captions use the compact image typography at desktop and mobile widths', () => {
+  const template = readFileSync(new URL('newsletter.html', root), 'utf8');
+  const intro = readFileSync(new URL('components/IntroBody.html', root), 'utf8');
+  const article = readFileSync(new URL('components/ArticleBody.html', root), 'utf8');
+  const layout = readFileSync(new URL('layouts/main.html', root), 'utf8');
+  for (const source of [template, intro, article]) {
+    assert.match(source, /class="[^"]*image-caption[^"]*" style="color:#333;font:12px\/16px Arial,Helvetica,sans-serif;margin:4px 0 0;text-align:left/);
+  }
+  assert.match(layout, /\.mob-text p\.image-caption\s*\{\s*font-size: 12px !important;\s*line-height: 16px !important;/);
+});
