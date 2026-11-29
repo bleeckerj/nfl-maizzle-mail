@@ -6546,7 +6546,7 @@
                             }
                           ]
                         },
-                        "description": "Images render at their natural aspect ratio with square corners, preserving the full source image."
+                        "description": "Images fill the text column and display the full source image at its natural aspect ratio with square corners."
                       },
                       "link": {
                         "$ref": "#/definitions/authoredTrackedLink"
@@ -6602,7 +6602,7 @@
                             "additionalProperties": false
                           }
                         ],
-                        "description": "Images render at their natural aspect ratio with square corners, preserving the full source image."
+                        "description": "Images fill the text column and display the full source image at its natural aspect ratio with square corners."
                       },
                       "subtitle": {
                         "type": [
@@ -9095,7 +9095,7 @@
                             }
                           ]
                         },
-                        "description": "Images render at their natural aspect ratio with square corners, preserving the full source image."
+                        "description": "Images fill the text column and display the full source image at its natural aspect ratio with square corners."
                       },
                       "link": {
                         "$ref": "#/definitions/authoredTrackedLink"
@@ -9151,7 +9151,7 @@
                             "additionalProperties": false
                           }
                         ],
-                        "description": "Images render at their natural aspect ratio with square corners, preserving the full source image."
+                        "description": "Images fill the text column and display the full source image at its natural aspect ratio with square corners."
                       },
                       "subtitle": {
                         "type": [

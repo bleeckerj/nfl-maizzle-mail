@@ -53,6 +53,36 @@ for (const type of types) {
   });
 }
 
+test('single-column lead images and image lists span the text column', async () => {
+  const image = { src: 'https://example.com/lead.jpg', alt: 'Lead photo' };
+  const section = {
+    type: 'single-column',
+    title: 'Food futures',
+    items: [
+      { title: 'Lead story', image, description: '<p>Lead copy</p>', link: 'https://example.com/lead' },
+      {
+        title: 'Photo series',
+        images: [image, { src: 'https://example.com/detail.jpg', alt: 'Detail photo', link: 'https://example.com/detail' }],
+        description: '<p>Photo series copy</p>',
+      },
+    ],
+  };
+  const { html } = await render(`<table><tbody>${blockFor(section.type)}</tbody></table>`, {
+    maizzle: { locals: { section, themeColors: {} }, applyTransformers: false }, tailwind: { compiled: '' },
+  });
+  const document = new JSDOM(html).window.document;
+  const images = [...document.querySelectorAll('img')];
+  assert.equal(images.length, 3);
+  for (const photo of images) {
+    const wrapper = photo.closest('div');
+    assert.equal(wrapper.parentElement, photo.closest('td'));
+    assert.equal(wrapper.style.padding, '');
+    assert.equal(photo.style.width, '100%');
+    assert.equal(photo.style.maxWidth, '100%');
+    assert.equal(photo.style.height, 'auto');
+  }
+});
+
 test('item styles reject unsupported keys and invalid values', () => {
   for (const type of types) for (const containerStyles of [{ background: '#ffffff' }, { backgroundColor: 12 }, { padding: [] }]) {
     assert.throws(() => validateNewsletterDataAgainstSchema({ template: 'dense-discovery', sections: [

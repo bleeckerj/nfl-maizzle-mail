@@ -792,7 +792,9 @@ function applyDerivedSchemaOverrides(schema, entryAbsPath) {
       singleColumnItemSchema.properties.containerStyles = structuredClone(itemContainerStyles);
     }
     if (singleColumnItemSchema?.properties?.image && singleColumnItemSchema?.properties?.images) {
+      const description = 'Images fill the text column and display the full source image at its natural aspect ratio with square corners.';
       const singleColumnImageSchema = {
+        description,
         oneOf: [
           { type: 'string' },
           {
@@ -811,6 +813,7 @@ function applyDerivedSchemaOverrides(schema, entryAbsPath) {
 
       singleColumnItemSchema.properties.image = singleColumnImageSchema;
       singleColumnItemSchema.properties.images = {
+        description,
         type: 'array',
         items: singleColumnImageSchema,
       };
