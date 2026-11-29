@@ -5,7 +5,7 @@
 
   Appearance overrides (optional; mirror the share_this section — all honored in
   light mode, overridden by dark-mode flatten):
-  - footer.footerCta.background        — bar background. Default: "#f5f4f0".
+  - footer.footerCta.background        — bar background. Default: "#ffffff".
   - footer.footerCta.text_color        — statement copy color. Default: "#333".
   - footer.footerCta.eyebrow_color     — eyebrow label color. Default: "#555".
   - footer.footerCta.heavy_top_border  — when true, use the heavy 9px black top rule
@@ -14,7 +14,7 @@
   normalization (the resolver rebuilds the object rather than spreading raw input).
 -->
 <if condition="footer.footerCta && (footer.footerCta.enabled || footer.footerCta.eyebrow || footer.footerCta.text || footer.footerCta.primaryAction || footer.footerCta.secondaryAction)">
-  <table border="0" cellpadding="0" cellspacing="0" style="width:100%;border-top:{{ footer.footerCta.heavy_top_border ? '9px' : '1px' }} solid #000;border-bottom:1px solid #dcdcdc;background:{{ footer.footerCta.background || '#f5f4f0' }}" role="presentation" class="mob-text footer-cta{{ darkModePolicy && darkModePolicy.flatten ? ' dm-surface dm-text' : '' }}" data-content-slot="footer_cta">
+  <table border="0" cellpadding="0" cellspacing="0" style="width:100%;border-top:{{ footer.footerCta.heavy_top_border ? '9px' : '1px' }} solid #000;border-bottom:1px solid #dcdcdc;background:{{ footer.footerCta.background || '#ffffff' }}" role="presentation" class="mob-text footer-cta{{ darkModePolicy && darkModePolicy.flatten ? ' dm-surface dm-text' : '' }}" data-content-slot="footer_cta">
     <tbody>
       <tr>
         <td style="padding:18px 20px 0 20px">

@@ -58,6 +58,15 @@
       "type": "object",
       "description": "Email footer settings. socialLinks uses the shared Icons8 strip above the email_footer address; omit it to use section.social_links text links.",
       "properties": {
+        "footerCta": {
+          "type": "object",
+          "description": "Commissions callout above the footer. Uses the shared newsletter preset unless the issue supplies overrides.",
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "variant": { "type": ["string", "null"], "default": "default" }
+          },
+          "additionalProperties": true
+        },
         "socialLinks": {
           "type": "object",
           "description": "Platform account lists rendered with the shared 24-pixel Icons8 icons. Backoffice supplies the established accounts for public issues and preserves authored overrides.",
@@ -1785,7 +1794,7 @@
                   },
                   "online_url": {
                     "type": "string",
-                    "description": "Canonical public issue URL (plain string, not a tracked-link object) for the 'Open online' button and the default email body. Use the issue's archive URL, e.g. https://nearfuturelaboratory.com/newsletters/<year>/<issueId>. The build auto-stamps data-link tracking when it matches that archive pattern.",
+                    "description": "Optional public issue URL override for the Open online button and forward email. When omitted, the public build uses the masthead’s View Online destination or the canonical archive URL.",
                     "examples": [
                       "https://nearfuturelaboratory.com"
                     ]

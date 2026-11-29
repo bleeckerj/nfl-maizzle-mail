@@ -6,6 +6,7 @@ import {
   buildViewOnlineTrackedLink,
   buildViewOnlineUrl,
   injectDailyHeadlinesShareEmailHrefs,
+  injectDailyHeadlinesShareSection,
   injectViewOnlineLink,
   warnIfMissingViewOnlineLink,
 } from '../../lib/newsletter-core/view-online-link.mjs';
@@ -56,6 +57,43 @@ test('injectDailyHeadlinesShareEmailHrefs supplies the default and preserves an 
     'mailto:?subject=Near%20Future%20Laboratory%20Daily%20Headlines&body=Thought%20you%27d%20like%20this%3A%20https%3A%2F%2Fnearfuturelaboratory.com%2Fnewsletters%2F2026%2Fnfl-dh-w33-y26',
   );
   assert.equal(newsletterData.sections[1].email_href, 'mailto:?subject=Custom');
+});
+
+test('Daily Headlines adds one share callout before the footer using the masthead destination', () => {
+  const online_url = 'https://nearfuturelaboratory.com/newsletters/2026/nfl-dh-w23-y26';
+  const issue = {
+    template: 'near-future-lab-daily-headlines',
+    sections: [{ type: 'newsletter_masthead', viewOnlineLink: { href: online_url } }, { type: 'email_footer' }],
+  };
+  injectDailyHeadlinesShareSection(issue);
+  injectDailyHeadlinesShareSection(issue);
+  injectDailyHeadlinesShareEmailHrefs(issue);
+  assert.deepEqual(issue.sections.map(section => section.type), ['newsletter_masthead', 'share_this', 'email_footer']);
+  assert.deepEqual(issue.sections[1], { type: 'share_this', online_url, email_href: buildDailyHeadlinesShareEmailHref(online_url) });
+});
+
+test('Daily Headlines fills a placed share block and skips automatic callouts in campaigns', () => {
+  const issue = {
+    template: 'near-future-lab-daily-headlines',
+    issueId: 'nfl-dh-w23-y26',
+    sections: [{ type: 'email_footer' }],
+  };
+  injectDailyHeadlinesShareSection(issue, { publicationMode: 'campaign' });
+  assert.deepEqual(issue.sections, [{ type: 'email_footer' }]);
+
+  const share = { type: 'share_this', statement: 'Send this on.', email_href: 'mailto:?subject=Custom' };
+  issue.sections.unshift(share, { type: 'intro_statement' });
+  injectDailyHeadlinesShareSection(issue);
+  injectDailyHeadlinesShareEmailHrefs(issue);
+  assert.equal(issue.sections.length, 3);
+  assert.equal(issue.sections[0], share);
+  assert.equal(share.statement, 'Send this on.');
+  assert.equal(share.email_href, 'mailto:?subject=Custom');
+  assert.equal(share.online_url, buildViewOnlineUrl(issue.issueId));
+
+  share.online_url = 'https://example.com/archived-issue';
+  injectDailyHeadlinesShareSection(issue);
+  assert.equal(share.online_url, 'https://example.com/archived-issue');
 });
 
 test('injectViewOnlineLink fills dense-discovery intro link from output name', () => {

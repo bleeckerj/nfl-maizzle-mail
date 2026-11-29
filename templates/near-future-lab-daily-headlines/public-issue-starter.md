@@ -5,6 +5,10 @@ preheader: Short inbox preview text
 ogImage: 'https://fpoimg.com/800x600?text=Og%20image&bg_color=e6e6e6&text_color=4FAAAA'
 ogImageAltText: Open graph preview image for this newsletter
 sectionStylesFile: templates/near-future-lab-daily-headlines/section-styles.json
+footer:
+  footerCta:
+    enabled: true
+    variant: default
 sections:
   - type: newsletter_masthead
     logoLink:
@@ -74,8 +78,7 @@ sections:
             category: editorial
 
   - type: share_this
-    online_url: https://nearfuturelaboratory.com/newsletters/2026/example
-    # The canonical build derives the percent-encoded email_href from online_url.
+    # The build fills the issue URL and the Forward by email link.
 
   - type: email_footer
     paragraphs:

@@ -398,6 +398,12 @@ The build reads `/Users/julian/Code/nfl-editorial/src/content/jobs/<jobRef>.mdx`
 
 Markdown builds, JSON builds, and normalized exports resolve bare job references. Missing or draft jobs, unavailable registered destinations, and incomplete cards block output. The renderer and Maizzle test sender reject empty or literal `undefined` job titles or destinations. Do not work around a missing lookup by filling guessed job links into the newsletter.
 
+## Sharing and commissions
+
+A public issue with an `email_footer` gets a **Share this issue** callout above the footer. It offers **Forward by email** and **Open online** using the issue’s View Online destination. Add a `share_this` section to place it yourself or customize its copy and links.
+
+The footer also includes the shared **Commissions, Collaborations, Integrated Roles** callout with **Let’s Talk** and **See How I Work**. The starter enables the default preset. Set `footer.footerCta.enabled: false` to omit it for an individual issue.
+
 ## Operator commands
 
 Run these commands from `/Users/julian/Code/nfl-backoffice`. The examples use the existing w43 issue; substitute the intended issue ID for another newsletter. A command printed here is an instruction example; it does not itself authorize sending or deployment.
