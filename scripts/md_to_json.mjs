@@ -3,7 +3,6 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import { STRATEGIC_SIGNALS_TEMPLATE } from '../lib/newsletter-core/strategic-signals-data.mjs';
 
 /**
  * Converts Markdown frontmatter to JSON for Maizzle templates
@@ -109,8 +108,7 @@ function convertMarkdownToJson(inputPath, outputPath = 'data/newsletter.json', t
     const newsletterData = {
       $schema: fs.existsSync(`templates/${selectedTemplate}/schema.json`) ? schemaPath : "../newsletter.schema.json",
       template: selectedTemplate,
-      // Signals requires an authored subject. Preserve absence for validation.
-      title: selectedTemplate === STRATEGIC_SIGNALS_TEMPLATE ? frontmatter.title : frontmatter.title || "Newsletter"
+      title: frontmatter.title || "Newsletter"
     };
 
     // Add template-specific data structure

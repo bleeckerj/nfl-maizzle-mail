@@ -1190,6 +1190,11 @@ async function buildNewsletter() {
     }
 
     const sourceFrontmatter = isMarkdown ? (matter(sourceTextForWarnings).data || {}) : sourceNewsletterData;
+    // Signals requires the authored subject, including when it is missing or
+    // blank. Other templates retain the standalone converter's title fallback.
+    if (isMarkdown && templateName === STRATEGIC_SIGNALS_TEMPLATE) {
+      sourceNewsletterData.title = sourceFrontmatter.title;
+    }
     const effectivePublicationMode = requestedPublicationMode || sourceFrontmatter.publicationMode || 'public-issue';
     if (!['public-issue', 'campaign'].includes(effectivePublicationMode)) {
       throw new Error(
