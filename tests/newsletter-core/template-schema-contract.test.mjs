@@ -25,6 +25,7 @@ const sectionTypes = [
   'section_more_link',
   'inline_ad_block',
   'tracking_pixel_row',
+  'visual_dingbat',
   'share_this',
   'inline_cta',
   'email_footer',

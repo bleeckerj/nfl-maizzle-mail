@@ -129,11 +129,11 @@ sections:
 ---
 ```
 
-Use the issue's actual metadata and an approved hosted image. `ogImage` supplies public preview metadata; `socialCard.backgroundImage` supplies the social-card background. For the visible lead image, set `intro_statement.image_src` and `image_alt`; its optional visible caption uses `image_caption`.
+Use the issue's actual metadata and an approved hosted image. `ogImage` supplies public preview metadata; `socialCard.backgroundImage` supplies the social-card background. For the visible lead image, use either form in [Image captions](#image-captions).
 
 ## Intro with text, an image, and an ad
 
-Keep a lead image in `image_src`, with accessibility text in `image_alt` and an optional visible `image_caption`. Additional images use `type: image`, `src`, `alt`, and optional `caption` inside `body_blocks`. The two caption field names belong to different levels.
+Set the intro lead image on the `intro_statement` section. To insert an image between paragraphs, add an entry with `type: image` to `body_blocks`.
 
 ```yaml
 - type: intro_statement
@@ -286,11 +286,11 @@ Every article has its own cover and destination. The interior photograph belongs
 
 These are the established destinations used for these two entries. Their URL paths preserve the library titles; keep the verified destination when the newsletter uses another title. For a different book, verify its actual library URL before replacing the link.
 
-Keep the cover in `image_src` when adding interior images. Body images need `alt`, while the cover uses `image_alt`. A caption is visible copy; alt text describes the image for accessibility. Both article layouts preserve the full supplied image: `feature` places it above the copy; `row` places it beside the copy on desktop and above it on mobile.
+Keep the cover on the article when adding images inside `body_blocks`. The `feature` layout places the full cover above the copy. The `row` layout places it beside the copy on desktop and above it on mobile.
 
 ## Image captions
 
-Put `image_caption` beside `image_src` and `image_alt` for an article’s lead image, the intro image, or a visual divider. It appears below the image in both `feature` and `row` articles. Keep the image in its current position.
+Use either form for an article’s lead image, the intro image, or a visual divider. Pick one form per image. The caption appears below the image.
 
 ```yaml
 image_src: https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/5b0556fb-138e-4c9e-eb20-c784d3b68c00/w=600?format=webp
@@ -298,7 +298,14 @@ image_alt: Two graphs compare the AI 2027 forecast with measured AI task lengths
 image_caption: Ramez Naam compares the AI 2027 forecast with results from OpenAI and Google’s internal AI tests.
 ```
 
-- For an image inside `body_blocks`, put `caption` beside that block’s `src` and `alt`.
+```yaml
+image:
+  src: https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/5b0556fb-138e-4c9e-eb20-c784d3b68c00/w=600?format=webp
+  alt: Two graphs compare the AI 2027 forecast with measured AI task lengths.
+  caption: Ramez Naam compares the AI 2027 forecast with results from OpenAI and Google’s internal AI tests.
+```
+
+- An entry with `type: image` inside `body_blocks` accepts either form above or the existing `src`, `alt`, and optional `caption` fields directly on the entry.
 - For a Short Take, ad card, or speculative job, put `imageCaption` on the item beside `shortTakeId`, `adId`, or `jobRef`. Use `logoCaption` on a job item for its company mark.
 - For masthead artwork, use `logo_caption` or `title_caption`. Legacy masthead and inline ad bars use one `image_caption` for their desktop and mobile ad images.
 
@@ -490,7 +497,7 @@ Build receipts live under `/Users/julian/Code/nfl-backoffice/output/newsletter-b
 | The ad appears twice | A nested placement plus its old standalone placement | Remove the old placement when moving the ad. |
 | YAML duplicate `link` key | Indentation of `more_link.link` | Nest the follow-up's destination beneath its own `more_link`. |
 | A book loses its review destination | The article's `link` and `more_link.link` | Preserve both intended destinations when adding images or splitting the body. |
-| A body image or caption disappears | `image_src`/`image_alt` versus body `src`/`alt`/`caption` | Use the field names owned by that image level. Keep images out of prose HTML. |
+| A body image or caption disappears | Missing `type: image` or fields from more than one image form | Use `type: image` and one of the forms in [Image captions](#image-captions). |
 | An unknown ad or job reference fails | Current inventory or canonical job plus active publication registry | Use the verified ID; repair the source/publication lookup rather than guessing a URL. |
 | Job title or link is `undefined` in a received message | Which HTML was sent and whether its canonical build is current | Rebuild through the canonical path. The maintained renderer and test sender reject incomplete job cards. |
 | `Source Markdown changed during this build` | Edits saved while rendering | Finish the intended edits and rebuild. Preserve the newer source. |

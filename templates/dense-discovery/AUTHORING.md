@@ -49,6 +49,25 @@ Here `Hello` replaces the inventory label, such as `Advertisement`. The section'
 to `null` to use `items[].label` or the inventory label. Set it to `""` to hide
 the heading above the image.
 
+## Editorial images
+
+Use either form for a single image in the intro or on an editorial item that accepts an image. Pick one form per image. The caption is optional, and alt text describes the image for accessibility.
+
+```yaml
+image:
+  src: https://example.com/chart.jpg
+  alt: A line chart with two series
+  caption: The two forecasts diverge in 2027.
+```
+
+```yaml
+image_src: https://example.com/chart.jpg
+image_alt: A line chart with two series
+image_caption: The two forecasts diverge in 2027.
+```
+
+URL-only `image` fields and `images` galleries still work wherever the section supports them.
+
 ## Jobs dispatch lists
 
 For `adjacency-job-posting`, write each list once under `lists[].items`:

@@ -635,10 +635,12 @@
                 "additionalProperties": true
               },
               {
+                "not": { "$ref": "#/definitions/mixedEditorialImageFields" },
                 "type": "object",
                 "title": "Intro Statement",
                 "description": "A short introductory editor's note or framing statement rendered below the masthead and before article groups.",
                 "properties": {
+                  "image": {"$ref": "#/definitions/editorialImageWithAlt", "x-nfl-starter-omit": true},
                   "type": {
                     "const": "intro_statement"
                   },
@@ -704,8 +706,21 @@
                           "additionalProperties": false
                         },
                         {
+                          "anyOf": [ { "required": ["src", "alt"] }, { "required": ["image_src", "image_alt"] }, { "required": ["image"] } ],
+                          "not": { "anyOf": [
+                            { "$ref": "#/definitions/mixedEditorialImageFields" },
+                            { "allOf": [
+                              { "anyOf": [ { "required": ["src"] }, { "required": ["alt"] }, { "required": ["caption"] } ] },
+                              { "anyOf": [ { "required": ["image"] }, { "required": ["image_src"] }, { "required": ["image_alt"] }, { "required": ["image_caption"] } ] }
+                            ] }
+                          ] },
+                          "x-nfl-starter-required": ["src", "alt"],
                           "type": "object",
                           "properties": {
+                            "image": {"$ref": "#/definitions/editorialImageWithAlt", "x-nfl-starter-omit": true},
+                            "image_src": {"$ref": "#/definitions/editorialImageSource", "x-nfl-starter-omit": true},
+                            "image_alt": {"$ref": "#/definitions/editorialImageAlt", "x-nfl-starter-omit": true},
+                            "image_caption": {"$ref": "#/definitions/visibleImageCaption", "x-nfl-starter-omit": true},
                             "type": {
                               "const": "image"
                             },
@@ -732,15 +747,11 @@
                               ]
                             }
                           },
-                          "required": [
-                            "type",
-                            "src",
-                            "alt"
-                          ],
+                          "required": ["type"],
                           "additionalProperties": false
                         },
                         {
-                          "$ref": "#/properties/sections/items/allOf/1/oneOf/3"
+                          "$ref": "#/properties/sections/items/allOf/1/oneOf/4"
                         }
                       ]
                     },
@@ -814,17 +825,21 @@
                 "additionalProperties": true
               },
               {
+                "anyOf": [ { "required": ["image_src", "image_alt"] }, { "required": ["image"] } ],
+                "x-nfl-starter-required": ["image_src", "image_alt"],
+                "not": { "$ref": "#/definitions/mixedEditorialImageFields" },
                 "type": "object",
                 "title": "Visual Dingbat",
                 "description": "A centered, uncropped illustration between newsletter sections.",
                 "properties": {
+                  "image": {"$ref": "#/definitions/editorialImageWithAlt", "x-nfl-starter-omit": true},
                   "type": { "const": "visual_dingbat" },
                   "containerStyles": { "$ref": "#/definitions/sectionContainerStyles" },
                   "image_src": { "type": "string", "format": "uri", "pattern": "^https?://", "examples": ["https://example.com/illustration.png"] },
                   "image_alt": { "type": "string", "minLength": 1, "pattern": "\\S", "examples": ["A small illustration between newsletter sections"] },
                   "image_caption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below the divider illustration." }
                 },
-                "required": ["type", "image_src", "image_alt"],
+                "required": ["type"],
                 "additionalProperties": false
               },
               {
@@ -1446,8 +1461,10 @@
                     "type": "array",
                     "description": "Structured article rows rendered with the Near Future Laboratory Daily Headlines table layout and inline font styles.",
                     "items": {
+                      "not": { "$ref": "#/definitions/mixedEditorialImageFields" },
                       "type": "object",
                       "properties": {
+                        "image": {"$ref": "#/definitions/editorialImage", "x-nfl-starter-omit": true},
                         "href": {
                           "type": "string",
                           "description": "Optional legacy article URL. Prefer link for new content. Omit both href and link for a non-interactive article card.",
@@ -1549,8 +1566,21 @@
                                 "additionalProperties": false
                               },
                               {
+                                "anyOf": [ { "required": ["src", "alt"] }, { "required": ["image_src", "image_alt"] }, { "required": ["image"] } ],
+                                "not": { "anyOf": [
+                                  { "$ref": "#/definitions/mixedEditorialImageFields" },
+                                  { "allOf": [
+                                    { "anyOf": [ { "required": ["src"] }, { "required": ["alt"] }, { "required": ["caption"] } ] },
+                                    { "anyOf": [ { "required": ["image"] }, { "required": ["image_src"] }, { "required": ["image_alt"] }, { "required": ["image_caption"] } ] }
+                                  ] }
+                                ] },
+                                "x-nfl-starter-required": ["src", "alt"],
                                 "type": "object",
                                 "properties": {
+                                  "image": {"$ref": "#/definitions/editorialImageWithAlt", "x-nfl-starter-omit": true},
+                                  "image_src": {"$ref": "#/definitions/editorialImageSource", "x-nfl-starter-omit": true},
+                                  "image_alt": {"$ref": "#/definitions/editorialImageAlt", "x-nfl-starter-omit": true},
+                                  "image_caption": {"$ref": "#/definitions/visibleImageCaption", "x-nfl-starter-omit": true},
                                   "type": {
                                     "const": "image"
                                   },
@@ -1576,15 +1606,11 @@
                                     ]
                                   }
                                 },
-                                "required": [
-                                  "type",
-                                  "src",
-                                  "alt"
-                                ],
+                                "required": ["type"],
                                 "additionalProperties": false
                               },
                               {
-                                "$ref": "#/properties/sections/items/allOf/1/oneOf/3"
+                                "$ref": "#/properties/sections/items/allOf/1/oneOf/4"
                               }
                             ]
                           },
@@ -2105,6 +2131,26 @@
     "sections"
   ],
   "definitions": {
+    "editorialImage": {
+      "type": "object",
+      "properties": {
+        "src": { "$ref": "#/definitions/editorialImageSource" },
+        "alt": { "type": "string" },
+        "caption": { "$ref": "#/definitions/visibleImageCaption" }
+      },
+      "required": ["src"],
+      "additionalProperties": false
+    },
+    "editorialImageWithAlt": {
+      "allOf": [ { "$ref": "#/definitions/editorialImage" },
+        { "required": ["alt"], "properties": { "alt": { "$ref": "#/definitions/editorialImageAlt" } } } ]
+    },
+    "editorialImageSource": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "editorialImageAlt": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "mixedEditorialImageFields": {
+      "required": ["image"],
+      "anyOf": [ { "required": ["image_src"] }, { "required": ["image_alt"] }, { "required": ["image_caption"] } ]
+    },
     "visibleImageCaption": { "type": "string", "default": "", "description": "Optional plain-text caption below the image." },
     "moreLink": {
       "type": "object",

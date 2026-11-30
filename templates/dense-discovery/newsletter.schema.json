@@ -716,8 +716,12 @@
       "additionalProperties": false
     },
     "intro": {
+      "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
       "type": "object",
       "properties": {
+        "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+        "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+        "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
         "quote": {
           "type": [
             "string",
@@ -3472,8 +3476,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "sourceRef": {
                         "type": [
                           "string",
@@ -3696,8 +3704,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "image": {
                         "$ref": "#/definitions/sourceImage"
                       },
@@ -3809,8 +3821,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "title": {
                         "type": [
                           "string",
@@ -3983,8 +3999,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "image": {
                         "$ref": "#/definitions/sourceImage"
                       },
@@ -4238,8 +4258,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "image": {
                         "$ref": "#/definitions/sourceImage"
                       },
@@ -4430,8 +4454,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "images": {
                         "type": "array",
                         "items": {
@@ -4934,8 +4962,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "image": {
                         "$ref": "#/definitions/sourceImage"
                       },
@@ -5119,8 +5151,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "title": {
                         "type": [
                           "string",
@@ -5342,8 +5378,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "tags": {
                         "type": [
                           "string",
@@ -5569,8 +5609,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "title": {
                         "type": [
                           "string",
@@ -5870,8 +5914,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "containerStyles": {
                         "type": [
                           "object",
@@ -6166,8 +6214,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "title": {
                         "type": [
                           "string",
@@ -6340,8 +6392,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "image": {
                         "$ref": "#/definitions/sourceImage"
                       },
@@ -6502,8 +6558,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "images": {
                         "type": "array",
                         "items": {
@@ -8787,8 +8847,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "tags": {
                         "type": [
                           "string",
@@ -9051,8 +9115,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "images": {
                         "type": "array",
                         "items": {
@@ -9409,8 +9477,12 @@
                 "items": {
                   "type": "array",
                   "items": {
+                    "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
                     "type": "object",
                     "properties": {
+                      "image_src": { "$ref": "#/definitions/flatEditorialImageUrl" },
+                      "image_alt": { "$ref": "#/definitions/flatEditorialImageAlt" },
+                      "image_caption": { "$ref": "#/definitions/flatEditorialImageCaption" },
                       "title": {
                         "type": [
                           "string",
@@ -10086,6 +10158,13 @@
     }
   },
   "definitions": {
+    "flatEditorialImageUrl": { "type": "string", "minLength": 1, "description": "Hosted image URL as an alternative to image.src.", "x-nfl-starter-omit": true },
+    "flatEditorialImageAlt": { "type": "string", "description": "Accessibility text for image_src.", "x-nfl-starter-omit": true },
+    "flatEditorialImageCaption": { "type": "string", "description": "Optional visible caption for image_src.", "x-nfl-starter-omit": true },
+    "flatEditorialImageRules": {
+      "dependencies": { "image_alt": ["image_src"], "image_caption": ["image_src"] },
+      "not": { "anyOf": [ { "required": ["image_src", "image"] }, { "required": ["image_src", "images"] } ] }
+    },
     "speculativeJobSurfaceStyles": {
       "type": [
         "object",

@@ -22,7 +22,7 @@ import yaml from 'js-yaml';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import { resolveSchemaRef, resolveGenerationSchema, extractSectionVariants, extractSectionSchema } from '../lib/newsletter-core/schema-resolution.mjs';
-import { projectAuthoringSchema } from '../lib/newsletter-core/authoring-contract.mjs';
+import { projectAuthoringSchema, projectStarterSchema } from '../lib/newsletter-core/authoring-contract.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -270,7 +270,8 @@ function projectItemSchemaForAuthoring(sectionType, itemSchema = {}, schema = {}
   return projectAuthoringSchema(resolveSchemaRef(schema, itemSchema), schema);
 }
 
-function assertStarterCompleteness(markdown, schema, nonNullablePaths = new Set()) {
+function assertStarterCompleteness(markdown, sourceSchema, nonNullablePaths = new Set()) {
+  const schema = projectStarterSchema(sourceSchema);
   const frontmatterMatch = markdown.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
   if (!frontmatterMatch) {
     throw new Error('Generated starter is missing YAML frontmatter');
@@ -353,7 +354,8 @@ function assertStarterCompleteness(markdown, schema, nonNullablePaths = new Set(
 // Skeleton Generation
 // ============================================================================
 
-function generateSkeleton(schema, options = {}) {
+function generateSkeleton(sourceSchema, options = {}) {
+  const schema = projectStarterSchema(sourceSchema);
   assertSocialCardStarterSchema(schema, options.templateName);
   const {
     templateName,
@@ -779,11 +781,10 @@ async function main() {
 
   console.error(`Loading schema from: ${schemaPath}`);
   const sourceSchema = loadSchema(schemaPath);
-  const schema = projectAuthoringSchema(sourceSchema, sourceSchema);
 
   // List sections mode
   if (args.listSections) {
-    const sectionTypes = extractSectionTypes(schema);
+    const sectionTypes = extractSectionTypes(sourceSchema);
     console.log('\nAvailable section types:');
     for (const type of sectionTypes) {
       console.log(`  - ${type}`);
@@ -792,7 +793,7 @@ async function main() {
   }
 
   // Generate skeleton
-  const skeleton = generateSkeleton(schema, {
+  const skeleton = generateSkeleton(sourceSchema, {
     templateName,
     minimal: args.minimal,
     allSectionFields: args.allSectionFields,
@@ -801,7 +802,7 @@ async function main() {
   });
 
   if (!args.minimal && args.allSectionFields) {
-    assertStarterCompleteness(skeleton, schema);
+    assertStarterCompleteness(skeleton, sourceSchema);
   }
   validateStarter(skeleton, sourceSchema);
 

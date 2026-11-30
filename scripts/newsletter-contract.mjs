@@ -22,7 +22,7 @@ try {
   const schema = JSON.parse(raw);
   const contract = resolveTemplateContract(schema);
   const templateName = template || schema.properties?.template?.const || schema.properties?.template?.default || path.basename(path.dirname(schemaPath));
-  const markdown = generateSkeleton(contract.authoringSchema, { templateName, allSectionFields: true, itemsPerSection: 1 });
+  const markdown = generateSkeleton(schema, { templateName, allSectionFields: true, itemsPerSection: 1 });
   const examples = validateStarter(markdown, schema);
   process.stdout.write(JSON.stringify({ ...contract, template: templateName,
     schemaPath: path.resolve(schemaPath), schemaHash: createHash('sha256').update(raw).digest('hex'), examples,
