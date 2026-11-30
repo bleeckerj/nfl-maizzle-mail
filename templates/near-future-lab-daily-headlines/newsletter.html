@@ -21,7 +21,7 @@ title: "Near Future Laboratory Daily Headlines"
       </td></tr><if condition="section.show_bottom_rule"><tr><td style="border-bottom:1px solid #dcdcdc;height:1px;line-height:1px;font-size:1px"></td></tr><tr><td height="15"></td></tr></if></tbody></table>
     </if>
     <if condition="section.type === 'visual_dingbat'">
-      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;{{{ section.backgroundStyleInline }}}" data-visual-dingbat="true"><tbody><tr><td align="center" style="padding:30px 0;line-height:0;font-size:0"><img class="visual-dingbat-image" src="{{ section.image_src }}" alt="{{ section.image_alt }}" width="270" border="0" style="display:block;width:45%;height:auto;margin:0 auto"><if condition="section.image_caption"><p class="image-caption visual-dingbat-caption" style="color:#333;font:12px/16px Arial,Helvetica,sans-serif;margin:4px auto 0;text-align:left;width:45%">{{ section.image_caption }}</p></if></td></tr></tbody></table>
+      <component src="templates/shared/VisualDingbat.html" locals='{"dingbatSectionIndex": {{ sectionIndex }}}'></component>
     </if>
     <if condition="section.type === 'ad-block'">
       <component src="templates/near-future-lab-daily-headlines/components/AdBlock.html" locals='{"adSectionIndex": "{{sectionIndex}}", "adBodyBlockIndex": null}'></component>

@@ -2426,6 +2426,14 @@ preheader: "{{ preheader || 'Near Future Laboratory Newsletter' }}"
                           <!-- CLASSIFIEDS End -->
                         </if>
                         
+                        <if condition="section.type === 'visual_dingbat'">
+                          <tr>
+                            <td>
+                              <component src="templates/shared/VisualDingbat.html" locals='{"dingbatSectionIndex": {{ sectionIndex }}}'></component>
+                            </td>
+                          </tr>
+                        </if>
+
                         <if condition="section.type === 'animated-image' || section.type === 'image'">
                           <!-- IMAGE Start -->
                           <tr>

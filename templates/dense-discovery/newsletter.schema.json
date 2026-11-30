@@ -1207,7 +1207,8 @@
               "signals-adjacent-now",
               "single-column",
               "speculative-job",
-              "sponsor"
+              "sponsor",
+              "visual_dingbat"
             ]
           }
         },
@@ -6186,6 +6187,51 @@
           },
           {
             "if": {
+              "required": ["type"],
+              "properties": { "type": { "const": "visual_dingbat" } }
+            },
+            "then": {
+              "type": "object",
+              "title": "Visual Dingbat",
+              "description": "A centered, uncropped illustration between newsletter sections.",
+              "properties": {
+                "type": { "const": "visual_dingbat" },
+                "image": {
+                  "type": "object",
+                  "required": ["src", "alt"],
+                  "properties": {
+                    "src": { "$ref": "#/definitions/dingbatImageUrl" },
+                    "alt": { "$ref": "#/definitions/dingbatImageAlt" },
+                    "caption": { "type": "string", "default": "" }
+                  },
+                  "additionalProperties": false,
+                  "x-nfl-starter-omit": true
+                },
+                "image_src": { "$ref": "#/definitions/dingbatImageUrl" },
+                "image_alt": { "$ref": "#/definitions/dingbatImageAlt" },
+                "image_caption": { "type": "string", "default": "", "description": "Optional caption below the illustration." },
+                "containerStyles": {
+                  "type": ["object", "null"],
+                  "properties": {
+                    "backgroundColor": { "type": "string", "minLength": 1, "examples": ["#ffffff"] },
+                    "backgroundGradient": {
+                      "type": "string",
+                      "pattern": "^linear-gradient\\([^;{}<>]+\\)$",
+                      "examples": ["linear-gradient(135deg, #ffffff 0%, #e6e6e6 100%)"]
+                    }
+                  },
+                  "dependencies": { "backgroundGradient": ["backgroundColor"] },
+                  "additionalProperties": false
+                }
+              },
+              "allOf": [{ "$ref": "#/definitions/flatEditorialImageRules" }],
+              "anyOf": [{ "required": ["image"] }, { "required": ["image_src", "image_alt"] }],
+              "x-nfl-starter-required": ["image_src", "image_alt"],
+              "additionalProperties": false
+            }
+          },
+          {
+            "if": {
               "type": "object",
               "required": [
                 "type"
@@ -10158,6 +10204,8 @@
     }
   },
   "definitions": {
+    "dingbatImageUrl": { "type": "string", "format": "uri", "pattern": "^https?://", "examples": ["https://example.com/illustration.png"] },
+    "dingbatImageAlt": { "type": "string", "minLength": 1, "pattern": "\\S", "examples": ["A small illustration between newsletter sections"] },
     "flatEditorialImageUrl": { "type": "string", "minLength": 1, "description": "Hosted image URL as an alternative to image.src.", "x-nfl-starter-omit": true },
     "flatEditorialImageAlt": { "type": "string", "description": "Accessibility text for image_src.", "x-nfl-starter-omit": true },
     "flatEditorialImageCaption": { "type": "string", "description": "Optional visible caption for image_src.", "x-nfl-starter-omit": true },

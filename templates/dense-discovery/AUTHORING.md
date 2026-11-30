@@ -68,6 +68,20 @@ image_caption: The two forecasts diverge in 2027.
 
 URL-only `image` fields and `images` galleries still work wherever the section supports them.
 
+## Visual dingbat
+
+Use a `visual_dingbat` section to place a centered illustration between newsletter sections. It uses the Daily Headlines layout, at 45% of the available width on desktop and 60% on narrow screens. The image keeps its natural proportions. Supply a hosted image and alt text. The caption is optional.
+
+```yaml
+- type: visual_dingbat
+  image:
+    src: https://example.com/illustration.png
+    alt: A pair of interlocking rings
+    caption: Figure 1
+```
+
+You can also paste a Daily Headlines dingbat that uses `image_src`, `image_alt`, and `image_caption`.
+
 ## Jobs dispatch lists
 
 For `adjacency-job-posting`, write each list once under `lists[].items`:

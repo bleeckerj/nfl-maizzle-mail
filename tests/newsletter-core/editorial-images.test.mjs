@@ -21,7 +21,10 @@ function dense(fields) {
   return {
     template: 'dense-discovery',
     intro: { ...fields },
-    sections: [{ type: 'feature', title: 'Features', items: [{ title: 'Chart', description: 'Two forecasts.', ...fields }] }],
+    sections: [
+      { type: 'feature', title: 'Features', items: [{ title: 'Chart', description: 'Two forecasts.', ...fields }] },
+      { type: 'visual_dingbat', ...fields },
+    ],
   };
 }
 
@@ -45,6 +48,7 @@ test('Dense Discovery validates both image forms and preserves alt text and capt
   assert.deepEqual(prepared, prepare(dense(nested)));
   assert.deepEqual(prepared.intro.image, image);
   assert.deepEqual(prepared.sections[0].items[0].image, image);
+  assert.deepEqual(prepared.sections[1], { type: 'visual_dingbat', ...flat });
   const legacyItem = dense(nested);
   legacyItem.sections[0].items[0].image = image.src;
   assert.equal(prepare(legacyItem).sections[0].items[0].image, image.src);
