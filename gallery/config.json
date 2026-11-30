@@ -11,6 +11,11 @@
       "description": "Compact editorial dispatch with article groups, features, and footer actions.",
       "reference": "generated/new-york-times-daily-headlines.sanitized.html"
     },
+    "nfl-strategic-signals": {
+      "stage": "developed",
+      "description": "Single-column field bulletin with ordered signals, an optional ad, and community and sharing actions.",
+      "sample": "templates/nfl-strategic-signals/signals-w47-y25.md"
+    },
     "brain-dead-template": {
       "stage": "developed",
       "description": "Sales and campaign email with monospace typography and acid highlights.",

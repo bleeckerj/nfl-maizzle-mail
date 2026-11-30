@@ -1,0 +1,161 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Near Future Laboratory Strategic Signals",
+  "description": "A single-column field bulletin in Pacific dates. The first section is a signal, there is one share and one community section, and the legal footer ends the issue.",
+  "x-nfl-contract-version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["template", "issueId", "issueNumber", "title", "preheader", "pubDate", "coverageStart", "coverageEnd", "webPublicationStatus", "sections"],
+  "properties": {
+    "template": {"const": "nfl-strategic-signals"},
+    "publicationMode": {
+      "enum": ["public-issue", "campaign"],
+      "x-nfl-starter-omit": true,
+      "description": "Public issue builds require a verified registry URL. Campaign mode produces a private controlled-test build without public issue navigation."
+    },
+    "issueId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*-y[0-9]{2}$",
+      "examples": ["signals-w47-y25"],
+      "description": "Stable issue identifier. Match the Markdown filename to it."
+    },
+    "issueNumber": {"type": "integer", "minimum": 1, "examples": [1]},
+    "title": {
+      "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S",
+      "examples": ["Strategic Signals No. 1"],
+      "description": "Email subject and browser title."
+    },
+    "preheader": {
+      "type": "string", "minLength": 1, "maxLength": 180, "pattern": "\\S",
+      "examples": ["A short account of a change worth following."]
+    },
+    "pubDate": {"type": "string", "format": "date", "examples": ["2025-11-21"]},
+    "coverageStart": {"type": "string", "format": "date", "examples": ["2025-11-17"]},
+    "coverageEnd": {"type": "string", "format": "date", "examples": ["2025-11-21"]},
+    "webPublicationStatus": {"enum": ["draft", "published"], "default": "draft"},
+    "newsletterFormat": {
+      "const": "discovery",
+      "description": "Optional Backoffice archive classification.",
+      "x-nfl-authoring": {"role": "optional-control"}
+    },
+    "sectionStylesFile": {
+      "const": "templates/nfl-strategic-signals/section-styles.json",
+      "x-nfl-authoring": {"role": "optional-control"}
+    },
+    "strategicSignals": {
+      "type": "object",
+      "readOnly": true,
+      "description": "Build-owned masthead and coverage display fields shared by HTML and text."
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 4,
+      "x-nfl-starter-sections": ["signal", "share_this", "community", "email_footer"],
+      "description": "Order sections as they should appear. Place the optional ad between signals or before the callouts.",
+      "items": {
+        "oneOf": [
+          {"$ref": "#/definitions/signal"},
+          {"$ref": "#/definitions/share"},
+          {"$ref": "#/definitions/community"},
+          {"$ref": "#/definitions/footer"},
+          {"$ref": "#/definitions/ad"}
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "sourceLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["href", "label", "category"],
+      "properties": {
+        "href": {
+          "type": "string", "format": "uri", "pattern": "^https://",
+          "examples": ["https://blog.cloudflare.com/18-november-2025-outage/"]
+        },
+        "label": {"type": "string", "pattern": "\\S", "examples": ["Cloudflare | incident report"]},
+        "category": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "examples": ["infrastructure"]}
+      }
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title", "whatChanged", "whyItMatters", "link", "linkText"],
+      "properties": {
+        "type": {"const": "signal"},
+        "title": {"type": "string", "pattern": "\\S", "examples": ["Cloudflare reports what caused its November outage"]},
+        "category": {"type": "string", "pattern": "\\S", "examples": ["Infrastructure"], "x-nfl-starter-omit": true},
+        "signalDate": {"type": "string", "format": "date", "examples": ["2025-11-18"], "x-nfl-starter-omit": true},
+        "whatChanged": {
+          "type": "string", "pattern": "\\S",
+          "examples": ["Cloudflare traced the November 18 outage to a configuration file that exceeded a size limit."],
+          "description": "Reported change. Use plain text and blank lines between paragraphs."
+        },
+        "details": {
+          "type": "array", "minItems": 1, "x-nfl-starter-omit": true,
+          "items": {"type": "string", "pattern": "\\S"},
+          "description": "Optional bullets that belong to the reported change."
+        },
+        "whyItMatters": {
+          "type": "string", "pattern": "\\S",
+          "examples": ["A routine change can affect unrelated sites when their providers share a dependency."],
+          "description": "The editor's interpretation, introduced by a visible label."
+        },
+        "caveat": {"type": "string", "pattern": "\\S", "x-nfl-starter-omit": true},
+        "link": {"$ref": "#/definitions/sourceLink"},
+        "linkText": {"type": "string", "pattern": "\\S", "examples": ["Read Cloudflare's incident report"]},
+        "signalPresentation": {"type": "object", "readOnly": true}
+      }
+    },
+    "share": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {"const": "share_this"},
+        "shareUrl": {"$ref": "#/definitions/sourceLink", "readOnly": true},
+        "emailHref": {"type": "string", "readOnly": true},
+        "sharePresentation": {"type": "object", "readOnly": true}
+      }
+    },
+    "community": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {"const": "community"},
+        "link": {"$ref": "#/definitions/sourceLink", "readOnly": true},
+        "communityPresentation": {"type": "object", "readOnly": true}
+      }
+    },
+    "footer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {"const": "email_footer"},
+        "footerPresentation": {"type": "object", "readOnly": true}
+      }
+    },
+    "ad": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "items"],
+      "properties": {
+        "type": {"const": "ad-block"},
+        "show_bottom_rule": {"type": "boolean", "default": true},
+        "items": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["adId"],
+            "properties": {
+              "adId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "examples": ["the-manual-pb-interstitial-01"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

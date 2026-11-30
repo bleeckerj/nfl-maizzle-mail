@@ -1,0 +1,24 @@
+<script props>
+  // The shared AdCard reads the hydrated Editorial item at these source indexes.
+  ({ section: props.sections[Number(props.signalsSectionIndex)], adSectionIndex: Number(props.signalsSectionIndex) })
+</script>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-content-slot="ad-block" class="signals-ad" style="width:100%;table-layout:fixed;">
+  <tr><td class="signals-rule" style="border-top:{{ strategicSignals.sectionRules[signalsSectionIndex] ? '1px solid #cad5e5' : '0' }};padding:{{ section.containerStyles.padding }};word-wrap:break-word;overflow-wrap:break-word;">
+    <h2 class="signals-meta" style="margin:0 0 10px;color:#38547b;font:700 12px/18px Arial,Helvetica,sans-serif;letter-spacing:0.09em;text-transform:uppercase;">{{ strategicSignals.adLabel }}</h2>
+    <each loop="item, itemIndex in section.items">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;table-layout:fixed;">
+        <tr><td style="padding:0 0 {{ itemIndex === section.items.length - 1 ? '0' : '12px' }};">
+          <component src="templates/dense-discovery/components/AdCard.html" locals='{"cardSectionIndex":{{ adSectionIndex }},"cardItemIndex":{{ itemIndex }}}'></component>
+          <if condition="item.renderMode === 'snapshot' || item.hideAdFooter">
+            <p class="signals-text" style="margin:10px 0 0;color:#253247;font:15px/22px Arial,Helvetica,sans-serif;">
+              <a class="signals-link" href="{{ item.readMoreLink || item.link }}" style="color:#244ba8;font-weight:700;text-decoration:underline;">{{ item.title || item.imageAlt }}</a>
+            </p>
+            <if condition="item.renderMode === 'snapshot'">
+              <div class="signals-text" style="margin:6px 0 0;color:#253247;font:15px/22px Arial,Helvetica,sans-serif;">{{{ item.description }}}</div>
+            </if>
+          </if>
+        </td></tr>
+      </table>
+    </each>
+  </td></tr>
+</table>

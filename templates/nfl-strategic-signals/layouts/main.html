@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
+  <title>{{ title }}</title>
+  <style type="text/css">
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    .signals-ad [data-ad-card-copy] p { margin: 0; word-wrap: break-word; overflow-wrap: anywhere; }
+    .signals-ad [data-ad-card-copy] p + p { margin-top: 8px; }
+    @media screen and (max-width: 440px) {
+      .signals-gutter { padding-right: 18px !important; padding-left: 18px !important; }
+      .signals-name { font-size: 38px !important; }
+      .signals-headline { font-size: 25px !important; }
+    }
+    @media screen and (max-width: 350px) {
+      .signals-name { font-size: 33px !important; }
+      .signals-headline { font-size: 24px !important; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .signals-page { background-color: #141a25 !important; }
+      .signals-title { color: #f1f4fb !important; }
+      .signals-text { color: #dce4f2 !important; }
+      .signals-meta { color: #b7c9e7 !important; }
+      .signals-link { color: #aec7ff !important; }
+      .signals-rule { border-color: #43536b !important; }
+      .signals-action { background-color: #22324e !important; border-color: #7288aa !important; color: #f1f4fb !important; }
+    }
+  </style>
+</head>
+<body class="signals-page" style="margin:0;padding:0;background-color:#ffffff;">
+  <span style="display:none;mso-hide:all;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;">{{ preheader }}</span>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="signals-page" style="width:100%;background-color:#ffffff;">
+    <tr><td align="center">
+      <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;table-layout:fixed;">
+        <tr><td class="signals-gutter" align="left" style="padding:0 28px;font-family:Arial,Helvetica,sans-serif;">
+          <block name="template"></block>
+        </td></tr>
+      </table>
+      <!--[if mso]></td></tr></table><![endif]-->
+    </td></tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,23 @@
+---
+title: "{{ title }}"
+---
+
+<extends src="templates/nfl-strategic-signals/layouts/main.html">
+  <block name="template">
+    <component src="templates/nfl-strategic-signals/components/Masthead.html"></component>
+    <each loop="section, sectionIndex in sections">
+      <if condition="section.type === 'signal'">
+        <component src="templates/nfl-strategic-signals/components/Signal.html" locals='{"signalsSectionIndex":{{ sectionIndex }}}'></component>
+      </if>
+      <if condition="section.type === 'ad-block'">
+        <component src="templates/nfl-strategic-signals/components/Advertisement.html" locals='{"signalsSectionIndex":{{ sectionIndex }}}'></component>
+      </if>
+      <if condition="section.type === 'share_this' || section.type === 'community'">
+        <component src="templates/nfl-strategic-signals/components/Callout.html" locals='{"signalsSectionIndex":{{ sectionIndex }}}'></component>
+      </if>
+      <if condition="section.type === 'email_footer'">
+        <component src="templates/nfl-strategic-signals/components/LegalFooter.html" locals='{"signalsSectionIndex":{{ sectionIndex }}}'></component>
+      </if>
+    </each>
+  </block>
+</extends>

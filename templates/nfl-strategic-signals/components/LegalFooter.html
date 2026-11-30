@@ -1,0 +1,9 @@
+<script props>
+  ({ section: props.sections[Number(props.signalsSectionIndex)] })
+</script>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-content-slot="email_footer" style="width:100%;">
+  <tr><td class="signals-meta signals-rule" style="border-top:{{ strategicSignals.sectionRules[signalsSectionIndex] ? '1px solid #cad5e5' : '0' }};padding:{{ section.containerStyles.padding }};color:#38547b;font:13px/19px Arial,Helvetica,sans-serif;">
+    <p style="margin:0 0 4px;">{{ section.footerPresentation.address }}</p>
+    <a class="signals-link" href="{{ section.footerPresentation.unsubscribeHref }}" style="color:#244ba8;text-decoration:underline;">{{ section.footerPresentation.unsubscribeLabel }}</a>
+  </td></tr>
+</table>

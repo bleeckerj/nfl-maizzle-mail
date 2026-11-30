@@ -410,10 +410,13 @@ function generateSkeleton(sourceSchema, options = {}) {
 
   // Sections
   const availableSections = extractSectionTypes(schema);
-  const unsupported = (requestedSections || []).filter(s => !availableSections.includes(s));
+  // Ordered templates may declare which sections should start a new draft.
+  // Explicit --sections still takes precedence for operator-selected starters.
+  const starterSections = requestedSections || schema.properties?.sections?.['x-nfl-starter-sections'];
+  const unsupported = (starterSections || []).filter(s => !availableSections.includes(s));
   if (unsupported.length) throw new Error(`Unsupported section(s): ${unsupported.join(', ')}. Available: ${availableSections.join(', ')}`);
-  const sectionsToGenerate = requestedSections
-    ? requestedSections
+  const sectionsToGenerate = starterSections
+    ? starterSections
     : availableSections.filter(sectionType => !extractSectionSchema(schema, sectionType)?.deprecated);
 
   if (sectionsToGenerate.length > 0) {

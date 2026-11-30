@@ -1,0 +1,9 @@
+{
+  "template": "nfl-strategic-signals",
+  "supportedPublicationModes": ["public-issue", "campaign"],
+  "starterSource": "schema",
+  "footerBehavior": {
+    "public-issue": "Template-defined mailing address and unsubscribe placeholder",
+    "campaign": "Template-defined mailing address and unsubscribe placeholder"
+  }
+}

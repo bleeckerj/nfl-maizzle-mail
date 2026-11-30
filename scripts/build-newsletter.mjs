@@ -5,6 +5,9 @@ import { prepareSpeculativeJobBackground } from '../lib/newsletter-core/speculat
 import { styleDailyHeadlinesArticleLinks } from '../lib/newsletter-core/daily-headlines-article-links.mjs';
 import { resolveNewsletterTheme } from '../lib/newsletter-core/resolve-newsletter-theme.mjs';
 import { renderCommerceBands } from '../lib/newsletter-core/render-commerce-bands.mjs';
+import { STRATEGIC_SIGNALS_TEMPLATE } from '../lib/newsletter-core/strategic-signals-data.mjs';
+import { injectStrategicSignalsShare } from '../lib/newsletter-core/strategic-signals-publication.mjs';
+import { renderStrategicSignalsText } from '../lib/newsletter-core/strategic-signals-text.mjs';
 
 import fs from 'fs';
 import { compactTrackingProvenanceAttributes, omitRedundantCanonicalContentIds } from '../lib/newsletter-core/tracking-html.mjs';
@@ -1026,7 +1029,7 @@ if (args.length < 1) {
 // Filter out template arguments
 const fileArgs = args.filter(arg => !arg.startsWith('--'));
 const inputFile = fileArgs[0];
-const outputName = fileArgs[1] || path.basename(inputFile, path.extname(inputFile));
+const requestedOutputName = fileArgs[1];
 
 // Determine if input is Markdown, JSON, or a Backoffice outbox issue id.
 let isMarkdown = inputFile.endsWith('.md');
@@ -1075,6 +1078,7 @@ if (!fs.existsSync(inputPath)) {
 }
 
 async function buildNewsletter() {
+  let outputName = requestedOutputName || path.basename(inputFile, path.extname(inputFile));
   console.log('📧 Building Newsletter');
   console.log('════════════════════');
   console.log(`📄 Input: ${inputPath}`);
@@ -1091,10 +1095,6 @@ async function buildNewsletter() {
     : null;
   const shouldRestorePriorNewsletterJson =
     isMarkdown || !inputUsesAuthorFacingNewsletterJson;
-  const finalOutputPath = path.join(outputDir, `${outputName}.html`);
-  const existingOutputRawBeforeBuild = fs.existsSync(finalOutputPath)
-    ? fs.readFileSync(finalOutputPath, 'utf8')
-    : null;
   const sourcePathForWarnings = path.resolve(inputPath);
   const sourceTextForWarnings = fs.existsSync(inputPath)
     ? fs.readFileSync(inputPath, 'utf8')
@@ -1221,6 +1221,18 @@ async function buildNewsletter() {
       sourcePath: sourcePathForWarnings,
       publicationMode: effectivePublicationMode,
     });
+    const previewMode = args.includes('--preview') || process.env.NEWSLETTER_PREVIEW === '1';
+    const isStrategicSignals = templateName === STRATEGIC_SIGNALS_TEMPLATE;
+    if (isStrategicSignals) {
+      outputName = requestedOutputName || newsletterData.issueId;
+      await injectStrategicSignalsShare(newsletterData, {
+        repoRoot: REPO_ROOT, publicationMode: effectivePublicationMode, previewMode,
+      });
+    }
+    const finalOutputPath = path.join(outputDir, `${outputName}.html`);
+    const existingOutputRawBeforeBuild = fs.existsSync(finalOutputPath)
+      ? fs.readFileSync(finalOutputPath, 'utf8')
+      : null;
     if (isDarkModeFlattenEnabled(args, newsletterData.darkModePolicy)) {
       newsletterData.darkModePolicy = darkModeFlattenPolicy();
       magentaInfo(
@@ -1246,6 +1258,8 @@ async function buildNewsletter() {
       sourcePath: sourcePathForWarnings,
       sourceText: sourceTextForWarnings,
     });
+    // Both renderers read the same hydrated content and normalized link targets.
+    const plainText = isStrategicSignals ? renderStrategicSignalsText(newsletterData) : null;
     reportLinkTrackingMetadataNotices(linkTracking, { logger: console });
     
     // Catalog sections for debugging
@@ -1385,7 +1399,9 @@ async function buildNewsletter() {
         : {};
 
     const sectionStyleMapWithAdjacencyOverrides =
-      templateName === 'dense-discovery'
+      isStrategicSignals
+        ? existingSectionStyleMap
+        : templateName === 'dense-discovery'
         ? {
             ...mergeDenseDiscoverySectionStyleOverrides(existingSectionStyleMap, adjacencyMailSectionOverrides),
             ...adjacencyJobsMailSectionOverrides,
@@ -1407,7 +1423,7 @@ async function buildNewsletter() {
     };
 
     newsletterData.sectionStyles = sectionStyles;
-    console.log(
+    if (!isStrategicSignals) console.log(
       `🎛️ Applied Adjacency mail theme overrides: ${[
         ...Object.keys(adjacencyMailSectionOverrides),
         ...Object.keys(adjacencyJobsMailSectionOverrides),
@@ -2643,7 +2659,6 @@ async function buildNewsletter() {
     console.log(`✅ Theme and section style data injected for Maizzle processing`);
     
     // Validate images in the newsletter data
-    const previewMode = args.includes('--preview') || process.env.NEWSLETTER_PREVIEW === '1';
     const imageValidation = await validateImages(newsletterData, {
       checkImageUrl: checkHttpUrl,
       logger: console,
@@ -2757,6 +2772,8 @@ async function buildNewsletter() {
     });
     assertRenderedSpeculativeJobs(finalOutputRaw, newsletterData);
     fs.writeFileSync(finalOutputPath, finalOutputRaw, 'utf8');
+    const plainTextPath = plainText === null ? null : path.join(outputDir, `${outputName}.txt`);
+    if (plainTextPath) fs.writeFileSync(plainTextPath, plainText, 'utf8');
     writeCalendarEventFiles(calendarEvents.events, { fs, path, logger: console });
     const linkTrackingManifestPath = path.join(outputDir, `${outputName}.link-tracking-manifest.json`);
     fs.writeFileSync(
@@ -2813,6 +2830,7 @@ async function buildNewsletter() {
     console.log('✅ Newsletter Built Successfully!');
     console.log('═══════════════════════════════');
     console.log(`📧 File: ${finalOutputPath}`);
+    if (plainTextPath) console.log(`Plain text: ${plainTextPath}`);
     console.log(`🧾 Link tracking manifest: ${linkTrackingManifestPath}`);
     console.log(`🧩 Content slot manifest: ${contentSlotManifestPath}`);
     if (mobileTypographyVerificationPath) {

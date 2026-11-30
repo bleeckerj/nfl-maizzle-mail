@@ -1,0 +1,21 @@
+<script props>
+  // Share and community use the same spacing and button treatment.
+  (() => {
+    const section = props.sections[Number(props.signalsSectionIndex)];
+    const isShare = section.type === 'share_this';
+    return { section, isShare, callout: isShare ? section.sharePresentation : section.communityPresentation };
+  })()
+</script>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-content-slot="{{ section.type }}" style="width:100%;">
+  <tr><td class="signals-rule" style="border-top:{{ strategicSignals.sectionRules[signalsSectionIndex] ? '1px solid #cad5e5' : '0' }};padding:{{ section.containerStyles.padding }};">
+    <h2 class="signals-title" style="margin:0 0 5px;color:#111d32;font:normal 23px/28px Georgia,'Times New Roman',serif;">{{ callout.title }}</h2>
+    <p class="signals-text" style="margin:0 0 11px;color:#253247;font:15px/22px Arial,Helvetica,sans-serif;">{{ callout.copy }}</p>
+    <if condition="isShare && section.shareUrl">
+      <a href="{{ section.emailHref }}" class="signals-action" style="display:inline-block;margin:0 8px 6px 0;padding:10px 12px;border:1px solid #9eb1d1;background-color:#f2f6ff;color:#203e79;font:700 14px/22px Arial,Helvetica,sans-serif;text-decoration:none;">{{ callout.emailLabel }}</a>
+      <a href="{{ section.shareUrl }}" class="signals-action" style="display:inline-block;margin:0 0 6px;padding:10px 12px;border:1px solid #9eb1d1;background-color:#f2f6ff;color:#203e79;font:700 14px/22px Arial,Helvetica,sans-serif;text-decoration:none;">{{ callout.onlineLabel }}</a>
+    </if>
+    <if condition="!isShare">
+      <a href="{{ section.link }}" class="signals-action" style="display:inline-block;padding:10px 12px;border:1px solid #9eb1d1;background-color:#f2f6ff;color:#203e79;font:700 14px/22px Arial,Helvetica,sans-serif;text-decoration:none;">{{ callout.linkText }}</a>
+    </if>
+  </td></tr>
+</table>

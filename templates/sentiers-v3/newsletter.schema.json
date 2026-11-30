@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sentiers v3 prototype",
+  "description": "Canonical preview validation for the historical masthead, articles, and miscellany. The prototype retains its original layout and sample fields.",
+  "type": "object",
+  "required": ["template", "title", "header", "sections"],
+  "properties": {
+    "template": {"const": "sentiers-v3"},
+    "title": {"type": "string", "minLength": 1, "examples": ["Sentiers No.123"]},
+    "preheader": {"type": "string", "examples": ["Articles and miscellany"]},
+    "header": {
+      "type": "object",
+      "required": ["logoUrl", "logoAlt", "issueNumber"],
+      "properties": {
+        "logoUrl": {"type": "string", "format": "uri", "examples": ["https://gallery.mailchimp.com/5125332501a1986f0f3685a57/images/798de67b-6210-4aba-a40e-2ace5783545e.png"]},
+        "logoAlt": {"type": "string", "examples": ["Sentiers Newsletter"]},
+        "issueNumber": {"type": "string", "examples": ["No.123"]}
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["type", "items"],
+            "properties": {
+              "type": {"const": "article"},
+              "title": {"type": "string", "examples": ["Articles"]},
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["title", "url"],
+                  "properties": {
+                    "title": {"type": "string", "minLength": 1, "examples": ["Hail the maintainers"]},
+                    "url": {"type": "string", "format": "uri", "examples": ["https://aeon.co/essays/innovation-is-overvalued-maintenance-often-matters-more"]},
+                    "commentary": {"type": "string", "examples": ["<p>A piece about progress, innovation, and maintenance.</p>"]},
+                    "quotes": {"type": "string", "examples": [""]}
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["type", "items"],
+            "properties": {
+              "type": {"const": "link-list"},
+              "title": {"type": "string", "examples": ["Miscellany"]},
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["title", "url"],
+                  "properties": {
+                    "title": {"type": "string", "minLength": 1, "examples": ["Tokyo as Slowdown City"]},
+                    "url": {"type": "string", "format": "uri", "examples": ["https://medium.com/slowdown-papers/18-from-lockdown-to-slowdown-tokyo-as-slowdown-city-822dc0b6f3cc"]},
+                    "description": {"type": "string", "examples": ["Dan Hill on urban futures and the pandemic"]}
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

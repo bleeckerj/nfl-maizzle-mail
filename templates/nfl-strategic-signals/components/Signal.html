@@ -1,0 +1,26 @@
+<script props>
+  // Resolve the original section instead of serializing authored copy in an attribute.
+  ({ section: props.sections[Number(props.signalsSectionIndex)] })
+</script>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-content-slot="signal" style="width:100%;">
+  <tr><td class="signals-rule" style="border-top:{{ strategicSignals.sectionRules[signalsSectionIndex] ? '1px solid #cad5e5' : '0' }};padding:{{ section.containerStyles.padding }};">
+    <if condition="section.signalPresentation.metadata">
+      <p class="signals-meta" style="margin:0 0 7px;color:#38547b;font:700 12px/18px Arial,Helvetica,sans-serif;letter-spacing:0.07em;text-transform:uppercase;">{{ section.signalPresentation.metadata }}</p>
+    </if>
+    <h2 class="signals-headline signals-title" style="margin:0 0 11px;color:#111d32;font:normal 31px/1.12 Georgia,'Times New Roman',serif;overflow-wrap:break-word;word-wrap:break-word;">{{ section.title }}</h2>
+    <div class="signals-text" style="color:#253247;font:{{ section.contentStyles.fontSize }}/{{ section.contentStyles.lineHeight }} Arial,Helvetica,sans-serif;overflow-wrap:break-word;word-wrap:break-word;">
+      <each loop="paragraph in section.signalPresentation.report">
+        <p style="margin:0 0 10px;">{{ paragraph }}</p>
+      </each>
+      <if condition="section.details && section.details.length">
+        <ul style="margin:0 0 10px;padding:0 0 0 22px;">
+          <each loop="detail in section.details"><li style="margin:0 0 4px;">{{ detail }}</li></each>
+        </ul>
+      </if>
+      <each loop="block in section.signalPresentation.commentary">
+        <p style="margin:0 0 10px;"><if condition="block.label"><strong class="signals-meta" style="display:block;margin:0 0 2px;color:#38547b;font:700 13px/18px Arial,Helvetica,sans-serif;">{{ block.label }}</strong></if>{{ block.text }}</p>
+      </each>
+    </div>
+    <a class="signals-link" href="{{ section.link }}" style="display:inline-block;padding:10px 0;color:#244ba8;font:700 14px/20px Arial,Helvetica,sans-serif;text-decoration:underline;overflow-wrap:break-word;word-wrap:break-word;">{{ section.linkText }}</a>
+  </td></tr>
+</table>
