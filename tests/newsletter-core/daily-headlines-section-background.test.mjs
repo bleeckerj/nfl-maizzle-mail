@@ -66,6 +66,16 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     '    show_top_rule: false',
     '    items:',
     '      - adId: walmart-futures-job-01',
+    '  - type: calendar_event',
+    '    title: Default calendar inset',
+    "    startsAt: '2026-11-13T12:00:00-08:00'",
+    '    containerStyles:',
+    "      backgroundColor: '#ffffff'",
+    '  - type: calendar_event',
+    '    title: Custom calendar inset',
+    "    startsAt: '2026-11-13T12:00:00-08:00'",
+    '    containerStyles:',
+    "      contentPadding: '0 24px'",
     '---',
     '',
   ].join('\n'), 'utf8');
@@ -96,6 +106,17 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     assert.match(html, /border-bottom:1px solid #dcdcdc">\s*<\/td><\/tr><\/tbody><\/table>\s*<table[^>]*style="width:100%"[^>]*>\s*<tbody>\s*<tr><td height="15">\s*<\/td><\/tr>/);
     assert.match(html, /<table[^>]*style="width:100%"[^>]*>\s*<tbody>\s*<tr><td style="padding-top:15px">\s*<\/td><\/tr>\s*<tr><td style="padding:0 0 10px;">[^<]*<h2[^>]*>Default ad remains uncolored<\/h2>/);
     assert.doesNotMatch(html, /background-color:#f5f4f0/);
+    const { document } = new JSDOM(html).window;
+    const cards = [...document.querySelectorAll('table[data-section="calendar_event"]')];
+    assert.equal(cards.length, 2);
+    for (const [index, pixels] of [16, 24].entries()) {
+      const header = cards[index].querySelector('h2').closest('td');
+      const body = cards[index].querySelector('.article-copy-cell').closest('table').parentElement;
+      for (const cell of [header, body]) {
+        assert.equal(cell.style.paddingLeft, `${pixels}px`);
+        assert.equal(cell.style.paddingRight, `${pixels}px`);
+      }
+    }
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }

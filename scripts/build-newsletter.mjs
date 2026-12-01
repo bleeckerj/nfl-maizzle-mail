@@ -1807,15 +1807,16 @@ async function buildNewsletter() {
           // the incoming section only; template and theme defaults may supply
           // other container values without unexpectedly painting a surface.
           section.backgroundStyleInline = resolveSectionBackgroundStyle(incomingContainerStyles).inlineStyle;
-          // Daily Headlines uses the same narrow gutter for background sections;
-          // explicitly authored insets still take precedence.
+          // Calendar cards need space inside their border. Other Daily Headlines
+          // sections keep their existing gutter; authored insets take precedence.
+          const isDailyCalendar = templateName === 'near-future-lab-daily-headlines' && section.type === 'calendar_event';
           const contentPadding = resolveSectionContentPadding(
             templateName === 'near-future-lab-daily-headlines'
-              ? { contentPadding: '0', ...incomingContainerStyles }
+              ? { contentPadding: isDailyCalendar ? '0 16px' : '0', ...incomingContainerStyles }
               : incomingContainerStyles,
           );
           section.containerStyles.contentPadding = contentPadding.contentPadding;
-          section.contentPaddingInline = section.backgroundStyleInline ? contentPadding.inlineStyle : '';
+          section.contentPaddingInline = (section.backgroundStyleInline || isDailyCalendar) ? contentPadding.inlineStyle : '';
 
           // Expose descriptionStyles with fallback to contentStyles for section.description rendering
           section.descriptionStyles = (safeUsedConfig.descriptionStyles && typeof safeUsedConfig.descriptionStyles === 'object')

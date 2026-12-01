@@ -21,6 +21,8 @@ containerStyles:
   contentPadding: "0 28px"
 ```
 
+Calendar cards use a 16px inset inside their border on both sides. Set `containerStyles.contentPadding` on a calendar card to choose a different horizontal inset.
+
 For adjacent ad blocks, set `show_top_rule: false` on the following block when the preceding section already renders the shared divider.
 
 This template renders compact daily-headline emails from a `sections` array. The canonical machine-readable contract is `newsletter.schema.json`; Backoffice generates public-issue starters from that schema on each request; and the canonical example is `sample-data.json`.

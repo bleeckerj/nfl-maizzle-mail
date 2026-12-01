@@ -1051,7 +1051,7 @@
               {
                 "type": "object",
                 "title": "Calendar Event",
-                "description": "Generated add-to-calendar card. The build writes an .ics file and injects calendarLink.",
+                "description": "Generated add-to-calendar card. The build writes an .ics file and injects calendarLink. Content has a 16px horizontal inset by default; containerStyles.contentPadding can override it.",
                 "properties": {
                   "type": {
                     "const": "calendar_event"
