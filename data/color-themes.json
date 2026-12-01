@@ -70,7 +70,7 @@
         "apps-sites-single-column": "#f5f7fa",
         "quote": "#E9EBED", 
         "callout": "#F4F6F8",
-        "indie-mag": "#E5EFF1",
+        "indie-mag": "#fffffa",
         "indie-mag-single-column": "#E5EFF1",
         "books-accessories": "#eeecde", 
         "food-for-thought": "#f6f3ef",
@@ -78,7 +78,8 @@
         "aesthetically-pleasing": "#e6e7e9",
         "classifieds": "#f0f0f0",
         "animated-image": "#aafafa",
-        "dispatch": "#e6e8e5"
+        "dispatch": "#e6e8e5",
+        "single-column": "#fafafa"
       },
       "accent": "#4a7c59",
       "linkAccent": "#1c1c1c"
