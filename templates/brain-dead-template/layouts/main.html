@@ -66,11 +66,13 @@
       margin-bottom: 0;
     }
 
-    @media screen and (max-width: 620px) {
+    @media screen and (max-width: 640px) {
       .bd-container {
         width: 100% !important;
       }
+    }
 
+    @media screen and (max-width: 620px) {
       .bd-pad {
         padding-left: 18px !important;
         padding-right: 18px !important;
@@ -135,7 +137,7 @@
   <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#ffffff" style="width:100%;background:#ffffff;">
     <tr>
       <td align="center" style="padding:0;">
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="640" class="bd-container" style="width:640px;max-width:640px;background:#ffffff;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="640" class="bd-container" style="width:640px;max-width:640px;table-layout:fixed;background:#ffffff;">
           <tr>
             <td style="padding:0;">
               <block name="template"></block>

@@ -155,6 +155,7 @@
         },
         "body": {
           "type": "string",
+          "description": "HTML copy. Embedded images are sized to fit their Brain Dead email column.",
           "examples": [
             "<p>Example Body content.</p>"
           ]
@@ -219,6 +220,7 @@
         },
         "body": {
           "type": "string",
+          "description": "HTML copy. Embedded images are sized to fit their Brain Dead email column.",
           "examples": [
             "<p>Example Body content.</p>"
           ]
@@ -251,6 +253,7 @@
         },
         "body": {
           "type": "string",
+          "description": "HTML copy. Embedded images are sized to fit their Brain Dead email column.",
           "examples": [
             "<p>Example Body content.</p>"
           ]
@@ -1152,6 +1155,7 @@
         },
         "body": {
           "type": "string",
+          "description": "HTML copy. Embedded images are sized to fit their Brain Dead email column.",
           "examples": [
             "<p>Example Body content.</p>"
           ]

@@ -50,7 +50,7 @@
                       </p>
                     </if>
                     <if condition="item.body">
-                      <div class="bd-item-copy bd-mono" style="margin:12px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:14px;line-height:21px;color:#000000;">
+                      <div data-bd-copy-width="364" class="bd-item-copy bd-mono" style="margin:12px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:14px;line-height:21px;color:#000000;">
                         {{{ item.body }}}
                       </div>
                     </if>
@@ -121,7 +121,7 @@
                       </p>
                     </if>
                     <if condition="item.body">
-                      <div class="bd-item-copy bd-mono" style="margin:12px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:15px;line-height:22px;color:#000000;">
+                      <div data-bd-copy-width="576" class="bd-item-copy bd-mono" style="margin:12px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:15px;line-height:22px;color:#000000;">
                         {{{ item.body }}}
                       </div>
                     </if>
@@ -169,7 +169,7 @@
             <if condition="section.title">
               <p class="bd-mono" style="margin:0 0 12px;font-family:'Courier New',Courier,monospace;font-size:13px;line-height:18px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#000000;">{{ section.title }}</p>
             </if>
-            <if condition="section.description"><div style="margin:0 0 12px;">{{{ section.description }}}</div></if>
+            <if condition="section.description"><div data-bd-copy-width="576" style="margin:0 0 12px;">{{{ section.description }}}</div></if>
             <each loop="item in section.items">
               <component src="templates/dense-discovery/components/AdCard.html" locals='{"cardSectionIndex":{{ sectionIndex }},"cardItemIndex":{{ loop.index }}}'></component>
             </each>
@@ -264,7 +264,7 @@
                       </td>
                       <td class="bd-item-copy-cell" valign="top" style="padding:0;">
                         <if condition="section.description">
-                          <div class="bd-item-copy bd-mono" style="margin:0 0 16px 0;font-family:'Courier New',Courier,monospace;font-size:15px;line-height:22px;color:{{ section.containerStyles.textColor || section.contentStyles.color || '#000000' }};">
+                          <div data-bd-copy-width="340" class="bd-item-copy bd-mono" style="margin:0 0 16px 0;font-family:'Courier New',Courier,monospace;font-size:15px;line-height:22px;color:{{ section.containerStyles.textColor || section.contentStyles.color || '#000000' }};">
                             {{{ section.description }}}
                           </div>
                         </if>
@@ -338,7 +338,7 @@
                   </p>
                 </if>
                 <if condition="item.body">
-                  <div class="bd-item-copy bd-mono" style="margin:12px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:14px;line-height:21px;color:#000000;">
+                  <div data-bd-copy-width="364" class="bd-item-copy bd-mono" style="margin:12px 0 0 0;font-family:'Courier New',Courier,monospace;font-size:14px;line-height:21px;color:#000000;">
                     {{{ item.body }}}
                   </div>
                 </if>

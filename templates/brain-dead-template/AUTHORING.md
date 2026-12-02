@@ -29,6 +29,8 @@ Put this section in the source's existing `sections:` list. Replace the example 
 
 `image` is a URL string, not an `{src, alt}` object. Omit `link` for an unlinked image and title with no button. `link.label` is tracking metadata; `ctaText` supplies the visible button words. Generic items do not support a separate `imageLink` or a hide-button field. See the guide's [single-column recipes](../../docs/brain-dead-template-author-reference.md#single-column-recipes) for variations, and the [complete editable example](examples/single-column-image-and-link.md) for a source file you can copy.
 
+Embedded images in HTML body copy fit their email column automatically and keep their original aspect ratios. Run `node --test tests/newsletter-core/brain-dead-image-width.test.mjs` to check the generated desktop and mobile width rules.
+
 ## Campaign authoring
 
 Use `campaign-starter.md` for a source-only campaign email. The required

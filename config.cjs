@@ -13,7 +13,8 @@ module.exports = {
   events: {
     async afterRender(html, config) {
       const { renderCommerceBands } = await import('./lib/newsletter-core/render-commerce-bands.mjs');
-      return renderCommerceBands(html, config.locals);
+      const { fitBrainDeadImages } = await import('./lib/newsletter-core/fit-brain-dead-images.mjs');
+      return fitBrainDeadImages(renderCommerceBands(html, config.locals));
     },
   },
   build: {
