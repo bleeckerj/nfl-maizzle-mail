@@ -1,6 +1,14 @@
 <!-- Footer Component -->
-<!-- Purpose: Renders sales email footer copy, social links, and optional unsubscribe affordance. -->
-<!-- Variables: footer.paragraphs, footer.address, footer.socialLinks, footer.unsubscribeLink -->
+<!-- Purpose: Renders footer copy, optional logo, social links, and unsubscribe. -->
+<script props>
+  (() => {
+    const logo = props.footer?.logo;
+    const footerAddress = props.footer?.address || props.companyAddress;
+    const logoPlacement = logo?.src && (logo.placement || 'top-left');
+    const logoBesideAddress = logoPlacement === 'beside-address' && Boolean(footerAddress);
+    return { footerAddress, logoPlacement, logoBesideAddress };
+  })()
+</script>
 
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;">
   <tr>
@@ -8,6 +16,15 @@
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-top:2px solid #000000;">
         <tr>
           <td align="left" style="padding:18px 0 0 0;">
+            <if condition="logoPlacement && !logoBesideAddress && logoPlacement !== 'bottom-right'">
+              <table role="presentation" style="width:100%;border-spacing:0;">
+                <tr>
+                  <td style="padding:0 0 12px 0;text-align:{{ logoPlacement === 'top-center' ? 'center' : 'left' }};font-size:11px;line-height:11px;">
+                    <component src="templates/brain-dead-template/components/FooterLogo.html"></component>
+                  </td>
+                </tr>
+              </table>
+            </if>
             <if condition="footer && footer.paragraphs && footer.paragraphs.length">
               <each loop="paragraph in footer.paragraphs">
                 <p style="margin:0 0 9px 0;font-family:'Courier New',Courier,monospace;font-size:9px;line-height:10px;color:#000000;">
@@ -20,14 +37,23 @@
                 You are receiving this email because you subscribed to Near Future Laboratory updates.
               </p>
             </if>
-            <if condition="footer && footer.address">
-              <p style="margin:0 0 9px 0;font-family:'Courier New',Courier,monospace;font-size:9px;line-height:11px;color:#0e0e0e;">
-                {{{ footer.address }}}
-              </p>
+            <if condition="logoBesideAddress">
+              <table role="presentation" style="width:100%;border-spacing:0;">
+                <tr>
+                  <td class="bd-footer-address-cell" style="padding:0 16px 9px 0;vertical-align:top;">
+                    <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:9px;line-height:11px;color:#0e0e0e;">
+                      {{{ footerAddress }}}
+                    </p>
+                  </td>
+                  <td class="bd-footer-address-logo-cell" style="padding:0 0 9px 0;text-align:right;vertical-align:top;font-size:11px;line-height:11px;">
+                    <component src="templates/brain-dead-template/components/FooterLogo.html"></component>
+                  </td>
+                </tr>
+              </table>
             </if>
-            <if condition="!(footer && footer.address) && companyAddress">
+            <if condition="footerAddress && !logoBesideAddress">
               <p style="margin:0 0 9px 0;font-family:'Courier New',Courier,monospace;font-size:9px;line-height:11px;color:#0e0e0e;">
-                {{{ companyAddress }}}
+                {{{ footerAddress }}}
               </p>
             </if>
             <if condition="(footer && footer.socialLinks && footer.socialLinks.length) || (socialLinks && socialLinks.length)">
@@ -46,6 +72,15 @@
               <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:9px;line-height:11px;color:#0e0e0e;">
                 <a href="{{ unsubscribeLink }}" style="color:#0e0e0e;text-decoration:underline;"><if condition="unsubscribeLabel">{{ unsubscribeLabel }}</if><if condition="!unsubscribeLabel">Unsubscribe</if></a>
               </p>
+            </if>
+            <if condition="logoPlacement === 'bottom-right'">
+              <table role="presentation" style="width:100%;border-spacing:0;">
+                <tr>
+                  <td style="padding:12px 0 0 0;text-align:right;font-size:11px;line-height:11px;">
+                    <component src="templates/brain-dead-template/components/FooterLogo.html"></component>
+                  </td>
+                </tr>
+              </table>
             </if>
           </td>
         </tr>

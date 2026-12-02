@@ -269,6 +269,42 @@
     "footer": {
       "type": "object",
       "properties": {
+        "logo": {
+          "type": "object",
+          "description": "Optional footer logo. Supply approved artwork and its alternative text.",
+          "x-nfl-starter-omit": true,
+          "required": ["src", "alt"],
+          "additionalProperties": false,
+          "properties": {
+            "src": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://",
+              "description": "Absolute URL for the complete logo artwork."
+            },
+            "alt": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "Text identifying the logo's brand."
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120,
+              "default": 64,
+              "description": "Display width in pixels. Height follows the artwork's aspect ratio."
+            },
+            "placement": {
+              "type": "string",
+              "enum": ["top-left", "top-center", "beside-address", "bottom-right"],
+              "default": "top-left",
+              "description": "Place the logo above the copy, beside the address, or after the footer links. The address layout stacks on narrow screens and falls back to top-left when there is no address."
+            },
+            "link": {
+              "$ref": "#/definitions/trackedLink"
+            }
+          }
+        },
         "paragraphs": {
           "type": "array",
           "items": {

@@ -44,4 +44,5 @@ npm-debug.log*
 
 # Reproducible template gallery previews and build diagnostics
 /build_template_gallery/
+/output/brain-dead-footer-logo/
 /output/strategic-signals/

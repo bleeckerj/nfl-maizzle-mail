@@ -1,0 +1,23 @@
+<!-- The same image sizing applies in every footer placement. -->
+<script props>
+  // Maizzle evaluates this component before discarding unused placements.
+  (() => {
+    const logo = props.footer?.logo;
+    return {
+      footerLogoSrc: logo?.src || '',
+      footerLogoAlt: logo?.alt || '',
+      footerLogoWidth: logo?.width || 64,
+      footerLogoHref: logo?.link || '',
+    };
+  })()
+</script>
+<if condition="footerLogoSrc">
+  <if condition="footerLogoHref">
+    <a href="{{ footerLogoHref }}" style="display:inline-block;color:#000000;text-decoration:none;">
+      <img data-bd-footer-logo="true" src="{{ footerLogoSrc }}" alt="{{ footerLogoAlt }}" width="{{ footerLogoWidth }}" style="display:inline-block;vertical-align:top;width:{{ footerLogoWidth }}px;max-width:100%;height:auto;">
+    </a>
+  </if>
+  <if condition="!footerLogoHref">
+    <img data-bd-footer-logo="true" src="{{ footerLogoSrc }}" alt="{{ footerLogoAlt }}" width="{{ footerLogoWidth }}" style="display:inline-block;vertical-align:top;width:{{ footerLogoWidth }}px;max-width:100%;height:auto;">
+  </if>
+</if>

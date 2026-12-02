@@ -641,6 +641,7 @@ footer:
 
 | Footer field | Behavior |
 | --- | --- |
+| `logo` | Optional hosted brand artwork. See [Footer logo](#footer-logo). |
 | `paragraphs` | Array of strings; each gets its own paragraph wrapper. Inline HTML is accepted. |
 | `address` | Address string; `<br>` can separate lines. |
 | `socialLinks` | Array; each entry requires a visible `label` and `url` destination. |
@@ -649,6 +650,34 @@ footer:
 | `footerCta.enabled` | Keep `false` to disable the shared reminder injection for this template. The closing offer is authored separately. |
 
 With no paragraphs, the renderer supplies its standard subscription sentence. An empty paragraph array also triggers that fallback. Footer copy is deliberately small; put editorial paragraphs in `hero.body` or an item. This template does not render a dedicated archive/View Online block.
+
+### Footer logo
+
+Add `logo` to the existing `footer` block. Use the official artwork for a light background. Supply its hosted image URL and alt text.
+
+```yaml
+footer:
+  logo:
+    src: https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/f6918220-7209-42cb-1f35-3207cc1c6b00/public
+    alt: Near Future Laboratory
+    width: 64
+    placement: top-left
+    link:
+      href: https://nearfuturelaboratory.com/
+      label: Near Future Laboratory | footer logo
+      category: site-nav
+```
+
+| `placement` | Position |
+| --- | --- |
+| `top-left` | Above the footer copy, aligned to its left edge. This is the default. |
+| `top-center` | Centered above the footer copy. |
+| `beside-address` | Right of the address on desktop and below it on screens up to 620px wide. With an empty address, the logo appears above the copy at the left edge. |
+| `bottom-right` | Aligned to the right edge below the footer links. |
+
+`width` is optional and accepts whole numbers from 1 to 120 pixels. It defaults to 64 pixels, and the image keeps its original proportions. Omit `link` for a static logo. Omit `logo` for a text-only footer. See the [editable example](../templates/brain-dead-template/examples/footer-logo.md).
+
+Run the footer regression fixture with `node --test tests/newsletter-core/brain-dead-footer-logo.test.mjs`.
 
 ## Ads
 

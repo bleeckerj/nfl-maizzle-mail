@@ -2,6 +2,10 @@
 
 The complete operator guide is [Brain Dead template author reference](../../docs/brain-dead-template-author-reference.md). It includes every supported section, field tables, copyable recipes, styling limits, builds, and troubleshooting.
 
+## Footer logo
+
+Use `footer.logo` to add hosted artwork with alt text. Choose `top-left`, `top-center`, `beside-address`, or `bottom-right` as its placement. See the [field reference](../../docs/brain-dead-template-author-reference.md#footer-logo) and [editable example](examples/footer-logo.md).
+
 ## Single-column image and link
 
 Put this section in the source's existing `sections:` list. Replace the example URLs with a hosted image and the intended destination. The image, title, and CTA button all use the item's `link`.
