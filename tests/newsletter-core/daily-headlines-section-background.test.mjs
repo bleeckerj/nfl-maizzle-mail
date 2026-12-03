@@ -89,6 +89,12 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     "    startsAt: '2026-11-13T12:00:00-08:00'",
     '    containerStyles:',
     "      contentPadding: '0 24px'",
+    '  - type: share_this',
+    '  - type: email_footer',
+    '    address: Near Future Laboratory',
+    'footer:',
+    '  footerCta:',
+    '    enabled: true',
     '---',
     '',
   ].join('\n'), 'utf8');
@@ -120,6 +126,19 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     assert.match(html, /<table[^>]*style="width:100%"[^>]*>\s*<tbody>\s*<tr><td style="padding-top:15px">\s*<\/td><\/tr>\s*<tr><td style="padding:0 0 10px;">[^<]*<h2[^>]*>Default ad remains uncolored<\/h2>/);
     assert.doesNotMatch(html, /background-color:#f5f4f0/);
     const { document } = new JSDOM(html).window;
+
+    // Keep both callouts on the same content edges as the surrounding rules.
+    for (const slot of ['share_this', 'footer_cta']) {
+      const callout = document.querySelector(`table[data-content-slot="${slot}"]`);
+      assert.ok(callout, slot);
+      const rows = [...callout.tBodies[0].rows];
+      assert.equal(rows.length, 2, slot);
+      for (const row of rows) {
+        assert.equal(row.cells[0].style.paddingLeft, '0px', slot);
+        assert.equal(row.cells[0].style.paddingRight, '0px', slot);
+      }
+    }
+
     const cards = [...document.querySelectorAll('table[data-section="calendar_event"]')];
     assert.equal(cards.length, 2);
     for (const [index, pixels] of [16, 24].entries()) {
