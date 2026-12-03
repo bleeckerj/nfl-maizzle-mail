@@ -69,6 +69,19 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     '  - type: calendar_event',
     '    title: Default calendar inset',
     "    startsAt: '2026-11-13T12:00:00-08:00'",
+    '    description: Bring a side project or a question to discuss.',
+    '    calendarLabel: Add to Google Calendar',
+    '    calendarLink:',
+    '      href: https://calendar.google.com/calendar/render?action=TEMPLATE&text=Fixture',
+    '      label: Fixture calendar link',
+    '      category: events',
+    '      intent: attend-event',
+    '    eventLabel: RSVP on Luma',
+    '    url:',
+    '      href: https://luma.com/nearfuturelaboratory',
+    '      label: Fixture event link',
+    '      category: events',
+    '      intent: attend-event',
     '    containerStyles:',
     "      backgroundColor: '#ffffff'",
     '  - type: calendar_event',
@@ -111,11 +124,36 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     assert.equal(cards.length, 2);
     for (const [index, pixels] of [16, 24].entries()) {
       const header = cards[index].querySelector('h2').closest('td');
-      const body = cards[index].querySelector('.article-copy-cell').closest('table').parentElement;
+      const date = cards[index].querySelector('.calendar-event-date');
+      const details = cards[index].querySelector('.calendar-event-details');
+      assert.equal(date.nextElementSibling, details);
+      const body = date.closest('table').parentElement;
       for (const cell of [header, body]) {
         assert.equal(cell.style.paddingLeft, `${pixels}px`);
         assert.equal(cell.style.paddingRight, `${pixels}px`);
       }
+    }
+
+    const actions = [...cards[0].querySelectorAll('.calendar-event-details > a')];
+    const renderedActions = actions.map(link => [link.textContent.replace(/\s+/g, ' ').trim(), new URL(link.href).hostname]);
+    assert.deepEqual(renderedActions, [
+      ['Add to Google Calendar', 'calendar.google.com'],
+      ['RSVP on Luma', 'luma.com'],
+    ]);
+    const fallbackAction = cards[1].querySelector('.calendar-event-details > a');
+    assert.match(fallbackAction.getAttribute('href'), /(?:^|\/)calendar\/\d{4}\/[^/]+\.ics$/);
+
+    // The date and details must both stack in the compiled phone-width stylesheet.
+    const phoneRules = [...document.styleSheets]
+      .flatMap(stylesheet => [...stylesheet.cssRules])
+      .filter(rule => /max-width:\s*599px/.test(rule.media?.mediaText ?? ''))
+      .flatMap(rule => [...rule.cssRules]);
+    for (const selector of ['.calendar-event-date', '.calendar-event-details']) {
+      const rule = phoneRules.find(candidate => candidate.selectorText?.split(',').map(part => part.trim()).includes(selector));
+      assert.ok(rule, `No phone-width layout rule for ${selector}`);
+      assert.equal(rule.style.getPropertyValue('display'), 'block');
+      assert.equal(rule.style.getPropertyPriority('display'), 'important');
+      assert.equal(rule.style.getPropertyValue('width'), '100%');
     }
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });

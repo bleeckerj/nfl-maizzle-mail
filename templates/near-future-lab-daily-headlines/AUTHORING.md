@@ -405,6 +405,34 @@ The build reads `/Users/julian/Code/nfl-editorial/src/content/jobs/<jobRef>.mdx`
 
 Markdown builds, JSON builds, and normalized exports resolve bare job references. Missing or draft jobs, unavailable registered destinations, and incomplete cards block output. The renderer and Maizzle test sender reject empty or literal `undefined` job titles or destinations. Do not work around a missing lookup by filling guessed job links into the newsletter.
 
+## Calendar event
+
+Add `calendar_event` directly to `sections`. Supply the event time with a UTC offset, its duration in minutes, and the IANA time zone. Use `url` for the event or RSVP page. `calendarLink` selects a separate calendar action. With that field omitted, the build links to the generated `.ics` file.
+
+```yaml
+- type: calendar_event
+  id: office-hours-n335
+  title: Office Hours N°335
+  startsAt: '2026-12-04T09:00:00-08:00'
+  durationMinutes: 90
+  timezone: America/Los_Angeles
+  location: Zoom
+  calendarLabel: Add to Google Calendar
+  calendarLink:
+    href: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Office+Hours+N%C2%B0335&dates=20261204T170000Z%2F20261204T183000Z&ctz=America%2FLos_Angeles&details=RSVP+on+Luma%3A+https%3A%2F%2Fluma.com%2F0h1mudgt&location=Zoom'
+    label: Office Hours N335 | Add to Google Calendar
+    category: events
+    intent: attend-event
+  eventLabel: RSVP on Luma
+  url:
+    href: https://luma.com/0h1mudgt
+    label: Office Hours N335 | RSVP
+    category: events
+    intent: attend-event
+```
+
+For a new event, verify the RSVP page and set the Google Calendar `dates` to the same start and end instants in UTC. The card places the date beside the description and links on desktop. At 599px and below, the date appears above them.
+
 ## Sharing and commissions
 
 A public issue with an `email_footer` gets a **Share this issue** callout above the footer. It offers **Forward by email** and **Open online** using the issue’s View Online destination. Add a `share_this` section to place it yourself or customize its copy and links.
