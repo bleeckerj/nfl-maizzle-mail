@@ -106,19 +106,62 @@ test('rendered job checks require every expected title and destination', () => {
   assert.throws(() => assertRenderedSpeculativeJobs('', expected), /section count/);
 });
 
-test('direct JSON and Markdown renderer builds expand the real reference-only FDAA card', async (t) => {
+test('direct JSON and Markdown builds render default, inset, and flush job cards', async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'newsletter-job-render-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const exec = promisify(execFile);
+  const issue = source();
+  issue.sections.push({
+    type: 'speculative-job',
+    title: 'Inset jobs',
+    containerStyles: {
+      backgroundColor: '#f1ffb9',
+      padding: '8px 30px 10px',
+      contentPadding: '0 16px',
+      paddingLeft: '20px',
+    },
+    cardStyles: { padding: '6px 0' },
+    items: [{ jobRef }, { jobRef, cardStyles: { paddingBottom: '2px' } }],
+  }, {
+    type: 'speculative-job',
+    title: 'Flush jobs',
+    containerStyles: { padding: '0' },
+    cardStyles: { padding: '0' },
+    items: [{ jobRef }],
+  });
+  const serialized = JSON.stringify(issue, null, 2);
+  const edges = (style) => [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft];
+
   for (const extension of ['json', 'md']) {
     const inputPath = path.join(root, `issue.${extension}`);
-    await writeFile(inputPath, extension === 'json' ? JSON.stringify(source()) : `---\ntemplate: near-future-lab-daily-headlines\ntitle: Reference-only job regression\nsections:\n- type: speculative-job\n  title: Tomorrow's Jobs Today\n  items:\n  - jobRef: ${jobRef}\n---\n`);
+    await writeFile(inputPath, extension === 'json' ? serialized : `---\n${serialized}\n---\n`);
     await exec(process.execPath, [path.join(repoRoot, 'scripts/build-newsletter.mjs'), inputPath, `job-${extension}`, `--output-dir=${root}`, '--preview', '--no-open'], { cwd: repoRoot, maxBuffer: 2_000_000 });
     const html = await readFile(path.join(root, `job-${extension}.html`), 'utf8');
     const dom = new JSDOM(html);
     try {
-      const section = dom.window.document.querySelector('[data-section="speculative-job"]');
+      const sections = [...dom.window.document.querySelectorAll('[data-section="speculative-job"]')];
+      assert.equal(sections.length, 3);
+      const [section] = sections;
       assert.equal(section.querySelector('h3').textContent.trim(), title);
+
+      const expectations = [
+        { outer: ['15px', '0px', '15px', '0px'], inner: [['24px', '0px', '24px', '0px']] },
+        { outer: ['8px', '16px', '10px', '20px'], inner: [['6px', '0px', '6px', '0px'], ['6px', '0px', '2px', '0px']] },
+        { outer: ['0px', '0px', '0px', '0px'], inner: [['0px', '0px', '0px', '0px']] },
+      ];
+      for (const [index, jobSection] of sections.entries()) {
+        const { outer, inner } = expectations[index];
+        const cards = [...jobSection.querySelectorAll('h3')];
+        assert.equal(cards.length, inner.length);
+        const label = jobSection.previousElementSibling.querySelector('h2').closest('td').style;
+        assert.equal(label.paddingRight, outer[1]);
+        assert.equal(label.paddingLeft, outer[3]);
+        for (const [cardIndex, heading] of cards.entries()) {
+          assert.deepEqual(edges(heading.closest('table').parentElement.style), outer);
+          assert.deepEqual(edges(heading.closest('td').style), inner[cardIndex]);
+        }
+        assert.equal(jobSection.tBodies[0].rows.length, inner.length);
+      }
       assert.match(section.querySelector('h3').closest('a').href, /platform-counter-inference-analyst--025130ba5abaa370920b6b49$/);
       assert.ok(section.querySelectorAll('img').length >= 2, 'job media and company logo must render');
       assert.doesNotThrow(() => assertRenderedSpeculativeJobs(html));

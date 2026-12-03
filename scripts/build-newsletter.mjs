@@ -55,7 +55,11 @@ import {
   DENSE_DISCOVERY_LOCKED_INTRO_TYPOGRAPHY_PROPERTIES,
   resolveIntroContentStyles,
 } from '../lib/newsletter-core/resolve-intro-content-styles.mjs';
-import { resolveSectionBackgroundStyle, resolveSectionContentPadding } from '../lib/newsletter-core/section-background.mjs';
+import {
+  resolveDailyHeadlinesJobPadding,
+  resolveSectionBackgroundStyle,
+  resolveSectionContentPadding,
+} from '../lib/newsletter-core/section-background.mjs';
 
 const DARK_MODE_FLATTEN_DISABLE_FLAG = '--no-dark-mode-flatten';
 const DARK_MODE_FLATTEN_COLORS = {
@@ -1916,6 +1920,9 @@ async function buildNewsletter() {
             { withoutImportant: mobileLockTypographyProperties },
           );
           if (section.type === 'speculative-job') {
+            if (templateName === 'near-future-lab-daily-headlines') {
+              section.speculativeJobPadding = resolveDailyHeadlinesJobPadding(incomingContainerStyles);
+            }
             const sectionContentStyles = {
               ...section.contentStyles,
             };

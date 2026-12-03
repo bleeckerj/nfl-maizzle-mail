@@ -1270,6 +1270,10 @@
                   "containerStyles": {
                     "$ref": "#/definitions/speculativeJobSurfaceStyles"
                   },
+                  "cardStyles": {
+                    "$ref": "#/definitions/speculativeJobSurfaceStyles",
+                    "description": "Default inner styles for all job cards in this section. An item's cardStyles can override these values."
+                  },
                   "items": {
                     "type": "array",
                     "minItems": 1,
@@ -2278,7 +2282,7 @@
         "object",
         "null"
       ],
-      "description": "Optional surface styles for a speculative job section or card. containerStyles controls the whole jobs area; cardStyles is an optional inner job surface. backgroundColor accepts a solid CSS color or gradient, and backgroundGradient can provide a separate gradient enhancement.",
+      "description": "Surface styles for a speculative job section or card. containerStyles controls the shared background and the space around each listing. Section cardStyles supplies inner card defaults. Item cardStyles can override them. backgroundColor accepts a solid CSS color or gradient, with an optional backgroundGradient enhancement.",
       "properties": {
         "backgroundColor": {
           "type": "string",
@@ -2304,7 +2308,7 @@
         "padding": {
           "type": "string",
           "pattern": "^[^;{}<>]+$",
-          "description": "CSS padding shorthand for the inner speculative-job copy surface. Daily Headlines defaults to 24px 0 so the logo and copy share the full-width media edges.",
+          "description": "In containerStyles, sets the padding around each job, with 15px 0 as the default. In cardStyles, sets padding inside the copy area, with 24px 0 as the default. Quoted values such as '8px 0' give explicit zero side padding.",
           "examples": [
             "16px"
           ]

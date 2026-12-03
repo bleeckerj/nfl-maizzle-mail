@@ -395,11 +395,18 @@ A reference-only job section is sufficient:
 ```yaml
 - type: speculative-job
   title: Tomorrow's Jobs Today
-  items:
-  - jobRef: fdaa/platform-counter-inference-analyst
   containerStyles:
     backgroundColor: '#ffffff'
+    padding: '8px 20px'
+  cardStyles:
+    padding: '6px 0'
+  items:
+  - jobRef: fdaa/platform-counter-inference-analyst
 ```
+
+`containerStyles.padding` sets the inset around each job inside the colored area. The example gives each listing 8 px above and below and 20 px on each side. Set it to `'8px 0'` for zero side padding. Use the usual CSS order of top, right, bottom, and left for four values. The title shares the side inset. Existing `contentPadding` still supplies a horizontal inset, and the individual `paddingTop`, `paddingRight`, `paddingBottom`, and `paddingLeft` settings take precedence.
+
+Set section-level `cardStyles.padding` for the space inside every job’s copy area. Use `items[].cardStyles` to override one listing. The default outer inset is `'15px 0'` and the default copy padding is `'24px 0'`.
 
 The build reads `/Users/julian/Code/nfl-editorial/src/content/jobs/<jobRef>.mdx`, expands its newsletter copy, company logo, and media, and resolves the destination through the active publication registry. Preserve `company/role` syntax. A `jobRef` is a source reference, not a public URL.
 

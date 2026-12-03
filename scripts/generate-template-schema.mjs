@@ -558,10 +558,13 @@ function applyDerivedSchemaOverrides(schema, entryAbsPath) {
 
   const speculativeJobVariant = findTypedSectionVariant(schema, 'speculative-job');
   if (speculativeJobVariant?.properties) {
+    const isDailyHeadlines = templateId === 'near-future-lab-daily-headlines';
     schema.definitions = schema.definitions || {};
     schema.definitions.speculativeJobSurfaceStyles = {
       type: ['object', 'null'],
-      description: "Optional surface styles for a speculative job section or card. containerStyles controls the whole jobs area; cardStyles is an optional inner job surface.",
+      description: isDailyHeadlines
+        ? 'Surface styles for a speculative job section or card. containerStyles sets the shared background and padding around each listing. Section cardStyles sets inner defaults that individual cards can override.'
+        : 'Optional surface styles for a speculative job section or card. containerStyles controls the whole jobs area; cardStyles is an optional inner job surface.',
       properties: {
         backgroundColor: { type: 'string', minLength: 1 },
         backgroundGradient: {
@@ -569,7 +572,11 @@ function applyDerivedSchemaOverrides(schema, entryAbsPath) {
           pattern: '^linear-gradient\\([^;{}<>]+\\)$',
         },
         contentPadding: { type: 'string', pattern: '^[^;{}<>]+$' },
-        padding: { type: 'string', pattern: '^[^;{}<>]+$' },
+        padding: {
+          type: 'string',
+          pattern: '^[^;{}<>]+$',
+          ...(isDailyHeadlines ? { description: 'Sets the space around each job in containerStyles and the inner copy padding in cardStyles.' } : {}),
+        },
         paddingTop: { type: 'string', pattern: '^[^;{}<>]+$' },
         paddingRight: { type: 'string', pattern: '^[^;{}<>]+$' },
         paddingBottom: { type: 'string', pattern: '^[^;{}<>]+$' },
@@ -587,6 +594,7 @@ function applyDerivedSchemaOverrides(schema, entryAbsPath) {
       title: { type: 'string', minLength: 1 },
       section_label: { type: 'string', minLength: 1 },
       containerStyles: { $ref: '#/definitions/speculativeJobSurfaceStyles' },
+      ...(isDailyHeadlines ? { cardStyles: { $ref: '#/definitions/speculativeJobSurfaceStyles' } } : {}),
       items: {
         type: 'array',
         minItems: 1,

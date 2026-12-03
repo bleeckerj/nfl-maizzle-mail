@@ -297,7 +297,7 @@ Dense Discovery and Daily Headlines render a black Short Takes brand bar, the co
 
 
 `speculative-job`
-: Canonical-job-backed card. Author `items[0].jobRef`; the build hydrates the company identity, role copy, full-width media, and public job URL from `/Users/julian/Code/nfl-editorial/src/content/jobs/<jobRef>.mdx`. The default copy surface uses `24px 0` padding so its left and right edges align with the media. Set `containerStyles.backgroundColor` on the section to author its complete background from Markdown. Use `items[].cardStyles` only for an intentional inner card surface or padding override.
+: Canonical-job-backed card. Author `items[0].jobRef`; the build hydrates the company identity, role copy, full-width media, and public job URL from `/Users/julian/Code/nfl-editorial/src/content/jobs/<jobRef>.mdx`. The default copy surface uses `24px 0` padding so its left and right edges align with the media. Set `containerStyles.backgroundColor` for the shared background and `containerStyles.padding` for the space around each job. Use section `cardStyles.padding` for the inner copy inset and `items[].cardStyles` for a single-card override. See the [job card authoring guide](AUTHORING.md#job-card).
 
 Markdown builds, JSON builds, and normalized exports resolve a bare `jobRef` through the canonical Editorial job and active publication registry. Missing or draft jobs and unavailable published destinations block output. Resolved cards must contain a title and destination; the final HTML and SES test sender reject incomplete job cards. The authoring source remains reference-only.
 
