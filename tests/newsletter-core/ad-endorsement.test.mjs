@@ -25,6 +25,8 @@ function makeInventory(directory) {
   const inventory = [
     { ...shoyu, endorsement: { text: headline, style: 'gift-card', fontFamily: 'Georgia', backgroundColor: '#b2182b' } },
     { ...bedtime, endorsement: { text: 'Bedtime gift & charging cable', style: 'rubber-stamp', fontFamily: 'Input Mono' } },
+    { ...shoyu, id: `${shoyuId}-coupon-fixture`, endorsement: { text: 'Holiday coupon', style: 'coupon' } },
+    { ...bedtime, id: `${bedtimeId}-evergreen-fixture`, endorsement: { text: 'Holiday gift selection', style: 'evergreen' } },
   ];
   const file = path.join(directory, 'src/content/ads.json');
   const iconPath = path.join(directory, 'shared/ads/commerce-icons.json');
@@ -35,8 +37,8 @@ function makeInventory(directory) {
   return { file, inventory };
 }
 
-function fixtureSource(template) {
-  const ads = [shoyuId, bedtimeId].map((adId) => ({ type: 'ad-block', items: [{ adId }] }));
+function fixtureSource(template, inventory) {
+  const ads = inventory.map(({ id: adId }) => ({ type: 'ad-block', items: [{ adId }] }));
   if (template === 'standard-correspondence') {
     return {
       template, subject: 'Endorsement layout check', body: 'Personal correspondence body.',
@@ -55,7 +57,7 @@ function fixtureSource(template) {
           headline: 'Nested sponsor', lede: '<p>Before the endorsement.</p>',
           body_blocks: [ads[1], { type: 'text', html: '<p>After the endorsement.</p>' }],
         }],
-      }],
+      }, ...ads.slice(2)],
     };
   }
   if (template === 'nfl-strategic-signals') {
@@ -79,7 +81,7 @@ for (const template of [
     context.after(() => fs.rmSync(directory, { recursive: true, force: true }));
     const { file, inventory } = makeInventory(directory);
     const source = path.join(directory, `${template}.json`);
-    fs.writeFileSync(source, JSON.stringify(fixtureSource(template)));
+    fs.writeFileSync(source, JSON.stringify(fixtureSource(template, inventory)));
     const correspondence = template === 'standard-correspondence';
     const script = correspondence ? 'build-correspondence-outputs.mjs' : 'build-newsletter.mjs';
     const modes = correspondence ? ['--strict-schema'] : ['--preview', '--strict-schema'];
@@ -103,20 +105,18 @@ for (const template of [
       assert.equal(textCell.textContent.trim(), ad.endorsement.text);
       assert.equal(image.src, ad.media.src);
       assert.equal(image.style.height, 'auto');
+      assert.equal(endorsement.getAttribute('width'), '100%');
+      assert.equal(endorsement.style.width, '100%');
+      assert.equal(image.style.width, '100%');
+      assert.equal(endorsement.parentElement.style.padding, '0px');
+      assert.equal(image.closest('td').style.padding, '0px');
+      assert.equal(endorsement.closest('tr').parentElement, image.closest('tr').parentElement);
       assert.ok(endorsement.compareDocumentPosition(image) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
     }
     const shoyu = document.querySelector(`[data-ad-card="${shoyuId}"]`);
     const gift = shoyu.querySelector('[data-ad-endorsement-style="gift-card"] td');
-    const giftTable = gift.closest('table');
-    const giftImage = shoyu.querySelector('img');
     assert.equal(gift.getAttribute('bgcolor'), '#b2182b');
     assert.match(gift.style.fontFamily, /^Georgia/);
-    assert.equal(giftTable.getAttribute('width'), '100%');
-    assert.equal(giftTable.style.width, '100%');
-    assert.equal(giftImage.style.width, '100%');
-    assert.equal(giftTable.parentElement.style.padding, '0px');
-    assert.equal(giftImage.closest('td').style.padding, '0px');
-    assert.equal(giftTable.parentElement.closest('tr').parentElement, giftImage.closest('tr').parentElement);
     assert.match(shoyu.textContent, /\$699\.99/);
 
     if (template === 'dense-discovery') {
