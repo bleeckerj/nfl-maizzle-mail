@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+// Compile one Markdown or JSON correspondence source into HTML, resolving
+// optional Editorial ads by ID and preserving the authored signature and footer.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -17,6 +19,9 @@ import {
 } from '../lib/correspondence-email/index.mjs';
 import { sendSesTestEmail } from '../lib/email-send/ses-test-mailer.mjs';
 import { hardenEmailHtmlForMobile } from '../lib/newsletter-core/email-html-hardening.mjs';
+import { hydrateAdBlockSections } from '../lib/newsletter-core/hydrate-ad-blocks.mjs';
+import { normalizeNewsletterLinkTracking } from '../lib/newsletter-core/link-tracking-metadata.mjs';
+import { renderNewsletterAdCards } from '../lib/newsletter-core/render-newsletter-ad-cards.mjs';
 
 dotenv.config({ quiet: true });
 
@@ -162,6 +167,13 @@ export async function buildCorrespondenceEmail({
     repoRoot,
     strict: args.includes('--strict-schema'),
   });
+  hydrateAdBlockSections(data, repoRoot, { logger });
+  if (data.sections?.length) normalizeNewsletterLinkTracking({ sections: data.sections });
+
+  // Maizzle merges programmatic locals with the active newsletter's config.
+  // Scope correspondence placements to its own locals so those arrays stay separate.
+  const { sections: adSections, ...correspondenceLocals } = data;
+  correspondenceLocals.correspondence = { ...data.correspondence, adSections };
 
   const templateDir = path.join(repoRoot, 'templates', templateName);
   if (!fs.existsSync(path.join(templateDir, 'newsletter.html'))) {
@@ -175,6 +187,7 @@ export async function buildCorrespondenceEmail({
     process.chdir(repoRoot);
     log('Rendering with Maizzle');
     await maizzleBuild('production', {
+      events: { afterRender: (html) => renderNewsletterAdCards(html, data) },
       build: {
         command: 'build',
         templates: {
@@ -213,7 +226,7 @@ export async function buildCorrespondenceEmail({
       minify: {
         removeUnusedCSS: false,
       },
-      locals: data,
+      locals: correspondenceLocals,
     });
   } finally {
     process.chdir(originalCwd);

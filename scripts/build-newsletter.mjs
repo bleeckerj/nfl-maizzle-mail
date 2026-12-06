@@ -4,7 +4,7 @@ import { assertRenderedSpeculativeJobs } from '../lib/newsletter-core/speculativ
 import { prepareSpeculativeJobBackground } from '../lib/newsletter-core/speculative-job-background.mjs';
 import { styleDailyHeadlinesArticleLinks } from '../lib/newsletter-core/daily-headlines-article-links.mjs';
 import { resolveNewsletterTheme } from '../lib/newsletter-core/resolve-newsletter-theme.mjs';
-import { renderCommerceBands } from '../lib/newsletter-core/render-commerce-bands.mjs';
+import { renderNewsletterAdCards } from '../lib/newsletter-core/render-newsletter-ad-cards.mjs';
 import { STRATEGIC_SIGNALS_TEMPLATE } from '../lib/newsletter-core/strategic-signals-data.mjs';
 import { injectStrategicSignalsShare } from '../lib/newsletter-core/strategic-signals-publication.mjs';
 import { renderStrategicSignalsText } from '../lib/newsletter-core/strategic-signals-text.mjs';
@@ -139,7 +139,7 @@ async function buildPopupJobsMailTemplate({ repoRoot, newsletterData, templateNa
   fs.rmSync(buildDir, { recursive: true, force: true });
 
   await maizzleBuild('production', {
-    events: { afterRender: (html, config) => renderCommerceBands(html, config.locals) },
+    events: { afterRender: (html, config) => renderNewsletterAdCards(html, config.locals) },
     build: {
       command: 'build',
       templates: {

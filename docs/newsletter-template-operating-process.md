@@ -136,6 +136,8 @@ Author-facing source:
 The draft should not include ad URLs or ad media URLs. `lib/newsletter-core/hydrate-ad-blocks.mjs` hydrates ad content from `/Users/julian/Code/nfl-editorial/src/content/ads.json`.
 Set `show_bottom_rule: false` when a specific ad placement should omit the light divider after the ad.
 
+Use the ad's optional `endorsement` in the Editorial inventory to add live text above the original image, including for placements with an older snapshot preference. Edit `text`, `style`, `fontFamily`, and `backgroundColor` there. Delete the field to remove the endorsement. The newsletter keeps the same `adId`, and the ad's image, copy, and live price come from its inventory entry.
+
 Hydrated ad-block links carry `linkRole: advertisement`. They receive a content category only when the ad inventory or authored content supplies one; `ad-block` is a rendering type and is never emitted as a semantic category. To provide semantic metadata for a specific placement, author the item content and link as:
 
 ```yaml

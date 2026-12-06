@@ -1,6 +1,6 @@
 # Standard Correspondence Template
 
-`standard-correspondence` is for one-off HTML email correspondence generated with the Maizzle toolchain. It intentionally omits newsletter-only affordances: no unsubscribe link, no view-online link, no public archive URL, no ad hydration, and no link-tracking manifest.
+`standard-correspondence` is for one-off HTML email correspondence generated with the Maizzle toolchain. The builder leaves unsubscribe links under the author's control and generates correspondence without a view-online link, public archive URL, or link-tracking manifest.
 
 The body renders as general correspondence first. An optional shared-items block can appear below the signature with either two or four link items.
 The default type stack is `Courier New, Courier, monospace`, applied to the email's
@@ -36,6 +36,7 @@ The `--send-test` flag validates links and sends the rendered HTML through the s
 - `from` - optional preview header metadata, shown only when `showFromHeader: true`.
 - `signature` - optional signature name plus `lines` rendered after the Markdown body. The name is not bolded; `lines` may contain Markdown links and render after a visible pause.
 - `sharedItems` - optional `{ heading, items }` block rendered below the signature as a grid. The item count must be either two or four. Items may include `image: { src, alt }`, `imageUrl`, or `imageSrc`.
+- `sections` - optional list of `{ type: ad-block, items: [{ adId: example-ad-id }] }` sections. Ads appear above the footer, with live endorsement text when the Editorial inventory supplies it.
 - `footerNote` - optional explicitly authored personal note; empty by default. Do not add generic reply instructions.
 - `footerLinks` - optional personal links, each `{ href, label, icon?: { src, alt } }`. Icons use a compact, left-aligned 24px row, adapted from Dense Discovery. The personal footer contains no icon-provider credit or divider.
 

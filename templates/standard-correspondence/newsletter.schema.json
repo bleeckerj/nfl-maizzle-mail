@@ -27,6 +27,31 @@
         "Short preview text that appears in email clients"
       ]
     },
+    "sections": {
+      "type": "array",
+      "description": "Optional Editorial ads between the correspondence content and footer. Each inventory ad supplies its own artwork, copy, and optional live endorsement.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "items"],
+        "properties": {
+          "type": { "const": "ad-block" },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["adId"],
+              "properties": {
+                "adId": { "type": "string", "pattern": "\\S" }
+              }
+            }
+          }
+        }
+      }
+    },
     "correspondence": {
       "type": "object",
       "required": [

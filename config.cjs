@@ -12,9 +12,9 @@ const templateName = newsletterData.template || 'wirecutter';
 module.exports = {
   events: {
     async afterRender(html, config) {
-      const { renderCommerceBands } = await import('./lib/newsletter-core/render-commerce-bands.mjs');
+      const { renderNewsletterAdCards } = await import('./lib/newsletter-core/render-newsletter-ad-cards.mjs');
       const { fitBrainDeadImages } = await import('./lib/newsletter-core/fit-brain-dead-images.mjs');
-      return fitBrainDeadImages(renderCommerceBands(html, config.locals));
+      return fitBrainDeadImages(renderNewsletterAdCards(html, config.locals));
     },
   },
   build: {

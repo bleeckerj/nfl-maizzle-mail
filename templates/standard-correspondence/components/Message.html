@@ -60,6 +60,17 @@
         </div>
       </if>
 
+      <if condition="Array.isArray(correspondence.adSections)">
+        <each loop="section, sectionIndex in correspondence.adSections">
+          <if condition="section.type === 'ad-block'">
+            <div style="padding:16px 0 0;">
+              <if condition="section.title"><p class="correspondence-p">{{ section.title }}</p></if>
+              <component src="templates/dense-discovery/components/AdCard.html" locals='{"cardCorrespondence":true,"cardSectionIndex":{{ sectionIndex }},"cardItemIndex":0}'></component>
+            </div>
+          </if>
+        </each>
+      </if>
+
       <component src="templates/standard-correspondence/components/Footer.html"></component>
 
     </td>

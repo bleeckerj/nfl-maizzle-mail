@@ -1,7 +1,8 @@
 <script props>
   // Resolve original data by index so JSON attributes never double-escape ad text.
   (() => {
-    const outerSection = props.sections && props.sections[Number(props.cardSectionIndex)];
+    const sections = props.cardCorrespondence ? props.correspondence.adSections : props.sections;
+    const outerSection = sections && sections[Number(props.cardSectionIndex)];
     const parent = outerSection && props.cardArticleIndex != null
       ? outerSection.articles[Number(props.cardArticleIndex)] : outerSection;
     const section = parent
@@ -22,6 +23,9 @@
           <tr><td style="padding:0 0 6.4px;">
             <div data-ad-card-label style="font-family:InputMono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px !important;line-height:13px !important;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:#333333;margin:0;">{{ item.label }}</div>
           </td></tr>
+        </if>
+        <if condition="item.endorsement">
+          <tr><td style="padding:0;"><div data-ad-endorsement-id="{{ item.adId }}"></div></td></tr>
         </if>
         <if condition="item.image">
           <tr><td style="padding:0;line-height:0;font-size:0;">

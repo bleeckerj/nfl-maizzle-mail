@@ -482,11 +482,12 @@
         "ad": {
           "type": "object",
           "readOnly": true,
-          "description": "Generated header ad data; pruned from source before validation and hydrated from adId.",
+          "description": "Generated header ad data, pruned from source before validation and hydrated from adId. The optional inventory endorsement appears above the image.",
           "properties": {
             "adId": { "type": "string" },
             "image": { "type": "string" },
             "imageAlt": { "type": "string" },
+            "endorsement": { "type": "object", "description": "Render-only endorsement from the Editorial inventory." },
             "link": { "$ref": "#/definitions/authoredTrackedLink" }
           },
           "additionalProperties": false
@@ -1581,7 +1582,7 @@
                         ]
                       },
                       "adId": {
-                        "description": "Editorial inventory ID. Commerce ads render as Compact Band: original image, live logo and price, optional ratings, then sponsor.",
+                        "description": "Editorial inventory ID. Optional inventory endorsements render as live text above the original image. Commerce ads retain their Compact Band with live logo, price, and optional ratings.",
                         "type": [
                           "string",
                           "null"

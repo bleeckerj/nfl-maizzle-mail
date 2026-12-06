@@ -151,7 +151,7 @@
             "additionalProperties": false,
             "required": ["adId"],
             "properties": {
-              "adId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "examples": ["the-manual-pb-interstitial-01"]}
+              "adId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$", "description": "Editorial inventory ID. An optional inventory endorsement appears above the original ad image and in the plain-text alternative.", "examples": ["the-manual-pb-interstitial-01"]}
             }
           }
         }

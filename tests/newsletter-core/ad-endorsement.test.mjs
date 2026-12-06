@@ -1,0 +1,164 @@
+// Build all five email layouts from the same Editorial ad IDs. The temporary
+// inventory carries controlled endorsements and retains real source image URLs.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import matter from 'gray-matter';
+import { JSDOM } from 'jsdom';
+
+const run = promisify(execFile);
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const headline = '#3 Holiday Gift According To Algorithms!';
+const shoyuId = 'shoyu-4.8-llm-interstitial-01';
+const bedtimeId = 'bedtime-coherence-amplifier-skyscraper-01';
+
+function makeInventory(directory) {
+  const editorial = path.resolve(root, '../nfl-editorial');
+  const originals = JSON.parse(fs.readFileSync(path.join(editorial, 'src/content/ads.json'), 'utf8'));
+  const shoyu = originals.find((ad) => ad.id === shoyuId);
+  const bedtime = originals.find((ad) => ad.id === bedtimeId);
+  const inventory = [
+    { ...shoyu, endorsement: { text: headline, style: 'gift-card', fontFamily: 'Georgia', backgroundColor: '#b2182b' } },
+    { ...bedtime, endorsement: { text: 'Bedtime gift & charging cable', style: 'rubber-stamp', fontFamily: 'Input Mono' } },
+  ];
+  const file = path.join(directory, 'src/content/ads.json');
+  const iconPath = path.join(directory, 'shared/ads/commerce-icons.json');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.mkdirSync(path.dirname(iconPath), { recursive: true });
+  fs.copyFileSync(path.join(editorial, 'shared/ads/commerce-icons.json'), iconPath);
+  fs.writeFileSync(file, JSON.stringify(inventory));
+  return { file, inventory };
+}
+
+function fixtureSource(template) {
+  const ads = [shoyuId, bedtimeId].map((adId) => ({ type: 'ad-block', items: [{ adId }] }));
+  if (template === 'standard-correspondence') {
+    return {
+      template, subject: 'Endorsement layout check', body: 'Personal correspondence body.',
+      showSubject: true,
+      signature: { name: 'Correspondence Signature', lines: ['[https://nearfuturelaboratory.com](https://nearfuturelaboratory.com)'] },
+      sections: ads,
+    };
+  }
+  if (template === 'near-future-lab-daily-headlines') {
+    // Exercise a nested placement that previously supported composed snapshots.
+    ads[1].items[0].adRenderMode = 'snapshot';
+    ads[1].items[0].adSnapshotPreset = 'native';
+    return {
+      template, title: 'Endorsement layout check', sections: [ads[0], {
+        type: 'section_article_group', section_label: 'Article', articles: [{
+          headline: 'Nested sponsor', lede: '<p>Before the endorsement.</p>',
+          body_blocks: [ads[1], { type: 'text', html: '<p>After the endorsement.</p>' }],
+        }],
+      }],
+    };
+  }
+  if (template === 'nfl-strategic-signals') {
+    const source = matter(fs.readFileSync(path.join(root, `templates/${template}/signals-w47-y25.md`), 'utf8')).data;
+    source.sections = source.sections.flatMap((section) => section.type === 'ad-block' ? ads : [section]);
+    return source;
+  }
+
+  const source = matter(fs.readFileSync(path.join(root, `templates/${template}/campaign-starter.md`), 'utf8')).data;
+  source.sections.push(...ads);
+  if (template === 'dense-discovery') source.header = { adId: shoyuId };
+  return source;
+}
+
+for (const template of [
+  'near-future-lab-daily-headlines', 'brain-dead-template', 'standard-correspondence',
+  'dense-discovery', 'nfl-strategic-signals',
+]) {
+  test(`${template} renders editable endorsements above unchanged source artwork`, async (context) => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'newsletter-ad-endorsement-'));
+    context.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+    const { file, inventory } = makeInventory(directory);
+    const source = path.join(directory, `${template}.json`);
+    fs.writeFileSync(source, JSON.stringify(fixtureSource(template)));
+    const correspondence = template === 'standard-correspondence';
+    const script = correspondence ? 'build-correspondence-outputs.mjs' : 'build-newsletter.mjs';
+    const modes = correspondence ? ['--strict-schema'] : ['--preview', '--strict-schema'];
+    const build = (name) => run(process.execPath,
+      [`scripts/${script}`, source, name, `--output-dir=${directory}`, '--no-open', ...modes],
+      { cwd: root, env: { ...process.env, NFL_EDITORIAL_ADS_PATH: file }, maxBuffer: 4_000_000 });
+    await build(template);
+
+    const html = fs.readFileSync(path.join(directory, `${template}.html`), 'utf8');
+    const dom = new JSDOM(html);
+    context.after(() => dom.window.close());
+    const { document } = dom.window;
+    assert.equal(document.querySelector('[data-ad-endorsement-id]'), null);
+    for (const ad of inventory) {
+      const card = document.querySelector(`[data-ad-card="${ad.id}"]`);
+      assert.ok(card, `Missing ad card ${ad.id}`);
+      const endorsement = card.querySelector(`[data-ad-endorsement-style="${ad.endorsement.style}"]`);
+      assert.ok(endorsement, `Missing ${ad.endorsement.style} endorsement for ${ad.id}`);
+      const textCell = endorsement.querySelector('td');
+      const image = card.querySelector('img');
+      assert.equal(textCell.textContent.trim(), ad.endorsement.text);
+      assert.equal(image.src, ad.media.src);
+      assert.equal(image.style.height, 'auto');
+      assert.ok(endorsement.compareDocumentPosition(image) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
+    }
+    const shoyu = document.querySelector(`[data-ad-card="${shoyuId}"]`);
+    const gift = shoyu.querySelector('[data-ad-endorsement-style="gift-card"] td');
+    const giftTable = gift.closest('table');
+    const giftImage = shoyu.querySelector('img');
+    assert.equal(gift.getAttribute('bgcolor'), '#b2182b');
+    assert.match(gift.style.fontFamily, /^Georgia/);
+    assert.equal(giftTable.getAttribute('width'), '100%');
+    assert.equal(giftTable.style.width, '100%');
+    assert.equal(giftImage.style.width, '100%');
+    assert.equal(giftTable.parentElement.style.padding, '0px');
+    assert.equal(giftImage.closest('td').style.padding, '0px');
+    assert.equal(giftTable.parentElement.closest('tr').parentElement, giftImage.closest('tr').parentElement);
+    assert.match(shoyu.textContent, /\$699\.99/);
+
+    if (template === 'dense-discovery') {
+      const headerGift = document.querySelector('.header [data-ad-endorsement-style="gift-card"]');
+      const headerImage = document.querySelector('.header img');
+      assert.equal(headerGift.style.width, '100%');
+      assert.equal(headerImage.style.width, '100%');
+      assert.equal(headerGift.parentElement, headerImage.closest('td'));
+    }
+    if (correspondence || template === 'nfl-strategic-signals') {
+      const plainText = fs.readFileSync(path.join(directory, `${template}.txt`), 'utf8');
+      assert.ok(plainText.includes(headline));
+    }
+    if (correspondence) {
+      assert.equal(document.querySelector('h1').textContent.trim(), 'Endorsement layout check');
+      assert.match(document.body.textContent, /Correspondence Signature/);
+      const signatureLink = document.querySelector('a[href="https://nearfuturelaboratory.com"]');
+      assert.equal(signatureLink.textContent.replace(/\u200b/g, '').trim(), 'https://nearfuturelaboratory.com');
+    }
+
+    if (correspondence || template === 'nfl-strategic-signals') {
+      const newHeadline = 'New headline from the same ad ID';
+      const editedName = `edited-${template}`;
+      inventory[1].endorsement = { text: newHeadline, style: 'coupon', fontFamily: 'Arial' };
+      delete inventory[0].endorsement;
+      fs.writeFileSync(file, JSON.stringify(inventory));
+      await build(editedName);
+      const edited = new JSDOM(fs.readFileSync(path.join(directory, `${editedName}.html`), 'utf8'));
+      context.after(() => edited.window.close());
+      const editedShoyu = edited.window.document.querySelector(`[data-ad-card="${shoyuId}"]`);
+      const editedBedtime = edited.window.document.querySelector(`[data-ad-card="${bedtimeId}"]`);
+      const coupon = editedBedtime.querySelector('[data-ad-endorsement-style="coupon"] td');
+      assert.equal(coupon.textContent.trim(), newHeadline);
+      assert.match(coupon.style.fontFamily, /^Arial/);
+      assert.match(editedShoyu.textContent, /\$699\.99/);
+      assert.equal(editedShoyu.querySelector('img').src, inventory[0].media.src);
+      assert.equal(editedShoyu.querySelector('[data-ad-endorsement-style]'), null);
+      assert.equal(editedBedtime.querySelector('img').src, inventory[1].media.src);
+      const plainText = fs.readFileSync(path.join(directory, `${editedName}.txt`), 'utf8');
+      assert.ok(plainText.includes(newHeadline));
+      assert.ok(!plainText.includes(headline));
+      assert.match(plainText, /\$699\.99/);
+    }
+  });
+}
