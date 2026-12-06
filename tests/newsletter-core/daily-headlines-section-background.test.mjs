@@ -90,6 +90,10 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     '    containerStyles:',
     "      contentPadding: '0 24px'",
     '  - type: share_this',
+    '    online_url: https://example.com/newsletter/issue',
+    '  - type: share_this',
+    '    statement: Share this later.',
+    '    email_href: "mailto:?subject=Custom"',
     '  - type: email_footer',
     '    address: Near Future Laboratory',
     'footer:',
@@ -138,6 +142,15 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
         assert.equal(row.cells[0].style.paddingRight, '0px', slot);
       }
     }
+
+    const [linkedShare, unlinkedShare] = document.querySelectorAll('table[data-content-slot="share_this"]');
+    const [forward, online] = linkedShare.querySelectorAll('.share-cta-button');
+    assert.equal(forward.textContent.trim(), 'Forward by email');
+    assert.match(new URL(forward.href).searchParams.get('body'), /https:\/\/example\.com\/newsletter\/issue$/);
+    assert.equal(online.href, 'https://example.com/newsletter/issue');
+    assert.equal(unlinkedShare.querySelector('.share-cta-copy').textContent.trim(), 'Share this later.');
+    assert.equal(unlinkedShare.querySelectorAll('.share-cta-button').length, 0);
+    assert.equal(unlinkedShare.tBodies[0].rows.length, 1);
 
     const cards = [...document.querySelectorAll('table[data-section="calendar_event"]')];
     assert.equal(cards.length, 2);

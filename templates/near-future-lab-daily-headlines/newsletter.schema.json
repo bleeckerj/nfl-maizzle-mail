@@ -1795,7 +1795,7 @@
               {
                 "type": "object",
                 "title": "Share This",
-                "description": "Slim 'share this issue' CTA bar (tinted, like the footer CTA). A short statement plus a 'Forward by email' button and an optional 'Open online' button. All copy is configurable; sensible defaults render when omitted.",
+                "description": "Slim 'share this issue' CTA bar with a short statement and configurable copy. The Forward by email and Open online buttons render when a public issue URL is available.",
                 "properties": {
                   "type": {
                     "const": "share_this"
@@ -1823,14 +1823,14 @@
                   },
                   "email_href": {
                     "type": "string",
-                    "description": "Optional override for the email button. When omitted, the canonical build derives a percent-encoded mailto: URL from online_url.",
+                    "description": "Optional override for the email button when online_url is available. If you omit this field, the build derives the mailto URL from online_url.",
                     "examples": [
                       "mailto:?subject=Newsletter&body=Check%20this%20out"
                     ]
                   },
                   "online_label": {
                     "type": "string",
-                    "description": "Label for the secondary (outline) button. Defaults to 'Open online →'. Button is omitted entirely if online_url is absent.",
+                    "description": "Label for the secondary (outline) button. Defaults to 'Open online →'. Both buttons are omitted when online_url is absent.",
                     "examples": [
                       "Label for the secondary (outline) button. Defaults to 'Open online →'. Button is omitted entirely if online_url is absent."
                     ]
