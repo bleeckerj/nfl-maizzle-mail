@@ -995,6 +995,18 @@
                           ]
                         },
                         "imageCaption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below the registry image, separate from the Short Take text." },
+                        "headline": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "description": "Optional plain-text headline for this issue. Defaults to the editorial inventory headline.",
+                          "examples": ["A Handbook of Homemade Compute"]
+                        },
+                        "bodyText": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "description": "Optional plain-text body for this issue. Write each paragraph on its own line. Defaults to the editorial inventory caption.",
+                          "examples": ["A handbook for building and maintaining computers at home."]
+                        },
                         "snapshotImage": {
                           "type": "object",
                           "description": "Legacy snapshot accepted for compatibility; email renders the registry image and text instead.",
@@ -1036,7 +1048,9 @@
                   "itemFields": [
                     "shortTakeId",
                     "snapshotImage",
-                    "imageCaption"
+                    "imageCaption",
+                    "headline",
+                    "bodyText"
                   ],
                   "requiredSectionFields": [
                     "type",

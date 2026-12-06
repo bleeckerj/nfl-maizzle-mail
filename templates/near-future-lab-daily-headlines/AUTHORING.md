@@ -556,15 +556,13 @@ Daily Headlines and Dense Discovery share the complete social-card controls. The
 
 Backoffice checks the resulting card again after starter cleanup and before writing. A null or incomplete card returns `saved: false` and preserves an existing draft when overwrite was requested. Authored optional settings on ordinary saves retain their existing behavior. Run `npm run test:newsletter-contracts` here and `npm run test:newsletter-starters` in Backoffice after changing the schema or generator.
 
-## Precomposed Short Takes
+## Short Takes
 
-Use a standalone Short Take section. The registry ID supplies the identity and any destination. An optional `snapshotImage` supplies a complete hosted card for that placement. The renderer displays it at its natural proportions and omits the separate brand rail, headline, review, and metadata rows.
+Use a standalone Short Take section. The registry ID supplies the image, alt text, default headline and caption, and any destination. For copy specific to an issue, set `headline`, `bodyText`, or both. Write each body paragraph on its own line. The email renders the headline and caption as selectable text. Older sources may still contain `snapshotImage`. The email uses the inventory photo.
 
 ```yaml
 - type: short-take
   items:
   - shortTakeId: handbook-of-homemade-compute
-    snapshotImage:
-      url: https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/145aba0a-5354-481a-b111-6cf6b1ca1100/public
-      altText: Handbook of Homemade Compute Short Take with the paperback and review.
+    headline: The Handbook of Homemade Compute
 ```

@@ -197,7 +197,7 @@ Supported templates use this compact source shape anywhere in `sections[]`:
     - shortTakeId: dhl-autonomous-catapult-delivery-trials
 ```
 
-Authors supply one registry id and no issue-level content overrides. `lib/newsletter-core/hydrate-short-takes.mjs` validates and resolves the record from `nfl-editorial/src/content/shortTakes.json`. The hydrated card includes the Photarium image, alt text, headline, caption, optional destination, optional edge metadata, and tracking category `short-take`.
+Authors supply one registry ID. Daily Headlines also accepts an optional plain-text `headline` and `bodyText` for the issue. `lib/newsletter-core/hydrate-short-takes.mjs` resolves the image, alt text, default headline and caption, destination, and edge metadata from `nfl-editorial/src/content/shortTakes.json`. The tracking category is `short-take`.
 
 Each section contains exactly one item. Multiple cards use multiple `short-take` sections in the required issue order. Email rendering preserves the complete source image and uses the available template column width.
 

@@ -126,7 +126,8 @@ test('Maizzle accepts every record in the current Editorial Short Take inventory
     hydrateShortTakeSections(newsletter, repoRoot, { logger: { log() {} } });
     assert.deepEqual(newsletter.sections.map(({ items }) => items[0].shortTakeId), inventory.map(({ id }) => id));
     newsletter.sections.forEach(({ items }, index) => {
-      assert.equal(items[0].image, inventory[index].image.url);
+      const source = inventory[index];
+      assert.equal(items[0].image, (source.images?.[0] ?? source.image).url);
     });
   });
 });
@@ -157,6 +158,28 @@ test('hydrateShortTakeSections preserves caption paragraph breaks', () => {
       newsletter.sections[0].items[0].caption,
       '<p>First paragraph.</p><p>Second paragraph with <strong>inline emphasis</strong>.</p>',
     );
+  });
+});
+
+test('Daily Headlines can use issue copy while retaining the inventory image and destination', () => {
+  withInventory([record({ url: 'https://example.com/short-take' })], ({ repoRoot }) => {
+    const sourceSection = section();
+    Object.assign(sourceSection.items[0], {
+      headline: 'A new headline',
+      bodyText: 'First paragraph.\n\nSecond paragraph with <em> text & symbols.',
+    });
+    const newsletter = { template: 'near-future-lab-daily-headlines', sections: [sourceSection] };
+
+    validateNewsletterDataAgainstSchema({ ...newsletter, title: 'A new headline' }, newsletter.template, {
+      repoRoot: REPO_ROOT, strict: true, logger: { log() {} },
+    });
+    hydrateShortTakeSections(newsletter, repoRoot, { logger: { log() {} } });
+
+    const item = newsletter.sections[0].items[0];
+    assert.equal(item.headline, 'A new headline');
+    assert.equal(item.caption, '<p>First paragraph.</p><p>Second paragraph with &lt;em&gt; text &amp; symbols.</p>');
+    assert.equal(item.image, PHOTARIUM_URL);
+    assert.equal(item.link.href, 'https://example.com/short-take');
   });
 });
 
