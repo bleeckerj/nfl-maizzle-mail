@@ -93,6 +93,19 @@ test('hydrateShortTakeSections resolves minimal and full records in source order
   });
 });
 
+test('hydrateShortTakeSections accepts an image list and uses its first image', () => {
+  const images = [
+    { url: 'https://imagedelivery.net/example/short-take-front/full', altText: 'Front view' },
+    { url: 'https://imagedelivery.net/example/short-take-rear/full', altText: 'Rear view' },
+  ];
+  withInventory([record({ image: undefined, images }), record({ id: 'single-image' })], ({ repoRoot }) => {
+    const newsletter = { sections: [section(), section('single-image')] };
+    hydrateShortTakeSections(newsletter, repoRoot, { logger: { log() {} } });
+    assert.equal(newsletter.sections[0].items[0].image, images[0].url);
+    assert.equal(newsletter.sections[1].items[0].image, PHOTARIUM_URL);
+  });
+});
+
 test('hydrateShortTakeSections preserves scalar maxWidth and HTTPS destinations', () => {
   withInventory([record({ url: 'https://example.com/short-take', maxWidth: '90%' })], ({ repoRoot }) => {
     const newsletter = { sections: [section()] };
