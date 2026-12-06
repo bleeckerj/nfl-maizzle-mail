@@ -72,6 +72,31 @@ function fixtureSource(template, inventory) {
   return source;
 }
 
+function assertGiftCardGraphic(endorsement) {
+  const card = endorsement.querySelector('[data-ad-endorsement-card]');
+  const ribbon = endorsement.querySelector('[data-ad-endorsement-ribbon]');
+  const edge = endorsement.querySelector('[data-ad-endorsement-ribbon-edge]');
+  const frame = endorsement.querySelector('[data-ad-endorsement-frame]');
+  const copy = endorsement.querySelector('[data-ad-endorsement-copy]');
+  assert.ok(card && ribbon && edge && frame && copy, 'Gift-card artwork and live copy must survive inlining');
+  assert.ok(card.contains(ribbon) && card.contains(edge));
+  assert.ok(card.contains(frame) && frame.contains(copy));
+  assert.equal(card.getAttribute('bgcolor'), '#b2182b');
+  assert.equal(card.style.padding, '4px');
+  assert.equal(frame.style.borderStyle, 'solid');
+  assert.equal(frame.style.width, '100%');
+  assert.equal(ribbon.getAttribute('bgcolor'), '#972239');
+  assert.equal(ribbon.getAttribute('width'), '10');
+  assert.equal(edge.getAttribute('bgcolor'), '#e5a472');
+  assert.equal(edge.getAttribute('width'), '1');
+  assert.equal(ribbon.getAttribute('aria-hidden'), 'true');
+  assert.equal(edge.getAttribute('aria-hidden'), 'true');
+  assert.match(copy.style.fontFamily, /^Georgia/);
+  assert.equal(copy.textContent.trim(), headline);
+  assert.equal(endorsement.querySelector('img'), null);
+  return copy;
+}
+
 for (const template of [
   'near-future-lab-daily-headlines', 'brain-dead-template', 'standard-correspondence',
   'dense-discovery', 'nfl-strategic-signals',
@@ -100,7 +125,9 @@ for (const template of [
       assert.ok(card, `Missing ad card ${ad.id}`);
       const endorsement = card.querySelector(`[data-ad-endorsement-style="${ad.endorsement.style}"]`);
       assert.ok(endorsement, `Missing ${ad.endorsement.style} endorsement for ${ad.id}`);
-      const textCell = endorsement.querySelector('td');
+      const textCell = ad.endorsement.style === 'gift-card'
+        ? assertGiftCardGraphic(endorsement)
+        : endorsement.querySelector('td');
       const image = card.querySelector('img');
       assert.equal(textCell.textContent.trim(), ad.endorsement.text);
       assert.equal(image.src, ad.media.src);
@@ -114,14 +141,12 @@ for (const template of [
       assert.ok(endorsement.compareDocumentPosition(image) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
     }
     const shoyu = document.querySelector(`[data-ad-card="${shoyuId}"]`);
-    const gift = shoyu.querySelector('[data-ad-endorsement-style="gift-card"] td');
-    assert.equal(gift.getAttribute('bgcolor'), '#b2182b');
-    assert.match(gift.style.fontFamily, /^Georgia/);
     assert.match(shoyu.textContent, /\$699\.99/);
 
     if (template === 'dense-discovery') {
       const headerGift = document.querySelector('.header [data-ad-endorsement-style="gift-card"]');
       const headerImage = document.querySelector('.header img');
+      assertGiftCardGraphic(headerGift);
       assert.equal(headerGift.style.width, '100%');
       assert.equal(headerImage.style.width, '100%');
       assert.equal(headerGift.parentElement, headerImage.closest('td'));
