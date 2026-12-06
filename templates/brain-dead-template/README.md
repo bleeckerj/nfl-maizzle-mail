@@ -14,7 +14,7 @@ Supported section types:
 
 - `dual-column` - image and copy sit side by side on wide screens, then stack on mobile.
 - `single-column` - each item stays full width on wide screens and mobile.
-- `ad-block` - one editorial ad hydrated from `nfl-editorial/src/content/ads.json` by `adId`.
+- `ad-block` - one or more Editorial ads from `nfl-editorial/src/content/ads.json`. Include one `adId` per item.
 - `short-take` - one registry-backed Short Take hydrated from `nfl-editorial/src/content/shortTakes.json` by `shortTakeId`.
 - `calendar_event` - a generated add-to-calendar card. The build writes an `.ics` file and injects `calendarLink`.
 - `inline_cta` - an edition-aware inline CTA block rendered in the authored section order before the closing offer/footer.

@@ -256,7 +256,7 @@ Keep the cover in `image_src`. Put opening paragraphs in `lede`, then add `body_
 ```
 
 `ad-block`
-: Inventory-backed ad card. Author only `items[0].adId`; the build looks up the ad in `/Users/julian/Code/nfl-editorial/src/content/ads.json` and hydrates URL, media, copy, sponsor, and tracking metadata. Exactly one item is allowed. Set `show_bottom_rule: false` to suppress the light divider after the ad.
+: Inventory-backed ad cards. Supply one `adId` per item. The build looks up each ad in `/Users/julian/Code/nfl-editorial/src/content/ads.json` and renders the list in order. Set `show_bottom_rule: false` to remove the divider after the block.
 
 ### Text, photographs, and ads in one intro
 

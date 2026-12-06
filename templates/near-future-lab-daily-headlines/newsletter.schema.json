@@ -845,7 +845,7 @@
               {
                 "type": "object",
                 "title": "Ad Block",
-                "description": "Inventory-backed ad card hydrated from nfl-editorial/src/content/ads.json. The shared card supports live endorsement text above the original image. Unendorsed composed snapshots retain their own chrome. Commerce uses Compact Band with the original image, live logo and price, optional rating strip, then sponsor. Supply items[0].adId.",
+                "description": "Inventory-backed ads rendered in the order supplied in items. Each item names an adId from nfl-editorial/src/content/ads.json. The shared card supports live endorsement text above the original image. Unendorsed composed snapshots retain their own chrome. Commerce uses Compact Band with the original image, live logo and price, optional rating strip, then sponsor.",
                 "properties": {
                   "type": {
                     "const": "ad-block"
@@ -881,7 +881,6 @@
                   "items": {
                     "type": "array",
                     "minItems": 1,
-                    "maxItems": 1,
                     "items": {
                       "type": "object",
                       "properties": {

@@ -36,7 +36,7 @@ The `--send-test` flag validates links and sends the rendered HTML through the s
 - `from` - optional preview header metadata, shown only when `showFromHeader: true`.
 - `signature` - optional signature name plus `lines` rendered after the Markdown body. The name is not bolded; `lines` may contain Markdown links and render after a visible pause.
 - `sharedItems` - optional `{ heading, items }` block rendered below the signature as a grid. The item count must be either two or four. Items may include `image: { src, alt }`, `imageUrl`, or `imageSrc`.
-- `sections` - optional list of `{ type: ad-block, items: [{ adId: example-ad-id }] }` sections. Ads appear above the footer, with live endorsement text when the Editorial inventory supplies it.
+- `sections` - optional list of `ad-block` sections. Include one `adId` per item. Ads appear above the footer in the order listed, with live endorsement text when the Editorial inventory supplies it.
 - `footerNote` - optional explicitly authored personal note; empty by default. Do not add generic reply instructions.
 - `footerLinks` - optional personal links, each `{ href, label, icon?: { src, alt } }`. Icons use a compact, left-aligned 24px row, adapted from Dense Discovery. The personal footer contains no icon-provider credit or divider.
 

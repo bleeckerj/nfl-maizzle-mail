@@ -125,13 +125,14 @@ Author-facing source:
 
 ```yaml
 - type: ad-block
-  title: "Tomorrow's Ads Today"
+  title: Holiday Gift Picks
   show_bottom_rule: true
-  description: |
-    Optional setup copy.
   items:
-    - adId: the-manual-pb-interstitial-01
+    - adId: shoyu-4.8-llm-interstitial-01-christmas
+    - adId: bedtime-coherence-amplifier-skyscraper-01-christmas
 ```
+
+List one or more catalog IDs under `items`. Brain Dead, Daily Headlines, Dense Discovery, Correspondence, and Strategic Signals each render the cards in the order listed. Each ad keeps its own artwork, copy, pricing, and endorsement.
 
 The draft should not include ad URLs or ad media URLs. `lib/newsletter-core/hydrate-ad-blocks.mjs` hydrates ad content from `/Users/julian/Code/nfl-editorial/src/content/ads.json`.
 Set `show_bottom_rule: false` when a specific ad placement should omit the light divider after the ad.

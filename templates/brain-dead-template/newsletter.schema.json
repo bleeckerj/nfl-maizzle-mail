@@ -959,7 +959,6 @@
           "then": {
             "properties": {
               "items": {
-                "maxItems": 1,
                 "items": {
                   "$ref": "#/definitions/adBlockSourceItem"
                 },

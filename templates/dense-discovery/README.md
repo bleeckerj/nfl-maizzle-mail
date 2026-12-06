@@ -58,7 +58,7 @@ sections:
 
 ## `ad-block` section
 
-`ad-block` renders a single, email-safe ad card in `dense-discovery`.
+`ad-block` renders an email-safe card for each `adId` under `items`, in the order listed.
 
 ### Frontmatter shape
 

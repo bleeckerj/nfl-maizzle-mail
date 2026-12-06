@@ -194,7 +194,7 @@ These are all eight section types in the current template. Use the spelling show
 | --- | --- | --- |
 | `single-column` | Full-width image above copy; items stack vertically. | `items[]`, with a required `title` on each item. |
 | `dual-column` | Image on the left and copy on the right; stacks on phones. | The same item fields as `single-column`. |
-| `ad-block` | Shared framed advertisement from the Editorial ad inventory. | Exactly one `items[].adId`. |
+| `ad-block` | Shared framed advertisements from the Editorial ad inventory. | One `adId` per item. Cards render in order. |
 | `short-take` | Short Take card with image, headline, caption, and optional edge copy. | Exactly one `items[].shortTakeId`. |
 | `ad-slot` | Hidden placement for a send-time advertisement. | No authored items needed. |
 | `short-take-slot` | Hidden placement for a send-time Short Take. | No authored items needed. |
@@ -681,19 +681,18 @@ Run the footer regression fixture with `node --test tests/newsletter-core/brain-
 
 ## Ads
 
-Use an inventory ID for an advertisement. This is a **section fragment**.
+List inventory IDs under `items`. This is a **section fragment**.
 
 ```yaml
 - type: ad-block
   title: From the shop
   description: <p>A selection from Near Future Laboratory.</p>
   items:
-    - adId: four-design-fiction-interstitial-01
+    - adId: shoyu-4.8-llm-interstitial-01-christmas
+    - adId: bedtime-coherence-amplifier-skyscraper-01-christmas
 ```
 
-Choose an existing ID from `nfl-editorial/src/content/ads.json`. The ID above is an example selection; confirm it exists in the current inventory before building. The builder loads the ad's image, accessibility text, title, description, sponsor, and destinations from that inventory.
-
-An ad section takes exactly one source item, containing only `adId`. For two ads, add two `ad-block` sections. The Brain Dead source schema rejects item-level overrides such as `image`, `link`, or `body` alongside `adId`. Update the inventory through its authoring workflow if the ad itself needs changes.
+Each item contains one `adId` from `nfl-editorial/src/content/ads.json`. The builder loads the artwork, accessibility text, copy, endorsement, and destination for each ad. It stacks the cards in the order listed. Edit individual ad fields in the inventory.
 
 The template uses the shared Dense Discovery ad card: 0.5px gray border, 12px inner padding, subtle shadow, and a monospaced label. Ads that are already composed snapshots keep their own framing. `title` and `description` above are the surrounding section copy. The template does not read `show_top_rule` or `show_bottom_rule` to add its own outer divider, even though those controls appear in shared authoring metadata.
 
