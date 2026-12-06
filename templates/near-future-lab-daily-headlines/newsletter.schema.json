@@ -575,7 +575,7 @@
                   },
                   "viewOnlineLink": {
                     "$ref": "#/definitions/trackedLink",
-                    "description": "Destination for the newsletter title image and the View online and Share this issue links. Authored URLs and tracked-link metadata are preserved. Public builds fill missing or placeholder links from the issue id when available."
+                    "description": "Optional destination for the newsletter title image and the View online and Share this issue links. Without this destination, the title image renders without a link. Authored URLs and tracked-link metadata are preserved."
                   },
                   "logo_src": {
                     "type": "string",
@@ -601,7 +601,7 @@
                   },
                   "title_src": {
                     "type": "string",
-                    "description": "Newsletter title image src; links to viewOnlineLink.",
+                    "description": "Newsletter title image URL. The image links to viewOnlineLink when available.",
                     "examples": [
                       "https://fpoimg.com/800x600?text=Title%20src&bg_color=e6e6e6&text_color=4FAAAA"
                     ]

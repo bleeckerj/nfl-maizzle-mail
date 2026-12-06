@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { JSDOM } from 'jsdom';
 
 import { sanitizeIntroStatementHtml } from '../../lib/newsletter-core/intro-statement-html.mjs';
 
@@ -30,7 +31,7 @@ test('sanitizeIntroStatementHtml preserves only simple statement markup', () => 
   );
 });
 
-test('daily-headlines intro statement accepts simple HTML in statement', () => {
+test('Daily Headlines renders intro markup and links title artwork only with a View Online URL', () => {
   const tempRoot = mkdtempSync(path.join(os.tmpdir(), 'intro-statement-html-'));
   const issuePath = path.join(tempRoot, 'issue.md');
   const outputDir = path.join(tempRoot, 'output');
@@ -46,6 +47,7 @@ test('daily-headlines intro statement accepts simple HTML in statement', () => {
       'sectionStylesFile: templates/near-future-lab-daily-headlines/section-styles.json',
       'sections:',
       '  - type: newsletter_masthead',
+      '    logo_href: https://example.com/',
       '    logo_src: https://example.com/logo.png',
       '    logo_alt: Near Future Laboratory',
       '    logo_width: 300',
@@ -53,6 +55,13 @@ test('daily-headlines intro statement accepts simple HTML in statement', () => {
       '    title_alt: Tomorrow News Today',
       '    title_width: 300',
       '    dateline: "June 10, 2026, 6:00 a.m. Pacific time"',
+      '  - type: newsletter_masthead',
+      '    logo_href: https://example.com/',
+      '    logo_src: https://example.com/logo.png',
+      '    logo_alt: Near Future Laboratory',
+      '    title_src: https://example.com/title.png',
+      '    title_alt: Published issue title',
+      '    viewOnlineLink: https://example.com/issue',
       '  - type: intro_statement',
       '    label: From the Editor',
       '    statement: |',
@@ -99,6 +108,11 @@ test('daily-headlines intro statement accepts simple HTML in statement', () => {
     );
 
     const html = readFileSync(path.join(outputDir, `${outputName}.html`), 'utf8');
+    const { document } = new JSDOM(html).window;
+    const titles = [...document.querySelectorAll('img.newsletter-title-logo')];
+    assert.deepEqual(titles.map(image => image.alt), ['Tomorrow News Today', 'Published issue title']);
+    assert.equal(titles[0].closest('a'), null);
+    assert.equal(titles[1].closest('a').getAttribute('href'), 'https://example.com/issue');
     const manifest = JSON.parse(
       readFileSync(path.join(outputDir, `${outputName}.link-tracking-manifest.json`), 'utf8'),
     );

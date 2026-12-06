@@ -340,7 +340,7 @@ test('validateRenderedHtmlLinks warns on broken rendered anchors with 404 status
     '<a href="https://example.com/ok">Ok</a>',
     '<a href="https://example.com/missing">Missing</a>',
     '</body></html>',
-  ].join('');
+  ].join('\n');
 
   assert.deepEqual(
     collectHtmlLinkCandidates(html).map((entry) => entry.url),
@@ -358,6 +358,26 @@ test('validateRenderedHtmlLinks warns on broken rendered anchors with 404 status
 
   assert.equal(result.errors.length, 0);
   assert.equal(result.warnings.length, 1);
-  assert.match(result.warnings[0], /HTTP 404/);
+  assert.match(result.warnings[0], /"Missing" \(HTML line 4\): https:\/\/example\.com\/missing \(HTTP 404\)/);
   assert.equal(result.validLinks, 2);
+});
+
+test('rendered placeholder links name the image and the line containing the href', async () => {
+  const html = [
+    '<!doctype html>',
+    '<a',
+    '  href="undefined"><img alt="Tomorrow&#39;s News Today" src="title.png"></a>',
+    '<!--[if mso]>',
+    '<a href="#" aria-label="Read the Outlook edition">Read more</a>',
+    '<![endif]-->',
+  ].join('\n');
+  const { errors } = await validateRenderedHtmlLinks(html, {
+    throwOnError: false,
+    logger: { log() {} },
+  });
+
+  assert.deepEqual(errors, [
+    `❌ "Tomorrow's News Today" (HTML line 3): placeholder href "undefined"`,
+    '❌ "Read the Outlook edition" (HTML line 5): placeholder href "#"',
+  ]);
 });

@@ -86,7 +86,7 @@ Managed-artifact View Online and sharing destinations come from the active publi
 
 Explicit local previews may use their provisioned server URL and must not be sent. Campaign builds suppress automatic public issue navigation. The shared `view-online-link.mjs` and publication-link validation modules own this behavior.
 
-Current template targets are Dense Discovery's `intro.viewOnlineLink` and Daily Headlines' `newsletter_masthead.viewOnlineLink`. A new target requires a schema declaration, injection behavior, and focused tests.
+Current template targets are Dense Discovery's `intro.viewOnlineLink` and Daily Headlines' `newsletter_masthead.viewOnlineLink`. Daily Headlines renders the title image without a link when its View Online destination is absent. A new target requires a schema declaration, injection behavior, and focused tests.
 
 ## Link Tracking Contract
 
