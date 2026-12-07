@@ -249,6 +249,22 @@ test('dense-discovery CTA honours arbitrary pixel lengths, zero, fonts, and para
   }
 });
 
+test('inline CTA artwork is optional and requires an HTTP(S) image URL and alt text', () => {
+  for (const template of ['dense-discovery', 'near-future-lab-daily-headlines', 'brain-dead-template']) {
+    const section = {
+      type: 'inline_cta', statement: 'Seminar details.',
+      primaryAction: { label: 'Register', url: { href: 'https://example.com/register', label: 'Seminar registration', category: 'events' } },
+    };
+    const validate = (artwork) => assertSchemaValid(template, {
+      template, title: 'CTA artwork issue', sections: [{ ...section, artwork }],
+    });
+    validate(undefined);
+    validate({ src: 'https://example.com/cover.jpg', alt: 'A book cover.' });
+    assert.throws(() => validate({ src: 'file:///tmp/cover.jpg', alt: 'A book cover.' }), /must match pattern/);
+    assert.throws(() => validate({ src: 'https://example.com/cover.jpg' }), /must have required property 'alt'/);
+  }
+});
+
 // Starters should expose controls the section actually renders, while legacy
 // build fields remain accepted by the schema for existing authored drafts.
 test('dense-discovery CTA starters omit inert fields and validate against the template schema', () => {

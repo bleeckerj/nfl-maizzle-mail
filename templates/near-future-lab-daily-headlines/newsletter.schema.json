@@ -1921,6 +1921,29 @@
                       "CTA statement. Simple inline HTML such as <em>, <strong>, and <a> is allowed."
                     ]
                   },
+                  "artwork": {
+                    "type": "object",
+                    "description": "Artwork for the platform export's 4:5 CTA graphic.",
+                    "x-nfl-starter-omit": true,
+                    "properties": {
+                      "src": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https?://",
+                        "description": "Publicly hosted artwork URL."
+                      },
+                      "alt": {
+                        "type": "string",
+                        "pattern": "\\S",
+                        "description": "Accessible description of the artwork."
+                      }
+                    },
+                    "required": [
+                      "src",
+                      "alt"
+                    ],
+                    "additionalProperties": false
+                  },
                   "primaryAction": {
                     "$ref": "#/definitions/inlineCtaAction"
                   },
