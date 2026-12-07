@@ -1095,7 +1095,7 @@
               "properties": {
                 "artwork": {
                   "type": "object",
-                  "description": "Artwork for the platform export's 4:5 CTA graphic.",
+                  "description": "Artwork for the platform export's captioned CTA graphic.",
                   "x-nfl-starter-omit": true,
                   "properties": {
                     "src": {
