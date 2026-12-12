@@ -3,6 +3,8 @@
 A local browser collection of every directory under `templates/`, including
 prototypes, legacy templates, and original-email references.
 
+The [verified newsletter template catalog](../docs/newsletter-templates/README.md) lists the formats with checked examples and explains which features each one demonstrates.
+
 ## Open the gallery
 
 From the repository root:

@@ -1,0 +1,8 @@
+# The editable catalog and its sample references are tracked. Rebuild the web
+# pages, read-only source copies, and full email examples with catalog:build.
+/index.html
+/layout-check.html
+/*/index.html
+/*/example.html
+/*/example.txt
+/references/

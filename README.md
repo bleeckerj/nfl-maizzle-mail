@@ -4,6 +4,8 @@ A Maizzle-based newsletter production system for authoring Markdown issues, vali
 
 The repository owns reusable newsletter templates in `templates/<template-name>/`, normalization, and HTML production. Existing local newsletter inputs use `content/`. Adjacency job-email drafts belong in sibling `nfl-editorial/emails/jobs/<company>/<job-id>/<job-id>.email.md`, with canonical HTML and manifests beside them. `data/` and `build_production/` serve the rendering pipeline.
 
+Browse the [verified newsletter template catalog](docs/newsletter-templates/README.md) for features, editable examples, and rendered emails. Run `npm run catalog:build` to recreate the catalog previews on a fresh checkout.
+
 ## Adjacency recruiting emails
 
 Read [the production and maintenance guide](docs/adjacency-job-emails.md) for repository ownership, canonical build commands, MCP arguments, company-specific template development, required logos, gallery paths, verification, and troubleshooting. Copy authors should use [the editorial guide](../nfl-editorial/emails/README.md).

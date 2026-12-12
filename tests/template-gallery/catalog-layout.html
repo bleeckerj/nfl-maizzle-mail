@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog layout check</title>
+<h1>Catalog layout check</h1>
+<p id="status">Checking the index and template pages.</p>
+<ol id="results"></ol>
+<iframe title="Page under test" style="display:block;border:0;height:560px"></iframe>
+<script type="module">
+  // Run this fixture at /layout-check.html on the catalog preview. The frame
+  // loads the real pages at both widths, including the narrow stacked tables.
+  const frame = document.querySelector('iframe');
+  const results = document.querySelector('#results');
+  const failures = [];
+  function loadPage(url) {
+    return new Promise(resolve => {
+      frame.onload = () => resolve(frame.contentDocument);
+      frame.src = url;
+    });
+  }
+  function withinPixel(first, second, label) {
+    if (Math.abs(first - second) > 1) throw new Error(label + ' differs by ' + Math.abs(first - second) + 'px');
+  }
+  for (const width of [1024, 390]) {
+    frame.style.width = width + 'px';
+    const index = await loadPage('index.html');
+    const entries = [...index.querySelectorAll('tbody tr td:first-child a')].map(link => link.href);
+    for (const url of [new URL('index.html', location.href).href, ...entries]) {
+      const page = await loadPage(url);
+      const heading = page.querySelector('h1');
+      const result = document.createElement('li');
+      try {
+        const left = heading.getBoundingClientRect().left;
+        withinPixel(frame.getBoundingClientRect().width, width, 'Frame width');
+        // A classic vertical scrollbar consumes part of the viewport on macOS.
+        withinPixel(page.documentElement.scrollWidth, page.documentElement.clientWidth, 'Page width');
+        for (const element of page.querySelectorAll('main > h2, main > p, nav, .email-preview, tbody tr td:first-child')) {
+          withinPixel(element.getBoundingClientRect().left, left, 'Left edge');
+        }
+        const email = page.querySelector('.email-preview');
+        if (email) withinPixel(email.getBoundingClientRect().right, heading.getBoundingClientRect().right, 'Email right edge');
+        for (const row of page.querySelectorAll('tbody tr')) {
+          const headers = row.closest('table').tHead.rows[0].cells;
+          [...row.cells].forEach((cell, column) => {
+            const guide = width === 390 ? left : headers[column].getBoundingClientRect().left;
+            withinPixel(cell.getBoundingClientRect().left, guide, 'Column edge');
+          });
+        }
+        const action = page.querySelector('main a');
+        const before = action.getBoundingClientRect();
+        action.focus({preventScroll: true});
+        const after = action.getBoundingClientRect();
+        withinPixel(before.left, after.left, 'Focused link left edge');
+        withinPixel(before.top, after.top, 'Focused link top edge');
+        result.textContent = width + 'px · ' + heading.textContent + ' · passed';
+      } catch (error) {
+        result.textContent = width + 'px · ' + url + ' · ' + error.message;
+        failures.push(result.textContent);
+      }
+      results.append(result);
+    }
+  }
+  document.querySelector('#status').textContent =
+    results.children.length + ' page and width checks, ' + failures.length + ' failures.';
+</script>
+</html>

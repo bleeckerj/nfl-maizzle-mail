@@ -1,0 +1,30 @@
+:root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #333; background: white; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 64rem; margin: auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 5rem; }
+h1, h2 { line-height: 1.18; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3.3rem); margin: 0 0 1rem; }
+h2 { font-size: 1.4rem; margin: 2.1rem 0 .7rem; }
+p, li { max-width: 78ch; }
+a { color: #333; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid #333; outline-offset: 3px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { text-align: left; vertical-align: top; padding: .62rem 1rem .62rem 0; border-bottom: 1px solid #ddd; }
+th { border-color: #666; }
+th:first-child { width: 27%; }
+th:last-child { width: 29%; }
+td:first-child a { font-weight: 650; }
+ul { padding-left: 1.3rem; }
+li + li { margin-top: .25rem; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+pre { padding: .75rem 1rem; background: #f4f4f4; overflow: auto; }
+nav { margin-bottom: 1.75rem; }
+.email-preview { display: block; width: 100%; height: clamp(26rem, 68vh, 48rem); border: 1px solid #ccc; background: white; }
+@media (max-width: 42rem) {
+  main { padding-top: 1.5rem; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { padding: .7rem 0; border-bottom: 1px solid #ddd; }
+  td { padding: .1rem 0; border: 0; }
+}
