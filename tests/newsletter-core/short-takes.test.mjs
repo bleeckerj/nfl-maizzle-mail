@@ -111,17 +111,20 @@ test('hydrateShortTakeSections accepts an image list and uses its first image', 
 test('mail validates layout alternatives and keeps the primary photo and alt text together', () => {
   const primary = record().image;
   const landscape = { url: 'https://imagedelivery.net/example/wide/full', altText: 'Wide view' };
-  const hydrate = (alternatives) => withInventory([record({ image: { ...primary, alternatives } })], ({ repoRoot }) => {
+  const hydrate = (alternatives, presets) => withInventory([record({ image: { ...primary, alternatives, presets } })], ({ repoRoot }) => {
     const newsletter = { sections: [section()] };
     hydrateShortTakeSections(newsletter, repoRoot, { logger: { log() {} } });
     return newsletter.sections[0].items[0];
   });
-  const item = hydrate({ landscape });
+  const item = hydrate({ landscape }, { '4x5': landscape });
   assert.equal(item.image, primary.url);
   assert.equal(item.imageAlt, primary.altText);
   assert.throws(() => hydrate({ horizontal: landscape }), /unsupported field/);
   assert.throws(() => hydrate({ square: { ...landscape, altText: '' } }), /square.altText/);
   assert.throws(() => hydrate({ portrait: { ...landscape, url: '/photo' } }), /portrait.url/);
+  assert.throws(() => hydrate(undefined, { '4x3': landscape }), /unsupported field/);
+  assert.throws(() => hydrate(undefined, { '4x5': { ...landscape, altText: '' } }), /4x5.altText/);
+  assert.throws(() => hydrate(undefined, { '4x5': { ...landscape, presets: {} } }), /unsupported field/);
 });
 
 test('hydrateShortTakeSections preserves scalar maxWidth and HTTPS destinations', () => {
