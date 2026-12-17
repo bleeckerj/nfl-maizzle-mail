@@ -1,3 +1,5 @@
+// Exercise the email inventory reader with temporary catalogs and the current
+// Editorial catalog. Check the image, accessible text, and links sent to templates.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import os from 'node:os';
@@ -104,6 +106,22 @@ test('hydrateShortTakeSections accepts an image list and uses its first image', 
     assert.equal(newsletter.sections[0].items[0].image, images[0].url);
     assert.equal(newsletter.sections[1].items[0].image, PHOTARIUM_URL);
   });
+});
+
+test('mail validates layout alternatives and keeps the primary photo and alt text together', () => {
+  const primary = record().image;
+  const landscape = { url: 'https://imagedelivery.net/example/wide/full', altText: 'Wide view' };
+  const hydrate = (alternatives) => withInventory([record({ image: { ...primary, alternatives } })], ({ repoRoot }) => {
+    const newsletter = { sections: [section()] };
+    hydrateShortTakeSections(newsletter, repoRoot, { logger: { log() {} } });
+    return newsletter.sections[0].items[0];
+  });
+  const item = hydrate({ landscape });
+  assert.equal(item.image, primary.url);
+  assert.equal(item.imageAlt, primary.altText);
+  assert.throws(() => hydrate({ horizontal: landscape }), /unsupported field/);
+  assert.throws(() => hydrate({ square: { ...landscape, altText: '' } }), /square.altText/);
+  assert.throws(() => hydrate({ portrait: { ...landscape, url: '/photo' } }), /portrait.url/);
 });
 
 test('hydrateShortTakeSections preserves scalar maxWidth and HTTPS destinations', () => {
