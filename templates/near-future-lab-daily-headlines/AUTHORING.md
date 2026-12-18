@@ -566,3 +566,14 @@ Use a standalone Short Take section. The registry ID supplies the image, alt tex
   - shortTakeId: handbook-of-homemade-compute
     headline: The Handbook of Homemade Compute
 ```
+
+To use the photo and alt text chosen for a specific export, set `imagePreset` on that item. For example, this issue uses the wide photo from the 4×5 edition. The email shows the whole photo at its natural proportions and keeps the text selectable.
+
+```yaml
+- type: short-take
+  items:
+  - shortTakeId: no-steering-wheel-no-horn
+    imagePreset: 4x5
+```
+
+Choose a key defined under `image.presets` for that Short Take. The build reports a missing preset. Omit `imagePreset` to use the primary photo.

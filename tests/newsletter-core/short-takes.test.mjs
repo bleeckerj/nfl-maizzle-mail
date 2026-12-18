@@ -127,6 +127,30 @@ test('mail validates layout alternatives and keeps the primary photo and alt tex
   assert.throws(() => hydrate(undefined, { '4x5': { ...landscape, presets: {} } }), /unsupported field/);
 });
 
+test('Daily Headlines selects a preset photo and alt text only for the requested placement', () => {
+  const template = 'near-future-lab-daily-headlines';
+  const wide = { url: 'https://imagedelivery.net/example/wide/full', altText: 'Wide view' };
+  const inventory = [record({ image: { ...record().image, presets: { '4x5': wide } } })];
+  withInventory(inventory, ({ repoRoot }) => {
+    const newsletter = { template, title: 'Photo choices', sections: [section(), section()] };
+    newsletter.sections[0].items[0].imagePreset = '4x5';
+    const logger = { log() {} };
+    validateNewsletterDataAgainstSchema(newsletter, template, { repoRoot: REPO_ROOT, strict: true, logger });
+    hydrateShortTakeSections(newsletter, repoRoot, { logger });
+    const [selected, primary] = newsletter.sections.map(({ items }) => items[0]);
+    assert.equal(selected.image, wide.url);
+    assert.equal(selected.imageAlt, wide.altText);
+    assert.equal(selected.caption, primary.caption);
+    assert.equal(primary.image, PHOTARIUM_URL);
+    assert.equal(primary.imageAlt, record().image.altText);
+
+    // An explicit choice must never silently fall back to the primary photo.
+    const missing = { template, sections: [section()] };
+    missing.sections[0].items[0].imagePreset = '1x1';
+    assert.throws(() => hydrateShortTakeSections(missing, repoRoot, { logger }), /short-take-one.*image\.presets\.1x1/);
+  });
+});
+
 test('hydrateShortTakeSections preserves scalar maxWidth and HTTPS destinations', () => {
   withInventory([record({ url: 'https://example.com/short-take', maxWidth: '90%' })], ({ repoRoot }) => {
     const newsletter = { sections: [section()] };
@@ -306,6 +330,7 @@ test('both production schemas accept only the compact Short Take authoring shape
       { type: 'short-take', items: [{}] },
       { type: 'short-take', items: [{ shortTakeId: '   ' }] },
       { type: 'short-take', items: [{ shortTakeId: 'short-take-one', caption: 'override' }] },
+      { type: 'short-take', items: [{ shortTakeId: 'short-take-one', imagePreset: templateName === 'dense-discovery' ? '4x5' : '4x3' }] },
       { type: 'short-take', title: 'override', items: [{ shortTakeId: 'short-take-one' }] },
     ]) {
       assert.throws(() => validateNewsletterDataAgainstSchema(

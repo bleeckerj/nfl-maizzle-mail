@@ -994,6 +994,11 @@
                             "example-short-take-id"
                           ]
                         },
+                        "imagePreset": {
+                          "type": "string",
+                          "enum": ["1x1", "3x2", "4x5", "5x4", "9x16", "16x9"],
+                          "description": "Use the photo and alt text from this Short Take’s image.presets entry. Omit to use the primary photo."
+                        },
                         "imageCaption": { "$ref": "#/definitions/visibleImageCaption", "description": "Optional caption below the registry image, separate from the Short Take text." },
                         "headline": {
                           "type": "string",
@@ -1047,6 +1052,7 @@
                   ],
                   "itemFields": [
                     "shortTakeId",
+                    "imagePreset",
                     "snapshotImage",
                     "imageCaption",
                     "headline",
