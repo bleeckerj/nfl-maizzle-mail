@@ -52,6 +52,27 @@ test('authored ad title replaces the label above the image and preserves invento
   assert.doesNotMatch(document.body.textContent, /Advertisement/);
 });
 
+test('positional ads.json names render the same newsletter ad and respect placement overrides', async () => {
+  const inventory = path.join(inventoryDir, 'ads.json');
+  const prior = readFileSync(inventory);
+  const { label, sponsor, ...body } = ad;
+  const aliases = { 'top-text': label, 'bottom-text': sponsor };
+  try {
+    const original = await hydrateAndRender();
+    writeFileSync(inventory, JSON.stringify([{ ...body, ...aliases }]));
+    const result = await hydrateAndRender();
+    assert.equal(result.document.body.innerHTML, original.document.body.innerHTML);
+    assert.equal(result.section.items[0].sponsor, sponsor);
+    assert.equal((await hydrateAndRender({ title: 'Override' })).section.items[0].label, 'Override');
+    writeFileSync(inventory, JSON.stringify([{ ...ad, ...aliases, label: '', sponsor: '' }]));
+    const blank = (await hydrateAndRender()).section.items[0];
+    assert.equal(blank.label, '');
+    assert.equal(blank.sponsor, '');
+  } finally {
+    writeFileSync(inventory, prior);
+  }
+});
+
 test('missing or null ad titles retain authored labels and registry defaults', async () => {
   for (const [item, expected] of [[{}, 'Advertisement'], [{ title: null }, 'Advertisement'],
     [{ label: 'Placement label' }, 'Placement label'], [{ title: null, label: 'Placement label' }, 'Placement label']]) {
