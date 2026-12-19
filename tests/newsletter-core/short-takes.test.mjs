@@ -361,7 +361,7 @@ test('Daily Headlines ignores legacy snapshots when rendering stacked email', ()
 // schema, discovery metadata and runtime validation.
 test('Short Take schemas and runtime agree on individual pixel dimensions', () => {
   const generated = shortTakeSourceSectionSchema().properties.items.items.properties;
-  const sizes = { headlineFontSize: '27px', headlineLineHeight: '31px', bodyFontSize: '16px', bodyLineHeight: '20px' };
+  const sizes = { headlineFontSize: '27px', headlineLineHeight: '31px', bodyFontSize: '19px', bodyLineHeight: '25px' };
   withInventory([record()], ({ repoRoot }) => {
     for (const template of readdirSync(path.join(REPO_ROOT, 'templates'))) {
       const schemaPath = path.join(REPO_ROOT, 'templates', template, 'newsletter.schema.json');
@@ -391,7 +391,10 @@ test('Short Take schemas and runtime agree on individual pixel dimensions', () =
         for (const fields of itemSchemas) assert.deepEqual(fields[key], generated[key]);
         const issue = data({ [key]: size });
         hydrateShortTakeSections(issue, repoRoot, { logger: { log() {} } });
-        assert.equal(issue.sections[0].items[0][key], size);
+        const card = issue.sections[0].items[0];
+        assert.equal(card[key], size);
+        if (key !== 'bodyFontSize') assert.equal(card.bodyFontSize, '16px');
+        if (key !== 'bodyLineHeight') assert.equal(card.bodyLineHeight, '20px');
         for (const invalid of [16, '0px', '-1px', '1em', '16px;color:red', null]) {
           const bad = data({ [key]: invalid });
           assert.equal(check(bad), false, template + ' ' + key);

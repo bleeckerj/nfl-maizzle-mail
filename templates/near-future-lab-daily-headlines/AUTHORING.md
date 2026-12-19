@@ -574,10 +574,10 @@ To use the photo and alt text chosen for a specific export, set `imagePreset` on
   items:
   - shortTakeId: no-steering-wheel-no-horn
     imagePreset: 4x5
-    bodyFontSize: 16px
-    bodyLineHeight: 20px
+    bodyFontSize: 18px
+    bodyLineHeight: 24px
 ```
 
 Choose a key defined under `image.presets` for that Short Take. The build reports a missing preset. Omit `imagePreset` to use the primary photo.
 
-Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. The headline defaults to 24px with 30px line height and the body to 18px with 26px line height at every width. To adjust the headline too, add `headlineFontSize: 26px` and `headlineLineHeight: 32px` at the same indentation.
+Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. The headline defaults to 24px with 30px line height and the body to 16px with 20px line height at every width. To adjust the headline too, add `headlineFontSize: 26px` and `headlineLineHeight: 32px` at the same indentation.

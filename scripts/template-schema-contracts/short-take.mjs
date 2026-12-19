@@ -1,4 +1,4 @@
-import { pixelLength, shortTakeDimensions } from '../../lib/newsletter-core/short-take-typography.mjs';
+import { pixelLength, shortTakeBodyDefaults, shortTakeDimensions } from '../../lib/newsletter-core/short-take-typography.mjs';
 
 // A generated Short Take starts with one registry ID. Expose optional sizing
 // fields to editors without fixing template defaults in every new issue.
@@ -7,6 +7,7 @@ export function shortTakeSourceSectionSchema() {
     key, {
       type: 'string', pattern: pixelLength.source,
       description: `${label} for this Short Take only. Omit to keep the template default.`,
+      ...(Object.hasOwn(shortTakeBodyDefaults, key) ? { default: shortTakeBodyDefaults[key] } : {}),
       examples: [example], 'x-nfl-starter-omit': true,
     },
   ]));

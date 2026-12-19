@@ -177,7 +177,7 @@ Set `footer.containerStyles.backgroundColor` to a solid fallback and optionally 
 
 ## Short Take typography
 
-Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. The headline defaults to 24px with 30px line height and the body to 18px with 26px line height at every width.
+Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. The headline defaults to 24px with 30px line height and the body to 16px with 20px line height at every width.
 
 ```yaml
 - type: short-take
@@ -185,6 +185,6 @@ Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLin
     - shortTakeId: no-steering-wheel-no-horn
       headlineFontSize: 26px
       headlineLineHeight: 32px
-      bodyFontSize: 16px
-      bodyLineHeight: 20px
+      bodyFontSize: 18px
+      bodyLineHeight: 24px
 ```

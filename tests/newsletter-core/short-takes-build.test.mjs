@@ -203,8 +203,8 @@ function assertRenderedShortTakes(html, templateName, middleSentinel, endSentine
     assert.ok(headline.compareDocumentPosition(caption) & 4);
     assert.match(image.getAttribute('style'), /width:\s*100%/i);
     assert.match(image.getAttribute('style'), /height:\s*auto/i);
-    assert.match(caption.getAttribute('style'), /font-size:\s*18px/i);
-    assert.match(caption.getAttribute('style'), /line-height:\s*26px/i);
+    assert.match(caption.getAttribute('style'), /font-size:\s*16px/i);
+    assert.match(caption.getAttribute('style'), /line-height:\s*20px/i);
   }
   assert.equal(cards[0].querySelectorAll('a').length, 0);
   assert.equal(cards[0].querySelectorAll('.email-short-take-body p').length, 2);
@@ -268,28 +268,29 @@ for (const template of ['near-future-lab-daily-headlines', 'dense-discovery', 'b
     const source = template === 'dense-discovery' ? denseFixture() : { template, title: 'Short Take sizing' };
     source.sections = [shortTake('short-take-unlinked'), shortTake('short-take-linked'), shortTake('short-take-unlinked')];
     Object.assign(source.sections[0].items[0], {
-      headlineFontSize: '26px', headlineLineHeight: '32px', bodyFontSize: '16px', bodyLineHeight: '20px',
+      headlineFontSize: '26px', headlineLineHeight: '32px', bodyFontSize: '18px', bodyLineHeight: '24px',
     });
     source.sections[1].items[0].bodyLineHeight = '23px';
     const html = buildFixture(template, source);
     const cards = [...new JSDOM(html).window.document.querySelectorAll('[data-short-take-id]')];
     assert.equal(cards.length, 3);
     const brain = template === 'brain-dead-template';
-    const [headSize, headLine, bodySize, bodyLine] = brain ? ['22px', '26px', '14px', '21px'] : ['24px', '30px', '18px', '26px'];
+    const [headSize, headLine] = brain ? ['22px', '26px'] : ['24px', '30px'];
     const dimensions = (card) => {
       const h = card.querySelector('h2').style;
       const body = card.querySelector('h2 + div').style;
       return [h.fontSize, h.lineHeight, body.fontSize, body.lineHeight];
     };
-    assert.deepEqual(dimensions(cards[0]), ['26px', '32px', '16px', '20px']);
-    assert.deepEqual(dimensions(cards[1]), [headSize, headLine, bodySize, '23px']);
-    assert.deepEqual(dimensions(cards[2]), [headSize, headLine, bodySize, bodyLine]);
+    assert.deepEqual(dimensions(cards[0]), ['26px', '32px', '18px', '24px']);
+    assert.deepEqual(dimensions(cards[1]), [headSize, headLine, '16px', '23px']);
+    assert.deepEqual(dimensions(cards[2]), [headSize, headLine, '16px', '20px']);
     if (brain) {
-      // Maizzle strips inline !important. Only missing properties use a phone rule.
-      const copy = cards.map(card => card.querySelector('h2 + div').classList);
-      assert.ok(!cards[0].querySelector('h2').classList.contains('bd-heading'));
-      assert.deepEqual(copy.map(classes => classes.contains('bd-short-take-auto-size')), [false, true, true]);
-      assert.deepEqual(copy.map(classes => classes.contains('bd-short-take-auto-height')), [false, false, true]);
+      // Generic phone classes would override the shared body size on small screens.
+      assert.doesNotMatch(html, /bd-short-take-auto-(size|height)/);
+      for (const card of cards) {
+        assert.ok(!card.querySelector('h2').classList.contains('bd-heading'));
+        assert.ok(!card.querySelector('h2 + div').classList.contains('bd-item-copy'));
+      }
     } else {
       const paragraphs = cards[0].querySelectorAll('.email-short-take-body p');
       assert.equal(paragraphs.length, 2);

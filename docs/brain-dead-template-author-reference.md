@@ -708,7 +708,7 @@ Use a Short Take inventory ID. This is a **section fragment**.
 
 Choose a current ID from `nfl-editorial/src/content/shortTakes.json`. The builder hydrates the image, alt text, headline, caption, optional destination, and optional edge copy. The Short Take's registry settings control its brand rail. The email preserves the whole image at its natural height.
 
-Use one item per section. Editorial supplies the image, headline, caption and link. The Short Take omits section-level titles and descriptions. Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. A value such as `16px` applies on desktop and phones. Use positive whole pixels. Leave out a field to keep its template default. Headlines default to 22px with 26px line height. Body text defaults to 14px with 21px line height on desktop and 17px with 24px line height at widths up to 620px.
+Use one item per section. Editorial supplies the image, headline, caption and link. The Short Take omits section-level titles and descriptions. Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. A value such as `16px` applies on desktop and phones. Use positive whole pixels. Leave out a field to keep its template default. Headlines default to 22px with 26px line height. Short Take body text defaults to 16px with 20px line height on desktop and phones.
 
 ```yaml
 - type: short-take
@@ -716,8 +716,8 @@ Use one item per section. Editorial supplies the image, headline, caption and li
     - shortTakeId: no-steering-wheel-no-horn
       headlineFontSize: 26px
       headlineLineHeight: 32px
-      bodyFontSize: 16px
-      bodyLineHeight: 20px
+      bodyFontSize: 18px
+      bodyLineHeight: 24px
 ```
 
 Short Take inventory lookup uses `NFL_EDITORIAL_SHORT_TAKES_PATH`, then `NFL_EDITORIAL_ROOT`, then the sibling repository fallback. Put any required environment configuration in the approved `.env` or deployment configuration rather than inline on a command. Unknown IDs or invalid inventory fields must be corrected before the build can complete.
@@ -912,6 +912,7 @@ The layout is a white, 640px-wide email with black rules, monospaced copy, and a
 | Item, event, Short Take, and offer headings | 22px / 26px | 22px / 26px |
 | Single-column item body | 15px / 22px | 17px / 24px |
 | Dual-column item body | 14px / 21px | 17px / 24px |
+| Short Take body | 16px / 20px | 16px / 20px |
 | Hero subhead | 18px / 25px | 17px / 24px |
 
 These are the component/layout defaults. The canonical mobile hardening and typography lock verification are part of production builds. Existing mobile typography approvals live in `config/mobile-typography-locks.jsonl`; changes require an explicit approval and a new appended entry. Do not edit old entries.

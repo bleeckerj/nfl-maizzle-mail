@@ -186,7 +186,7 @@ If the same ad URL is used by image, title, and CTA anchors, the metadata should
 
 ## Short Take Contract
 
-Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. Templates with a Short Take section must expose the same four controls in its item schema and authoring metadata. Use the shared Short Take schema generator and runtime validator. Keep these controls optional and out of generated starters. See [examples and responsive defaults](AUTHORING-A-NEWSLETTER.md#short-take-typography).
+Short Take body text defaults to 16px with a 20px line height on desktop and phones. Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. Templates with a Short Take section must expose the same four controls in its item schema and authoring metadata. Use the shared Short Take schema generator and runtime validator. Keep these controls optional and out of generated starters. See [examples and responsive defaults](AUTHORING-A-NEWSLETTER.md#short-take-typography).
 
 Dense Discovery and Daily Headlines render a black Short Takes brand bar, the complete registry image, the registry headline and caption as text, and a destination link when available. The same stacked layout and text sizes apply at all widths. Legacy Daily Headlines `snapshotImage` values are accepted for existing sources but are not used in email output.
 

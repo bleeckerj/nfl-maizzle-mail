@@ -126,15 +126,14 @@ Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLin
     - shortTakeId: no-steering-wheel-no-horn
       headlineFontSize: 26px
       headlineLineHeight: 32px
-      bodyFontSize: 16px
-      bodyLineHeight: 20px
+      bodyFontSize: 18px
+      bodyLineHeight: 24px
 ```
 
 | Template | Headline size / line height | Body size / line height |
 | --- | --- | --- |
-| Daily Headlines and Dense Discovery | 24px / 30px | 18px / 26px |
-| Brain Dead above 620px | 22px / 26px | 14px / 21px |
-| Brain Dead up to 620px | 22px / 26px | 17px / 24px |
+| Daily Headlines and Dense Discovery | 24px / 30px | 16px / 20px |
+| Brain Dead | 22px / 26px | 16px / 20px |
 
 Omit the two headline fields for a body-only adjustment. Each supplied value applies on desktop and phones. The photo, image caption, brand rail and separate link retain their own styling. Changes stay local to this item even when another card uses the same ID.
 
