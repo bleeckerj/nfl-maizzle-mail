@@ -44,7 +44,7 @@
               "additionalProperties": false,
               "required": ["adId"],
               "properties": {
-                "adId": { "type": "string", "pattern": "\\S" }
+                "adId": { "type": "string", "pattern": "\\S", "examples": ["example-ad-id"] }
               }
             }
           }
