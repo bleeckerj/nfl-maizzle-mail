@@ -94,6 +94,7 @@ Use `readMoreLink` with the same `{ href, label, category }` shape when the CTA 
 
 - `adId` is looked up in `../nfl-editorial/src/content/ads.json` during `build-newsletter.mjs`.
 - Exactly one item is allowed in an `ad-block` section.
+- A linked media-only image without copy, a sponsor, or a link label appears without an automatic “Learn more” footer.
 - Set `show_bottom_rule: false` when a template renders a light divider after the ad and this placement should omit it.
 - Unknown or missing `adId` fails the build with a clear error.
 - Email rendering ignores web-only variants (`mobile`, slot behavior, responsive layout, carousel/video/embed handling).

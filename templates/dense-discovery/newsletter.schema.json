@@ -1582,7 +1582,7 @@
                         ]
                       },
                       "adId": {
-                        "description": "Editorial inventory ID. Optional inventory endorsements render as live text above the original image. Commerce ads retain their Compact Band with live logo, price, and optional ratings.",
+                        "description": "Editorial inventory ID. Optional inventory endorsements render as live text above the original image. Commerce ads retain their Compact Band with live logo, price, and optional ratings. A linked media-only image without copy, a sponsor, or a link label appears without an automatic “Learn more” footer.",
                         "type": [
                           "string",
                           "null"

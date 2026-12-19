@@ -101,3 +101,28 @@ test('ad footer can be hidden while the image remains linked', async () => {
   assert.doesNotMatch(document.body.textContent, /Visit sponsor/);
   assert.ok(document.querySelector('[data-ad-card-label]'));
 });
+
+test('a linked media-only image needs no default footer, while authored actions remain visible', async () => {
+  const artwork = {
+    id: 'image-only', snapshotPresentation: 'media-only', media: { ...ad.media, type: 'image' },
+    link: { url: 'https://example.com/shop' },
+  };
+  const inventory = path.join(inventoryDir, 'ads.json');
+  const prior = readFileSync(inventory);
+  try {
+    writeFileSync(inventory, JSON.stringify([artwork, { ...artwork, id: 'standard', snapshotPresentation: 'layout' }]));
+    const { document } = await hydrateAndRender({ adId: artwork.id });
+    const card = document.querySelector('[data-ad-card]');
+    assert.equal(card.textContent.trim(), '');
+    assert.equal(card.querySelectorAll('a').length, 1);
+    const image = card.querySelector('img');
+    assert.equal(image.alt, artwork.media.altText);
+    assert.equal(JSON.parse(image.closest('a').getAttribute('href')).href, artwork.link.url);
+    const custom = await hydrateAndRender({ adId: artwork.id, readMoreText: 'Buy the set' });
+    assert.match(custom.document.body.textContent, /Buy the set/);
+    const standard = await hydrateAndRender({ adId: 'standard' });
+    assert.match(standard.document.body.textContent, /Learn more/);
+  } finally {
+    writeFileSync(inventory, prior);
+  }
+});

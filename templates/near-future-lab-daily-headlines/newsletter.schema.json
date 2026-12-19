@@ -886,7 +886,7 @@
                       "properties": {
                         "adId": {
                           "type": "string",
-                          "description": "Ad inventory id from nfl-editorial/src/content/ads.json. Hydrated destinations use the sponsor tracking category unless the placement supplies an explicit category.",
+                          "description": "Ad inventory id from nfl-editorial/src/content/ads.json. Hydrated destinations use the sponsor tracking category unless the placement supplies an explicit category. A linked media-only image without copy, a sponsor, or a link label appears without an automatic “Learn more” footer.",
                           "examples": [
                             "example-ad-id"
                           ]
