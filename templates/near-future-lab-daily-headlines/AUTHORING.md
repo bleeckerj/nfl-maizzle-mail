@@ -70,12 +70,12 @@ socialCard:
       west: 0
       north: 0
       south: 0
-  titleFont: nfl-title-untitled
-  titleFontScale: 0.7
-  subtitleFont: nfl-subtitle
-  subtitleFontScale: 0.9
-  kickerFont: nfl-kicker
-  kickerFontScale: 1
+  topLineFont: nfl-kicker
+  topLineFontScale: 1
+  middleLineFont: nfl-subtitle
+  middleLineFontScale: 0.9
+  bottomLineFont: nfl-title-untitled
+  bottomLineFontScale: 0.7
   footer: ''
   footerFont: null
   footerFontScale: 1

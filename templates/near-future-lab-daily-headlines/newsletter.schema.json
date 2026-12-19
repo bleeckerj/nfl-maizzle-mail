@@ -287,41 +287,89 @@
           },
           "additionalProperties": false
         },
-        "titleFont": {
+        "topLineFont": {
           "type": "string",
-          "default": "nfl-title-untitled"
+          "default": "nfl-kicker",
+          "description": "Font registry key for topLine. Takes precedence over kickerFont."
         },
-        "titleFontScale": {
+        "topLineFontScale": {
           "type": [
             "number",
             "string"
           ],
-          "default": 0.7,
-          "pattern": "^(normal|[0-9]+(?:\\.[0-9]+)?%?)$"
+          "default": 1,
+          "pattern": "^(normal|[0-9]+(?:\\.[0-9]+)?%?)$",
+          "description": "Multiplier for the preset font size of topLine. Takes precedence over kickerFontScale."
         },
-        "subtitleFont": {
+        "middleLineFont": {
           "type": "string",
-          "default": "nfl-subtitle"
+          "default": "nfl-subtitle",
+          "description": "Font registry key for middleLine. Takes precedence over subtitleFont."
         },
-        "subtitleFontScale": {
+        "middleLineFontScale": {
           "type": [
             "number",
             "string"
           ],
           "default": 0.9,
-          "pattern": "^(normal|[0-9]+(?:\\.[0-9]+)?%?)$"
+          "pattern": "^(normal|[0-9]+(?:\\.[0-9]+)?%?)$",
+          "description": "Multiplier for the preset font size of middleLine. Takes precedence over subtitleFontScale."
+        },
+        "bottomLineFont": {
+          "type": "string",
+          "default": "nfl-title-untitled",
+          "description": "Font registry key for bottomLine. Takes precedence over titleFont."
+        },
+        "bottomLineFontScale": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "default": 0.7,
+          "pattern": "^(normal|[0-9]+(?:\\.[0-9]+)?%?)$",
+          "description": "Multiplier for the preset font size of bottomLine. Takes precedence over titleFontScale."
         },
         "kickerFont": {
           "type": "string",
-          "default": "nfl-kicker"
+          "deprecated": true,
+          "description": "Compatibility name for topLineFont."
         },
         "kickerFontScale": {
           "type": [
             "number",
             "string"
           ],
-          "default": 1,
-          "pattern": "^(normal|[0-9]+(?:\\.[0-9]+)?%?)$"
+          "pattern": "^(normal|[0-9]+(?:\\.[0-9]+)?%?)$",
+          "deprecated": true,
+          "description": "Compatibility name for topLineFontScale."
+        },
+        "subtitleFont": {
+          "type": "string",
+          "deprecated": true,
+          "description": "Compatibility name for middleLineFont."
+        },
+        "subtitleFontScale": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "pattern": "^(normal|[0-9]+(?:\\.[0-9]+)?%?)$",
+          "deprecated": true,
+          "description": "Compatibility name for middleLineFontScale."
+        },
+        "titleFont": {
+          "type": "string",
+          "deprecated": true,
+          "description": "Compatibility name for bottomLineFont."
+        },
+        "titleFontScale": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "pattern": "^(normal|[0-9]+(?:\\.[0-9]+)?%?)$",
+          "deprecated": true,
+          "description": "Compatibility name for bottomLineFontScale."
         },
         "footer": {
           "type": [

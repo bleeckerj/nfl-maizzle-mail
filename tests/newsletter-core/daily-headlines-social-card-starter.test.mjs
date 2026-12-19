@@ -33,15 +33,15 @@ test('CLI and contract bridge both generate a complete, schema-valid Daily Headl
   const contract = JSON.parse(execFileSync(process.execPath, ['scripts/newsletter-contract.mjs', '--template', 'near-future-lab-daily-headlines'], { cwd: root, encoding: 'utf8' }));
   for (const payload of [direct, contract.examples]) {
     checkControls(payload.socialCard, reference);
-    assert.equal(payload.socialCard.titleFont, 'nfl-title-untitled');
-    assert.equal(payload.socialCard.subtitleFont, 'nfl-subtitle');
-    assert.equal(payload.socialCard.kickerFont, 'nfl-kicker');
+    assert.equal(payload.socialCard.bottomLineFont, 'nfl-title-untitled');
+    assert.equal(payload.socialCard.middleLineFont, 'nfl-subtitle');
+    assert.equal(payload.socialCard.topLineFont, 'nfl-kicker');
     assert.equal(payload.socialCard.backgroundImage, null);
     assert.equal(Object.hasOwn(payload.socialCard, 'footerCopy'), false);
   }
   const authored = matter(markdown).data;
-  authored.socialCard.titleFontScale = '20%';
-  authored.socialCard.kickerFontScale = '60%';
+  authored.socialCard.bottomLineFontScale = '20%';
+  authored.socialCard.topLineFontScale = '60%';
   authored.socialCard.logoPosition.side = 'top-left';
   assert.doesNotThrow(() => validateStarter(matter.stringify('', authored), schema));
 });
