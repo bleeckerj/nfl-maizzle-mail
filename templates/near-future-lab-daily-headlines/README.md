@@ -113,6 +113,8 @@ sections:
   - type: short-take
     items:
       - shortTakeId: dhl-autonomous-catapult-delivery-trials
+        bodyFontSize: 16px
+        bodyLineHeight: 20px
 
   - type: section_article_group
     section_label: Top News
@@ -338,7 +340,7 @@ Markdown builds, JSON builds, and normalized exports resolve a bare `jobRef` thr
 - New editorial content should use the evolved tracked link object shape on fields named `link`, `logoLink`, or top-level CTA `url`: `{ href, label, role }`, with item-level `content: { id, label, category, tags }` when semantic content metadata is available. The build emits canonical `data-content-*` attributes and keeps `data-link-label` / `data-link-category` as compatibility aliases for `nfl-newsletter-email-soup-to-nuts`.
 - The newsletter title image (`title_src`) links to `viewOnlineLink`. The publisher logo (`logo_src`) links to `logoLink`, with `logo_href` as its legacy fallback.
 - The build computes `viewOnlineLink` from `issueId` as `https://nearfuturelaboratory.com/newsletters/<year>/<issueId>` and injects it into the masthead before rendering. Public starters may carry a placeholder so the required field remains visible to authoring tools.
-- Short Take content is registry-owned. Newsletter drafts carry only `shortTakeId`; issue-level headline, caption, image, URL, edge metadata, width, and style overrides are rejected.
+- The Short Take registry supplies defaults. Use `imagePreset`, `imageCaption`, `headline` or `bodyText` for this issue. Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default.
 - New ad content should use `ad-block` with `adId`; do not hand-author ad destination URLs or ad image URLs in the newsletter draft. Hydrated ad links carry role `advertisement`; the rendering type `ad-block` is never used as a semantic category. When a placement needs a content identity or category, set item `content` and use `{ href, label, role }` for the link, for example:
 
 ```yaml

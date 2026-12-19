@@ -260,3 +260,43 @@ test('brain-dead-template shares the selected rail and links the footer CTA', ()
   assert.equal(cta?.getAttribute('data-link-category'), 'short-take');
   assert.match(html, /fonts\.googleapis\.com\/css2\?[^"<>]*Geist/);
 });
+
+// Repeat a registry ID to catch any style leaking to another placement. Exercise
+// the linked and unlinked markup as well as edits to just one dimension.
+for (const template of ['near-future-lab-daily-headlines', 'dense-discovery', 'brain-dead-template']) {
+  test(template + ' keeps Short Take dimensions local to each card', () => {
+    const source = template === 'dense-discovery' ? denseFixture() : { template, title: 'Short Take sizing' };
+    source.sections = [shortTake('short-take-unlinked'), shortTake('short-take-linked'), shortTake('short-take-unlinked')];
+    Object.assign(source.sections[0].items[0], {
+      headlineFontSize: '26px', headlineLineHeight: '32px', bodyFontSize: '16px', bodyLineHeight: '20px',
+    });
+    source.sections[1].items[0].bodyLineHeight = '23px';
+    const html = buildFixture(template, source);
+    const cards = [...new JSDOM(html).window.document.querySelectorAll('[data-short-take-id]')];
+    assert.equal(cards.length, 3);
+    const brain = template === 'brain-dead-template';
+    const [headSize, headLine, bodySize, bodyLine] = brain ? ['22px', '26px', '14px', '21px'] : ['24px', '30px', '18px', '26px'];
+    const dimensions = (card) => {
+      const h = card.querySelector('h2').style;
+      const body = card.querySelector('h2 + div').style;
+      return [h.fontSize, h.lineHeight, body.fontSize, body.lineHeight];
+    };
+    assert.deepEqual(dimensions(cards[0]), ['26px', '32px', '16px', '20px']);
+    assert.deepEqual(dimensions(cards[1]), [headSize, headLine, bodySize, '23px']);
+    assert.deepEqual(dimensions(cards[2]), [headSize, headLine, bodySize, bodyLine]);
+    if (brain) {
+      // Maizzle strips inline !important. Only missing properties use a phone rule.
+      const copy = cards.map(card => card.querySelector('h2 + div').classList);
+      assert.ok(!cards[0].querySelector('h2').classList.contains('bd-heading'));
+      assert.deepEqual(copy.map(classes => classes.contains('bd-short-take-auto-size')), [false, true, true]);
+      assert.deepEqual(copy.map(classes => classes.contains('bd-short-take-auto-height')), [false, false, true]);
+    } else {
+      const paragraphs = cards[0].querySelectorAll('.email-short-take-body p');
+      assert.equal(paragraphs.length, 2);
+      for (const p of paragraphs) {
+        assert.equal(p.style.fontSize, 'inherit');
+        assert.equal(p.style.lineHeight, 'inherit');
+      }
+    }
+  });
+}

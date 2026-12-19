@@ -4,7 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import os from 'node:os';
 import path from 'node:path';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import Ajv from 'ajv';
+import addFormats from 'ajv-formats';
+import { shortTakeSourceSectionSchema } from '../../scripts/template-schema-contracts/short-take.mjs';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -351,5 +354,50 @@ test('Daily Headlines ignores legacy snapshots when rendering stacked email', ()
     assert.equal(newsletter.sections[0].items[0].headline, 'A Short Take');
     assert.match(newsletter.sections[0].items[0].caption, /Registered caption/);
     assert.equal(newsletter.sections[0].items[0].precomposed, undefined);
+  });
+});
+
+// A new Short Take renderer must accept the same four controls in its source
+// schema, discovery metadata and runtime validation.
+test('Short Take schemas and runtime agree on individual pixel dimensions', () => {
+  const generated = shortTakeSourceSectionSchema().properties.items.items.properties;
+  const sizes = { headlineFontSize: '27px', headlineLineHeight: '31px', bodyFontSize: '16px', bodyLineHeight: '20px' };
+  withInventory([record()], ({ repoRoot }) => {
+    for (const template of readdirSync(path.join(REPO_ROOT, 'templates'))) {
+      const schemaPath = path.join(REPO_ROOT, 'templates', template, 'newsletter.schema.json');
+      if (!existsSync(schemaPath)) continue;
+      const schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
+      if (!JSON.stringify(schema).includes('"short-take"')) continue;
+      const itemSchemas = [];
+      const authoring = [];
+      function collectFields(node) {
+        if (!node || typeof node !== 'object') return;
+        if (node.properties?.shortTakeId) itemSchemas.push(node.properties);
+        if (node.itemFields?.includes('shortTakeId')) authoring.push(node.itemFields);
+        Object.values(node).forEach(collectFields);
+      }
+      collectFields(schema);
+      assert.ok(itemSchemas.length && authoring.length, template);
+      // Compile each complete template once for the entire matrix of inputs.
+      const ajv = new Ajv({ allErrors: true, strict: false, allowUnionTypes: true });
+      addFormats(ajv);
+      const check = ajv.compile(schema);
+      const data = (overrides) => ({
+        template, title: 'Sizes', sections: [{ type: 'short-take', items: [{ shortTakeId: 'short-take-one', ...overrides }] }],
+      });
+      assert.ok(check(data(sizes)), template);
+      for (const [key, size] of Object.entries(sizes)) {
+        for (const fields of authoring) assert.ok(fields.includes(key));
+        for (const fields of itemSchemas) assert.deepEqual(fields[key], generated[key]);
+        const issue = data({ [key]: size });
+        hydrateShortTakeSections(issue, repoRoot, { logger: { log() {} } });
+        assert.equal(issue.sections[0].items[0][key], size);
+        for (const invalid of [16, '0px', '-1px', '1em', '16px;color:red', null]) {
+          const bad = data({ [key]: invalid });
+          assert.equal(check(bad), false, template + ' ' + key);
+          assert.throws(() => hydrateShortTakeSections(bad, repoRoot, { logger: { log() {} } }), new RegExp(key));
+        }
+      }
+    }
   });
 });

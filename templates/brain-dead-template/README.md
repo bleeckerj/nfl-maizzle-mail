@@ -6,6 +6,10 @@ For the common image/link case, see [Add an image and link to a single-column it
 
 This template is prepared for a direct sales email with a Brain Dead-style black, white, mono, and acid-highlight layout. It builds from the canonical `templates/brain-dead-template` directory and validates with `newsletter.schema.json`.
 
+## Short Take typography
+
+Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. A value such as `16px` applies on desktop and phones. Use positive whole pixels. Leave out a field to keep its template default. Headlines default to 22px with 26px line height. Body text defaults to 14px with 21px line height on desktop and 17px with 24px line height at widths up to 620px.
+
 ## Author-Owned Fields
 
 Use `sections` for repeatable content blocks. Each section has `type`, `label`, and `items`.
@@ -82,6 +86,8 @@ sections:
   - type: short-take
     items:
       - shortTakeId: foucault-called-it
+        bodyFontSize: 16px
+        bodyLineHeight: 20px
 ```
 
 The build normalizes these objects into template-safe URL strings and adds canonical `data-content-*`, `data-link-role`, `data-section-label`, and provenance attributes to the rendered anchors. The legacy `data-link-label` / `data-link-category` attributes remain compatibility aliases.

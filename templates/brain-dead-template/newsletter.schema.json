@@ -1003,7 +1003,11 @@
                 "items"
               ],
               "itemFields": [
-                "shortTakeId"
+                "shortTakeId",
+                "headlineFontSize",
+                "headlineLineHeight",
+                "bodyFontSize",
+                "bodyLineHeight"
               ],
               "requiredSectionFields": [
                 "type",
@@ -1034,7 +1038,11 @@
                 "items"
               ],
               "itemFields": [
-                "shortTakeId"
+                "shortTakeId",
+                "headlineFontSize",
+                "headlineLineHeight",
+                "bodyFontSize",
+                "bodyLineHeight"
               ],
               "requiredSectionFields": [
                 "type",
@@ -1244,7 +1252,11 @@
           "examples": [
             "example-short-take-id"
           ]
-        }
+        },
+        "headlineFontSize": {"type": "string", "pattern": "^[1-9][0-9]*px$", "description": "Headline font size for this Short Take only. Omit to keep the template default.", "examples": ["26px"], "x-nfl-starter-omit": true},
+        "headlineLineHeight": {"type": "string", "pattern": "^[1-9][0-9]*px$", "description": "Headline line height for this Short Take only. Omit to keep the template default.", "examples": ["32px"], "x-nfl-starter-omit": true},
+        "bodyFontSize": {"type": "string", "pattern": "^[1-9][0-9]*px$", "description": "Body font size for this Short Take only. Omit to keep the template default.", "examples": ["16px"], "x-nfl-starter-omit": true},
+        "bodyLineHeight": {"type": "string", "pattern": "^[1-9][0-9]*px$", "description": "Body line height for this Short Take only. Omit to keep the template default.", "examples": ["20px"], "x-nfl-starter-omit": true}
       },
       "additionalProperties": false
     },

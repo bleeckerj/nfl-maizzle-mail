@@ -174,3 +174,17 @@ The renderer omits a copied URL in `data-content-id` when the sending platform c
 ## Footer background
 
 Set `footer.containerStyles.backgroundColor` to a solid fallback and optionally set `backgroundGradient` to one or more comma-separated linear or radial CSS gradients. Clients that do not support gradients display the solid color.
+
+## Short Take typography
+
+Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. The headline defaults to 24px with 30px line height and the body to 18px with 26px line height at every width.
+
+```yaml
+- type: short-take
+  items:
+    - shortTakeId: no-steering-wheel-no-horn
+      headlineFontSize: 26px
+      headlineLineHeight: 32px
+      bodyFontSize: 16px
+      bodyLineHeight: 20px
+```

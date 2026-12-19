@@ -5,7 +5,7 @@ outside the public issue tree, declare `publicationMode: campaign`, and select
 the template explicitly. The canonical builder writes HTML, link-tracking
 metadata, and content-slot metadata to the caller-provided output directory.
 
-The source uses `adId` and `shortTakeId` only. Maizzle hydrates those values from
+Use `adId` for ads and `shortTakeId` for Short Takes. Short Takes also accept [per-item type sizes and line heights](AUTHORING-A-NEWSLETTER.md#short-take-typography). Maizzle hydrates the IDs from
 the Editorial `ads.json` and `shortTakes.json` registries. Unknown IDs fail the
 build before HTML is emitted.
 

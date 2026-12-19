@@ -106,7 +106,7 @@ For hand-built templates that don't have a slot manifest, you'll need to read th
 
 Some production sections store only a registry id in the issue. The canonical build validates the compact source shape and hydrates the render fields before section-style preprocessing.
 
-Dense Discovery and Daily Headlines support Short Takes:
+Daily Headlines, Dense Discovery and Brain Dead support Short Takes.
 
 ```yaml
 - type: short-take
@@ -114,7 +114,31 @@ Dense Discovery and Daily Headlines support Short Takes:
     - shortTakeId: dhl-autonomous-catapult-delivery-trials
 ```
 
-Each `short-take` section requires exactly one item and one non-empty `shortTakeId`. Headline, caption, image, alt text, destination, edge metadata, and width metadata come from `nfl-editorial/src/content/shortTakes.json`. Issue-level overrides are rejected. Place multiple cards by adding multiple `short-take` sections at the required positions in `sections[]`.
+Use one `shortTakeId` per section. Editorial supplies the copy, image, alt text and destination. Daily Headlines also accepts `headline`, `bodyText`, `imagePreset` and `imageCaption`. To repeat a Short Take, add another section at the desired position.
+
+### Short Take typography
+
+Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default.
+
+```yaml
+- type: short-take
+  items:
+    - shortTakeId: no-steering-wheel-no-horn
+      headlineFontSize: 26px
+      headlineLineHeight: 32px
+      bodyFontSize: 16px
+      bodyLineHeight: 20px
+```
+
+| Template | Headline size / line height | Body size / line height |
+| --- | --- | --- |
+| Daily Headlines and Dense Discovery | 24px / 30px | 18px / 26px |
+| Brain Dead above 620px | 22px / 26px | 14px / 21px |
+| Brain Dead up to 620px | 22px / 26px | 17px / 24px |
+
+Omit the two headline fields for a body-only adjustment. Each supplied value applies on desktop and phones. The photo, image caption, brand rail and separate link retain their own styling. Changes stay local to this item even when another card uses the same ID.
+
+### Short Take registry
 
 The build loads the registry only when the issue contains a Short Take. Inventory resolution uses `NFL_EDITORIAL_SHORT_TAKES_PATH`, then `NFL_EDITORIAL_ROOT`, then the sibling `../nfl-editorial` repository. Records without a destination render without anchors.
 

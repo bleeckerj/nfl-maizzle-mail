@@ -146,9 +146,11 @@ sections:
 - type: short-take
   items:
   - shortTakeId: dhl-autonomous-catapult-delivery-trials
+    bodyFontSize: 16px
+    bodyLineHeight: 20px
 ```
 
-The build resolves `shortTakeId` from `../nfl-editorial/src/content/shortTakes.json`. Exactly one item is required. Headline, caption, Photarium image, alt text, destination, edge metadata, and width metadata remain registry-owned; issue-level overrides fail validation. Multiple cards use multiple ordered sections.
+The build resolves one `shortTakeId` from `../nfl-editorial/src/content/shortTakes.json` per section. Editorial supplies the image, copy and destination. Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. The headline defaults to 24px with 30px line height and the body to 18px with 26px line height at every width.
 
 A registry destination appears as a separate tracked link after the caption. Links authored inside the caption remain available. The complete image remains visible within the 640px Dense Discovery column; responsive web `maxWidth` variants do not affect the email layout.
 

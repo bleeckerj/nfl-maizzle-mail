@@ -228,7 +228,7 @@ image
 
 The legacy `indie-mag-single-column` name remains supported as an alias for `single-column`.
 
-`short-take` is supported by the production template and canonical builder, but is not yet included in the generated section-guide source above. Use the registry-backed authoring shape in `templates/dense-discovery/README.md` or the full Dense Discovery skeleton.
+Daily Headlines, Dense Discovery and Brain Dead support [Short Take typography](docs/AUTHORING-A-NEWSLETTER.md#short-take-typography). Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default.
 
 For `image` and legacy `animated-image` sections, `itemTitlePlacement` selects
 the visible item-title treatment: `above-image`, `below-image-centered`, or

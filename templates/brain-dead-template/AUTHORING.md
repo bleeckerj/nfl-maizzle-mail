@@ -75,4 +75,18 @@ node scripts/build-newsletter.mjs /path/to/email-campaigns/example.md example \
 
 ## Headline sizing
 
-All headlines use 22px with 26px line height on phones up to 620px wide. Section, calendar-event, sponsor, short-take, and closing offer headlines also use 22px on desktop; the main hero headline uses 32px with 36px line height on desktop. This is the template default and requires no per-email setting. The legacy `hero.headlineSize` field remains accepted for existing sources, with both values using this scale. Check the rendered line breaks with the final copy at the intended phone width.
+By default, headlines use 22px with 26px line height on phones up to 620px wide. Section, calendar-event, sponsor, short-take, and closing offer headlines also use 22px on desktop; the main hero headline uses 32px with 36px line height on desktop. This is the template default and requires no per-email setting. The legacy `hero.headlineSize` field remains accepted for existing sources, with both values using this scale. Check the rendered line breaks with the final copy at the intended phone width.
+
+## Short Take typography
+
+Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. A value such as `16px` applies on desktop and phones. Use positive whole pixels. Leave out a field to keep its template default. Headlines default to 22px with 26px line height. Body text defaults to 14px with 21px line height on desktop and 17px with 24px line height at widths up to 620px.
+
+```yaml
+- type: short-take
+  items:
+    - shortTakeId: no-steering-wheel-no-horn
+      headlineFontSize: 26px
+      headlineLineHeight: 32px
+      bodyFontSize: 16px
+      bodyLineHeight: 20px
+```

@@ -57,11 +57,13 @@
     }
 
     .bd-copy p,
+    .bd-short-take-copy p,
     .bd-item-copy p {
       margin: 0 0 12px 0;
     }
 
     .bd-copy p:last-child,
+    .bd-short-take-copy p:last-child,
     .bd-item-copy p:last-child {
       margin-bottom: 0;
     }
@@ -102,6 +104,10 @@
         font-size: 17px !important;
         line-height: 24px !important;
       }
+
+      /* Keep each mobile default independent when an issue sets just one value. */
+      .bd-short-take-auto-size { font-size: 17px !important; }
+      .bd-short-take-auto-height { line-height: 24px !important; }
 
       .bd-book-image-cell,
       .bd-book-copy-cell,

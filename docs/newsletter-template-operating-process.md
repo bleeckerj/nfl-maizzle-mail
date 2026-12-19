@@ -186,6 +186,8 @@ If the same ad URL is used by image, title, and CTA anchors, the metadata should
 
 ## Short Take Contract
 
+Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. Templates with a Short Take section must expose the same four controls in its item schema and authoring metadata. Use the shared Short Take schema generator and runtime validator. Keep these controls optional and out of generated starters. See [examples and responsive defaults](AUTHORING-A-NEWSLETTER.md#short-take-typography).
+
 Dense Discovery and Daily Headlines render a black Short Takes brand bar, the complete registry image, the registry headline and caption as text, and a destination link when available. The same stacked layout and text sizes apply at all widths. Legacy Daily Headlines `snapshotImage` values are accepted for existing sources but are not used in email output.
 
 
@@ -233,7 +235,7 @@ For each new template or boilerplate issue:
 3. Confirm schema validation passes.
 4. Confirm managed-artifact links match the active publication registry and pass live validation.
 5. Confirm `ad-block` hydrates from `ads.json` using only `adId` in source.
-6. When supported, confirm `short-take` hydrates from `shortTakes.json` using only `shortTakeId` in source.
+6. Build a `short-take` from its registry ID alone, then repeat the ID with partial and complete typography settings. Verify the headline and every body paragraph at desktop and phone widths. Run `node --test tests/newsletter-core/short-takes*.test.mjs`.
 7. Confirm rendered HTML includes `data-link-label` and `data-link-category` on expected anchors.
 8. Confirm the link manifest has no unexpected defaults or conflicts.
 9. Confirm generated build-only fields are pruned from normalized author-facing exports.
