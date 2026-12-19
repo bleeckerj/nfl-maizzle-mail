@@ -15,9 +15,9 @@
           <p class="share-cta-copy" style="margin:0;padding:0;color:{{ section.text_color || '#333' }};font:16px/22px georgia,serif">{{{ section.statement || 'Know someone who&rsquo;d want a peek at their near future? Pass it along.' }}}</p>
         </td></tr>
         <if condition="hasIssueUrl">
-          <tr><td style="padding:14px 0 18px;{{{ section.contentPaddingInline }}}">
-            <a class="share-cta-button" href="{{ section.email_href || ('mailto:?subject=Near%20Future%20Laboratory%20Daily%20Headlines&body=Thought%20you%27d%20like%20this%3A%20' + section.online_url) }}" style="display:inline-block;margin:0 8px 0 0;padding:6px 10px;border:1px solid #111;border-radius:4px;background:#111;font:700 12px/1.2 arial,sans-serif;color:#ffffff!important;-webkit-text-fill-color:#ffffff;text-decoration:none">{{ section.email_label || 'Forward by email' }}</a>
-            <a class="share-cta-button" href="{{ section.online_url }}" style="display:inline-block;margin:0;padding:6px 10px;border:1px solid #111;border-radius:4px;background:#ffffff;font:700 12px/1.2 arial,sans-serif;color:#111111!important;-webkit-text-fill-color:#111111;text-decoration:none">{{ section.online_label || 'Open online →' }}</a>
+          <tr><td data-callout-actions="" style="padding:14px 0 18px;{{{ section.contentPaddingInline }}}">
+            <a class="share-cta-button" href="{{ section.email_href || ('mailto:?subject=Near%20Future%20Laboratory%20Daily%20Headlines&body=Thought%20you%27d%20like%20this%3A%20' + section.online_url) }}" style="background:#111;color:#ffffff!important;-webkit-text-fill-color:#ffffff">{{ section.email_label || 'Forward by email' }}</a>
+            <a class="share-cta-button" href="{{ section.online_url }}" style="background:#ffffff;color:#111111!important;-webkit-text-fill-color:#111111">{{ section.online_label || 'Open online →' }}</a>
           </td></tr>
         </if>
       </tbody></table>

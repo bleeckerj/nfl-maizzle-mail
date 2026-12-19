@@ -28,12 +28,12 @@
       </tr>
       <if condition="footer.footerCta.primaryAction || footer.footerCta.secondaryAction">
         <tr>
-          <td style="padding:14px 0 18px">
+          <td data-callout-actions="" style="padding:14px 0 18px">
             <if condition="footer.footerCta.primaryAction">
-              <a class="footer-cta-button" href="{{ footer.footerCta.primaryAction.url }}" style="display:inline-block;margin:0 12px 12px 0;padding:10px 14px;text-decoration:none;font-family:Arial,sans-serif;font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#111111;border:1px solid #111111;color:#ffffff!important;-webkit-text-fill-color:#ffffff">{{ footer.footerCta.primaryAction.label }}</a>
+              <a class="footer-cta-button" href="{{ footer.footerCta.primaryAction.url }}" style="background:#111111;color:#ffffff!important;-webkit-text-fill-color:#ffffff">{{ footer.footerCta.primaryAction.label }}</a>
             </if>
             <if condition="footer.footerCta.secondaryAction">
-              <a class="footer-cta-button" href="{{ footer.footerCta.secondaryAction.url }}" style="display:inline-block;margin:0 12px 12px 0;padding:10px 14px;text-decoration:none;font-family:Arial,sans-serif;font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#ffffff;border:1px solid #111111;color:#111111!important;-webkit-text-fill-color:#111111">{{ footer.footerCta.secondaryAction.label }}</a>
+              <a class="footer-cta-button" href="{{ footer.footerCta.secondaryAction.url }}" style="background:#ffffff;color:#111111!important;-webkit-text-fill-color:#111111">{{ footer.footerCta.secondaryAction.label }}</a>
             </if>
           </td>
         </tr>

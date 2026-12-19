@@ -144,12 +144,20 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     }
 
     const [linkedShare, unlinkedShare] = document.querySelectorAll('table[data-content-slot="share_this"]');
-    const [forward, online] = linkedShare.querySelectorAll('.share-cta-button');
+    const [forward, online] = linkedShare.querySelectorAll('td[data-callout-actions] a');
+    const buttons = [forward, online, ...document.querySelectorAll('[data-content-slot="footer_cta"] td[data-callout-actions] a')];
+    assert.equal(buttons.length, 4);
+    for (const button of buttons) {
+      assert.equal(button.style.width, '212px');
+      assert.equal(button.style.boxSizing, 'border-box');
+      assert.equal(button.style.padding, '10px 14px');
+      assert.equal(button.style.textTransform, 'uppercase');
+    }
     assert.equal(forward.textContent.trim(), 'Forward by email');
     assert.match(new URL(forward.href).searchParams.get('body'), /https:\/\/example\.com\/newsletter\/issue$/);
     assert.equal(online.href, 'https://example.com/newsletter/issue');
     assert.equal(unlinkedShare.querySelector('.share-cta-copy').textContent.trim(), 'Share this later.');
-    assert.equal(unlinkedShare.querySelectorAll('.share-cta-button').length, 0);
+    assert.equal(unlinkedShare.querySelectorAll('td[data-callout-actions] a').length, 0);
     assert.equal(unlinkedShare.tBodies[0].rows.length, 1);
 
     const cards = [...document.querySelectorAll('table[data-section="calendar_event"]')];
