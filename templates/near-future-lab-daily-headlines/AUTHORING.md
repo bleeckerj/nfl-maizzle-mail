@@ -56,9 +56,9 @@ webPublicationStatus: draft
 ogImage: https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/1acdd0f3-0d4c-4620-9a9d-256a99c38400/full?format=webp
 ogImageAltText: Delegates gathered around a computer cart beneath a chandelier.
 socialCard:
-  title: Tomorrow's News Today
-  subtitle: ''
-  kicker: ''
+  topLine: ''
+  middleLine: ''
+  bottomLine: Tomorrow's News Today
   backgroundImage: https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/1acdd0f3-0d4c-4620-9a9d-256a99c38400/full?format=webp
   logoUrl: https://imagedelivery.net/gaLGizR3kCgx5yRLtiRIOw/e98285d8-5856-4005-6fbd-1c322688e700/full?format=webp
   logoPosition:

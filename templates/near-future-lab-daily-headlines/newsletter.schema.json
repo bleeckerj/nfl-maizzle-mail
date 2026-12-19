@@ -137,27 +137,7 @@
         "null"
       ],
       "properties": {
-        "title": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "examples": [
-            "Newsletter Title"
-          ],
-          "default": "Tomorrow's News Today"
-        },
-        "subtitle": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "examples": [
-            "Example Subtitle"
-          ],
-          "default": ""
-        },
-        "kicker": {
+        "topLine": {
           "type": [
             "string",
             "null"
@@ -165,7 +145,54 @@
           "examples": [
             "Example Kicker"
           ],
-          "default": ""
+          "default": "",
+          "description": "First line of the lower text block. Takes precedence over kicker."
+        },
+        "middleLine": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "examples": [
+            "Example Subtitle"
+          ],
+          "default": "",
+          "description": "Line below topLine in the lower text block. Takes precedence over subtitle."
+        },
+        "bottomLine": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "examples": [
+            "Newsletter Title"
+          ],
+          "default": "Tomorrow's News Today",
+          "description": "Headline below middleLine by default. With titlePosition set to top-right, the headline moves to the upper right. Takes precedence over title."
+        },
+        "kicker": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "deprecated": true,
+          "description": "Compatibility name for topLine."
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "deprecated": true,
+          "description": "Compatibility name for middleLine."
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "deprecated": true,
+          "description": "Compatibility name for bottomLine."
         },
         "backgroundImage": {
           "type": [

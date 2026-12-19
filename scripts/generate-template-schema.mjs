@@ -455,9 +455,12 @@ function applyDerivedSchemaOverrides(schema, entryAbsPath) {
   schema.properties.socialCard = {
     type: ['object', 'null'],
     properties: {
-      title: {},
-      subtitle: {},
-      kicker: {},
+      topLine: { type: ['string', 'null'], description: 'First line of the lower text block.' },
+      middleLine: { type: ['string', 'null'], description: 'Line below topLine in the lower text block.' },
+      bottomLine: { type: ['string', 'null'], description: 'Headline below middleLine by default. With titlePosition set to top-right, the headline moves to the upper right.' },
+      kicker: { type: ['string', 'null'], deprecated: true, description: 'Compatibility name for topLine.' },
+      subtitle: { type: ['string', 'null'], deprecated: true, description: 'Compatibility name for middleLine.' },
+      title: { type: ['string', 'null'], deprecated: true, description: 'Compatibility name for bottomLine.' },
       backgroundImage: {},
       logoUrl: {},
       logoPosition: socialCardLogoPositionSchema(),
