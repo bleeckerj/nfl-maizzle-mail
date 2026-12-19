@@ -165,6 +165,9 @@ title: "Near Future Laboratory Daily Headlines"
     <if condition="section.type === 'inline_cta'">
       <component src="templates/near-future-lab-daily-headlines/components/InlineCta.html" locals='{"ctaSectionIndex": {{ sectionIndex }}}'></component>
     </if>
+    <if condition="section.type === 'aesthetically-pleasing'">
+      <component src="templates/near-future-lab-daily-headlines/components/AestheticallyPleasing.html" locals='{"sectionIndex": {{ sectionIndex }}}'></component>
+    </if>
     <if condition="section.type === 'email_footer'">
       <component src="templates/near-future-lab-daily-headlines/components/FooterCta.html"></component>
       <table class="mob-text mob-footer{{ darkModePolicy && darkModePolicy.flatten ? ' dm-surface dm-text' : '' }}" style="{{{ section.backgroundStyleInline }}}"><tbody>

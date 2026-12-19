@@ -2248,6 +2248,77 @@
                   "type"
                 ],
                 "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "title": "Aesthetically Pleasing",
+                "description": "An image-led section, often placed immediately before the footer.",
+                "properties": {
+                  "type": {
+                    "const": "aesthetically-pleasing"
+                  },
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Today's Office"
+                    ]
+                  },
+                  "description": {
+                    "type": "string",
+                    "examples": [
+                      "A photograph from the studio."
+                    ]
+                  },
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "image": {
+                          "$ref": "#/definitions/editorialImageWithAlt",
+                          "examples": [
+                            {
+                              "src": "https://fpoimg.com/800x600?text=Studio",
+                              "alt": "Studio photograph placeholder."
+                            }
+                          ]
+                        },
+                        "title": {
+                          "type": "string",
+                          "examples": [
+                            "Studio window"
+                          ]
+                        },
+                        "description": {
+                          "type": "string",
+                          "examples": [
+                            "An afternoon view from the studio."
+                          ]
+                        },
+                        "link": {
+                          "$ref": "#/definitions/trackedLink",
+                          "examples": [{ "href": "https://nearfuturelaboratory.com", "label": "Studio photograph", "category": "editorial" }]
+                        },
+                        "readMoreText": {
+                          "type": "string",
+                          "examples": [
+                            "Visit the studio"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "image"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "items"
+                ],
+                "additionalProperties": true
               }
             ]
           }

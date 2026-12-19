@@ -581,3 +581,19 @@ To use the photo and alt text chosen for a specific export, set `imagePreset` on
 Choose a key defined under `image.presets` for that Short Take. The build reports a missing preset. Omit `imagePreset` to use the primary photo.
 
 Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default. The headline defaults to 24px with 30px line height and the body to 16px with 20px line height at every width. To adjust the headline too, add `headlineFontSize: 26px` and `headlineLineHeight: 32px` at the same indentation.
+
+## Closing image
+
+Place an `aesthetically-pleasing` section immediately before `email_footer` for a closing photograph, illustration, or GIF. Each item needs an image URL and descriptive alt text. Omit the optional heading and caption for an image-only ending.
+
+```yaml
+- type: aesthetically-pleasing
+  title: Today's Office
+  items:
+    - image:
+        src: https://example.com/studio.jpg
+        alt: A drafting table beside an open studio window.
+        caption: The studio on Friday afternoon.
+```
+
+Use `items[].link` for a clickable image. Add `readMoreText` to show a separate text link to the same destination. The section and its items can each have a title and description.
