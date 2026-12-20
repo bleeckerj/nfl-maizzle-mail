@@ -142,7 +142,7 @@ test('direct JSON and Markdown builds render default, inset, and flush job cards
       const sections = [...dom.window.document.querySelectorAll('[data-section="speculative-job"]')];
       assert.equal(sections.length, 3);
       const [section] = sections;
-      assert.equal(section.querySelector('h3').textContent.trim(), title);
+      assert.equal(section.querySelector('h3').textContent.trim().replaceAll('\u00a0', ' '), title);
 
       const expectations = [
         { outer: ['15px', '0px', '15px', '0px'], inner: [['24px', '0px', '24px', '0px']] },

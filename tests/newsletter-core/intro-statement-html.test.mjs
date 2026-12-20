@@ -119,7 +119,7 @@ test('Daily Headlines renders intro markup and links title artwork only with a V
 
     assert.match(html, /<em>emphasis<\/em>/);
     assert.match(html, /<strong>weight<\/strong>/);
-    assert.match(html, /<a href="https:\/\/example\.com\/intro"[^>]*>tracked link<\/a>/);
+    assert.match(html, /<a href="https:\/\/example\.com\/intro"[^>]*>tracked[ \u00a0]link<\/a>/);
     assert.match(html, /data-link-label="tracked link"/);
     assert.match(html, /data-link-category="civic-futures"/);
     assert.doesNotMatch(html, /onclick=/);

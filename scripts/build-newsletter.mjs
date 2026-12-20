@@ -34,6 +34,7 @@ import {
   resolveIssueSourcePath,
   writeCalendarEventFiles,
 } from '../lib/newsletter-core/index.mjs';
+import { finishTypography } from '../lib/newsletter-core/finish-typography.mjs';
 import { hardenEmailHtmlForMobile } from '../lib/newsletter-core/email-html-hardening.mjs';
 import { assertDarkModeContrast } from '../lib/newsletter-core/dark-mode-contrast.mjs';
 import { releaseDarkModeTextColors } from '../lib/newsletter-core/dark-mode-text-colors.mjs';
@@ -2749,11 +2750,12 @@ async function buildNewsletter() {
       );
     }
     reportMobileFitWarnings(hardenedBuiltHtml.warnings);
-    const deliveryHtml = compactTrackingProvenanceAttributes(
+    const compiledHtml = compactTrackingProvenanceAttributes(
       templateName === 'dense-discovery'
         ? releaseDarkModeTextColors(omitRedundantCanonicalContentIds(hardenedBuiltHtml.html), newsletterData.darkModePolicy)
         : hardenedBuiltHtml.html,
     );
+    const { html: deliveryHtml } = await finishTypography(compiledHtml);
     const { content: finalOutputRaw, preservedFrontmatter } = mergeFrontmatterWithHtml(
       existingOutputRawBeforeBuild,
       deliveryHtml,

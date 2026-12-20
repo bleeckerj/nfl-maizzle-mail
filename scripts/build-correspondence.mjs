@@ -18,6 +18,7 @@ import {
   validateCorrespondenceEmailData,
 } from '../lib/correspondence-email/index.mjs';
 import { sendSesTestEmail } from '../lib/email-send/ses-test-mailer.mjs';
+import { finishTypography } from '../lib/newsletter-core/finish-typography.mjs';
 import { hardenEmailHtmlForMobile } from '../lib/newsletter-core/email-html-hardening.mjs';
 import { hydrateAdBlockSections } from '../lib/newsletter-core/hydrate-ad-blocks.mjs';
 import { normalizeNewsletterLinkTracking } from '../lib/newsletter-core/link-tracking-metadata.mjs';
@@ -245,7 +246,8 @@ export async function buildCorrespondenceEmail({
     log(`Inserted ${hardened.breakInsertions} mobile break marker(s) in visible content`);
   }
 
-  fs.writeFileSync(finalOutputPath, hardened.html, 'utf8');
+  const finished = await finishTypography(hardened.html);
+  fs.writeFileSync(finalOutputPath, finished.html, 'utf8');
   fs.rmSync(tempBuildDir, { recursive: true, force: true });
 
   log('Correspondence email built');

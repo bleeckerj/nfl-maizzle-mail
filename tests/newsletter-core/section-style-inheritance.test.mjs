@@ -41,7 +41,7 @@ function buildNewsletter(markdownLines, outputName, ads) {
     );
 
     return {
-      html: readFileSync(path.join(outputDir, `${outputName}.html`), 'utf8'),
+      html: readFileSync(path.join(outputDir, `${outputName}.html`), 'utf8').replaceAll('\u00a0', ' '),
       cleanup: () => rmSync(tempRoot, { recursive: true, force: true }),
     };
   } catch (error) {

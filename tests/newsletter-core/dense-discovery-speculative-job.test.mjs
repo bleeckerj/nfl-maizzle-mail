@@ -83,7 +83,7 @@ test('dense-discovery renders hydrated speculative-job sections', () => {
     const jobsSurface = document.querySelector('[data-section="speculative-job"]');
     assert.match(html, /data-section="speculative-job"/);
     assert.match(html, /Tomorrow(?:&#0*39;|')s Jobs Today/);
-    assert.match(html, /Principal, Applied Speculation/);
+    assert.match(html.replaceAll('\u00a0', ' '), /Principal, Applied Speculation/);
     assert.match(html, /background-color:#7fe8d0/);
     assert.match(html, /background-color:#dff7f3/);
     assert.match(html, /padding:24px 28px/);

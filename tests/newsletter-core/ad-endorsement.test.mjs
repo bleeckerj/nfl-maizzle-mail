@@ -142,7 +142,8 @@ for (const template of [
       { cwd: root, env: { ...process.env, NFL_EDITORIAL_ADS_PATH: file }, maxBuffer: 4_000_000 });
     await build(template);
 
-    const html = fs.readFileSync(path.join(directory, `${template}.html`), 'utf8');
+    // Compare wording independently of the nonbreaking spaces tested in finish-typography.
+    const html = fs.readFileSync(path.join(directory, `${template}.html`), 'utf8').replaceAll('\u00a0', ' ');
     const dom = new JSDOM(html);
     context.after(() => dom.window.close());
     const { document } = dom.window;
@@ -216,7 +217,7 @@ for (const template of [
       context.after(() => edited.window.close());
       const [editedShoyu, editedBedtime, editedCoupon] = assertAdOrder(edited.window.document, inventory.slice(0, 3));
       const coupon = editedBedtime.querySelector('[data-ad-endorsement-style="coupon"] td');
-      assert.equal(coupon.textContent.trim(), newHeadline);
+      assert.equal(coupon.textContent.trim().replaceAll('\u00a0', ' '), newHeadline);
       assert.match(coupon.style.fontFamily, /^Arial/);
       assert.match(editedShoyu.textContent, /\$699\.99/);
       assert.equal(editedShoyu.querySelector('img').src, inventory[0].media.src);

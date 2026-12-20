@@ -214,7 +214,7 @@ function assertRenderedShortTakes(html, templateName, middleSentinel, endSentine
   assert.equal(destination.getAttribute('data-link-category'), 'short-take');
   assert.ok(linkedCard.querySelector('a[href="https://example.com/inside"]'));
   assert.equal(linkedCard.querySelectorAll('a a').length, 0);
-  assert.match(linkedCard.textContent, /Linked Short Take Headline/);
+  assert.match(linkedCard.textContent.replaceAll('\u00a0', ' '), /Linked Short Take Headline/);
 
 }
 

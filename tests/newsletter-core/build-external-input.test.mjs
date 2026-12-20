@@ -187,7 +187,7 @@ test('build-newsletter accepts an absolute external issue path with adjacency-fe
     const builtHtmlPath = path.join(outputDir, `${outputName}.html`);
     assert.ok(existsSync(builtHtmlPath));
 
-    const html = readFileSync(builtHtmlPath, 'utf8');
+    const html = readFileSync(builtHtmlPath, 'utf8').replaceAll('\u00a0', ' ');
     assert.match(html, /External Adjacency Issue/);
     assert.match(html, /Read on The Adjacency/);
     assert.match(html, /<a\b[^>]*href="\/issue\/02\/features\/external-adjacency-issue"[^>]*>View\/share online<\/a>/);
@@ -288,7 +288,7 @@ test('build-newsletter accepts an absolute external issue path with adjacency-jo
     const html = readFileSync(builtHtmlPath, 'utf8');
     assert.match(html, /Team Founder, Speculative Prototyping/);
     assert.match(html, /What You(?:&#0*39;|')ll Do/);
-    assert.match(html, /speculative prototyping function/);
+    assert.match(html.replaceAll('\u00a0', ' '), /speculative prototyping function/);
     assert.match(html, /href="https:\/\/example.com\/function"/);
     assert.match(
       html,

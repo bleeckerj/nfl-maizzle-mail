@@ -240,3 +240,11 @@ For each new template or boilerplate issue:
 8. Confirm the link manifest has no unexpected defaults or conflicts.
 9. Confirm generated build-only fields are pruned from normalized author-facing exports.
 10. Document verification limits. Managed public-link failures block completion.
+
+## Automatic typography
+
+The newsletter and correspondence builds run a local typography check on compiled HTML. Install the matching headless browser once with `npx playwright-core install chromium --only-shell` after installing dependencies. Run `node --test tests/newsletter-core/finish-typography.test.mjs` to check the ad footer and inline formatting.
+
+The check measures visible text at 320, 375, 390, 430, 600 and 900 CSS pixels with scripts and network requests disabled. It compares nonbreaking spaces at short endings, around selected phrases and before em dashes. It favors at least two words and a quarter of the column on the last line. Short action links stay together. Daily Headlines ad copy uses 11px type on 13px lines and 13px type on 16px lines below 600px.
+
+Review the typography warnings in the build output for each affected width. A long final word or a narrow column can prevent an improvement. The check uses local fonts. A mail app can substitute its own fonts, change the text size or override styles. The pass leaves the source, tracking attributes and plain-text alternative intact.
