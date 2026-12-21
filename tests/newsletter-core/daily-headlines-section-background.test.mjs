@@ -94,6 +94,16 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     '  - type: share_this',
     '    statement: Share this later.',
     '    email_href: "mailto:?subject=Custom"',
+    // Render both heading spellings, their precedence, and an image without a heading.
+    ...[['title: Studio'], ['section_label: Park'], ['title: Lake', 'section_label: River'], []]
+      .flatMap((fields, index) => [
+        '  - type: aesthetically-pleasing',
+        ...fields.map(field => '    ' + field),
+        '    items:',
+        '      - image:',
+        '          src: https://images.example.test/photo-' + index + '.jpg',
+        '          alt: Studio photograph',
+      ]),
     '  - type: email_footer',
     '    address: Near Future Laboratory',
     'footer:',
@@ -130,6 +140,10 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     assert.match(html, /<table[^>]*style="width:100%"[^>]*>\s*<tbody>\s*<tr><td style="padding-top:15px">\s*<\/td><\/tr>\s*<tr><td style="padding:0 0 10px;">[^<]*<h2[^>]*>Default ad remains uncolored<\/h2>/);
     assert.doesNotMatch(html, /background-color:#f5f4f0/);
     const { document } = new JSDOM(html).window;
+    const photos = document.querySelectorAll('[data-section="aesthetically-pleasing"]');
+    assert.deepEqual(Array.from(photos, photo =>
+      Array.from(photo.querySelectorAll('h2'), heading => heading.textContent.trim())
+    ), [['Studio'], ['Park'], ['Lake'], []]);
 
     // Keep both callouts on the same content edges as the surrounding rules.
     for (const slot of ['share_this', 'footer_cta']) {

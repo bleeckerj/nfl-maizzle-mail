@@ -2257,8 +2257,14 @@
                   "type": {
                     "const": "aesthetically-pleasing"
                   },
+                  "section_label": {
+                    "type": "string",
+                    "description": "Heading above the images when title is missing or empty.",
+                    "examples": ["One Minute Park"]
+                  },
                   "title": {
                     "type": "string",
+                    "description": "Heading above the images. Takes precedence over section_label.",
                     "examples": [
                       "Today's Office"
                     ]

@@ -2,6 +2,10 @@
 
 Use [AUTHORING.md](AUTHORING.md) for everyday newsletter editing and the [MCP coverage audit](../../docs/mcp-coverage-audit-2026-10-19.md) for current tool limitations. This README documents component behavior and maintenance details.
 
+## Closing image heading
+
+For `aesthetically-pleasing`, use either `title: One Minute Park` or `section_label: One Minute Park` alongside `type`. A nonempty `title` takes precedence. See the [closing image example](AUTHORING.md#closing-image).
+
 ## Section backgrounds
 
 Every section accepts `containerStyles.backgroundColor`. It renders as the section background and accepts either a solid color or a CSS gradient, including the multi-layer gradient values used by the `classifieds` sections in older issues. Add `containerStyles.backgroundGradient` when you want to keep a separate solid fallback alongside a gradient.

@@ -584,6 +584,8 @@ Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLin
 
 ## Closing image
 
+Use either `title` or `section_label` alongside `type` for the heading above the images. In the example below, `section_label: Today's Office` gives the same heading. If you supply both, a nonempty `title` takes precedence.
+
 Place an `aesthetically-pleasing` section immediately before `email_footer` for a closing photograph, illustration, or GIF. Each item needs an image URL and descriptive alt text. Omit the optional heading and caption for an image-only ending.
 
 ```yaml
