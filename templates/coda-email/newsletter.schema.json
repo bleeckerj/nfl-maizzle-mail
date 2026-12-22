@@ -1,0 +1,343 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "coda-email",
+  "type": "object",
+  "properties": {
+    "template": {
+      "const": "coda-email"
+    },
+    "title": {
+      "type": "string",
+      "examples": [
+        "Newsletter title"
+      ]
+    },
+    "preheader": {
+      "type": "string",
+      "examples": [
+        "Inbox preview"
+      ]
+    },
+    "header": {
+      "type": "object",
+      "properties": {
+        "logoLink": {
+          "$ref": "#/definitions/link"
+        },
+        "logoUrl": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        }
+      },
+      "required": [
+        "logoLink",
+        "logoUrl"
+      ],
+      "additionalProperties": false
+    },
+    "intro": {
+      "type": "object",
+      "properties": {
+        "welcomeTitle": {
+          "type": "string",
+          "examples": [
+            "welcome Title"
+          ]
+        },
+        "subtitle": {
+          "type": "string",
+          "examples": [
+            "subtitle"
+          ]
+        },
+        "welcomeMessage": {
+          "type": "string",
+          "examples": [
+            "welcome Message"
+          ]
+        }
+      },
+      "required": [
+        "welcomeTitle",
+        "subtitle",
+        "welcomeMessage"
+      ],
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "examples": [
+                  "<p>Write your text here.</p>"
+                ]
+              },
+              "image": {
+                "type": "string",
+                "format": "uri",
+                "examples": [
+                  "https://fpoimg.com/600x400?text=Image"
+                ]
+              },
+              "buttonText": {
+                "type": "string",
+                "examples": [
+                  "Read more"
+                ]
+              },
+              "buttonUrl": {
+                "$ref": "#/definitions/link"
+              },
+              "backgroundColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "examples": [
+                  "#ffffff"
+                ]
+              },
+              "layoutDirection": {
+                "enum": [
+                  "stacked",
+                  "image-right",
+                  "image-left"
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "description",
+              "layoutDirection"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "cta": {
+      "type": "object",
+      "properties": {
+        "iconImage": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "ctaText": {
+          "type": "string",
+          "examples": [
+            "Write your text here."
+          ]
+        },
+        "buttonText": {
+          "type": "string",
+          "examples": [
+            "Read more"
+          ]
+        },
+        "buttonUrl": {
+          "$ref": "#/definitions/link"
+        }
+      },
+      "required": [
+        "iconImage",
+        "ctaText",
+        "buttonText",
+        "buttonUrl"
+      ],
+      "additionalProperties": false
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "logoUrl": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "mobileLogoUrl": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "logoLink": {
+          "$ref": "#/definitions/link"
+        },
+        "logoAlt": {
+          "type": "string",
+          "examples": [
+            "Image description"
+          ]
+        },
+        "socialLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "examples": [
+                  "Social"
+                ]
+              },
+              "url": {
+                "$ref": "#/definitions/link"
+              },
+              "icon": {
+                "type": "string",
+                "format": "uri",
+                "examples": [
+                  "https://fpoimg.com/600x400?text=Image"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "url",
+              "icon"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "companyAddress": {
+          "type": "string",
+          "examples": [
+            "Write your text here."
+          ]
+        },
+        "addressLink": {
+          "$ref": "#/definitions/link"
+        },
+        "unsubscribeLink": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "[unsubscribe]"
+          ]
+        }
+      },
+      "required": [
+        "logoUrl",
+        "mobileLogoUrl",
+        "logoLink",
+        "logoAlt",
+        "socialLinks",
+        "companyAddress",
+        "addressLink",
+        "unsubscribeLink"
+      ],
+      "additionalProperties": false
+    },
+    "userName": {
+      "type": "string",
+      "examples": [
+        "Write your text here."
+      ],
+      "deprecated": true
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0,
+      "deprecated": true
+    }
+  },
+  "required": [
+    "template",
+    "title",
+    "header",
+    "intro",
+    "features",
+    "cta",
+    "footer"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "link": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://example.com/story"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "href": {
+              "type": "string",
+              "format": "uri",
+              "examples": [
+                "https://example.com/story"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "examples": [
+                "Story"
+              ]
+            },
+            "category": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            },
+            "role": {
+              "type": "string",
+              "examples": [
+                "primary"
+              ]
+            },
+            "intent": {
+              "type": "string",
+              "examples": [
+                "read"
+              ]
+            },
+            "interest": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            }
+          },
+          "required": [
+            "href",
+            "label",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

@@ -3,6 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { templateOrigin } from '../lib/newsletter-core/template-origin.mjs';
 
 /**
  * Converts Markdown frontmatter to JSON for Maizzle templates
@@ -102,19 +103,23 @@ function convertMarkdownToJson(inputPath, outputPath = 'data/newsletter.json', t
     
     // Check if template is specified in frontmatter
     const selectedTemplate = frontmatter.template || templateName;
-    const schemaPath = `../templates/${selectedTemplate}/schema.json`;
+    // The editor and build must resolve the same schema, including for a
+    // copy with its own template identifier and inherited rendering rules.
+    const renderer = templateOrigin(process.cwd(), selectedTemplate);
+    const schemaPath = `templates/${selectedTemplate}/newsletter.schema.json`;
     
     // Build the base JSON structure
     const newsletterData = {
-      $schema: fs.existsSync(`templates/${selectedTemplate}/schema.json`) ? schemaPath : "../newsletter.schema.json",
+      $schema: fs.existsSync(schemaPath) ? '../' + schemaPath : "../newsletter.schema.json",
       template: selectedTemplate,
       title: frontmatter.title || "Newsletter"
     };
 
     // Add template-specific data structure
-    if (selectedTemplate === 'wirecutter') {
+    if (renderer === 'wirecutter') {
       // Wirecutter template structure
       Object.assign(newsletterData, {
+        preheader: frontmatter.preheader || frontmatter.hero?.deck || '',
         logo: {
           href: frontmatter.logo?.href || "https://example.com",
           src: frontmatter.logo?.src || "https://via.placeholder.com/200x50",
@@ -177,7 +182,7 @@ function convertMarkdownToJson(inputPath, outputPath = 'data/newsletter.json', t
     
     // Apply paragraph processing to all text fields in the newsletter data
     // Note: 'text' is intentionally excluded as it's too generic (e.g., link text shouldn't be wrapped)
-    const processedData = processTextFields(newsletterData, ['intro', 'description', 'content', 'excerpt'], selectedTemplate);
+    const processedData = processTextFields(newsletterData, ['intro', 'description', 'content', 'excerpt'], renderer);
     
     // Ensure output directory exists
     const outputDir = path.dirname(outputPath);

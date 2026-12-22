@@ -1,0 +1,254 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "sentiers-factory-test",
+  "type": "object",
+  "properties": {
+    "template": {
+      "const": "sentiers-factory-test"
+    },
+    "title": {
+      "type": "string",
+      "examples": [
+        "Newsletter title"
+      ]
+    },
+    "preheader": {
+      "type": "string",
+      "examples": [
+        "Inbox preview"
+      ]
+    },
+    "header": {
+      "type": "object",
+      "properties": {
+        "logoUrl": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "issueNumber": {
+          "type": "string",
+          "examples": [
+            "001"
+          ]
+        }
+      },
+      "required": [
+        "logoUrl",
+        "issueNumber"
+      ],
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "article"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "<p>Write your text here.</p>"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "quote": {
+                      "type": "string",
+                      "examples": [
+                        "Quotation"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "description",
+                    "link"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "link-list"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "Write your text here."
+                      ]
+                    }
+                  },
+                  "required": [
+                    "link",
+                    "description"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "unsubscribeLink": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "[unsubscribe]"
+          ]
+        },
+        "socialLinks": {
+          "type": "object",
+          "deprecated": true
+        }
+      },
+      "required": [
+        "unsubscribeLink"
+      ],
+      "additionalProperties": false
+    },
+    "date": {
+      "deprecated": true,
+      "type": "string",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    },
+    "articleItems": {
+      "deprecated": true,
+      "type": "array",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    },
+    "link-listItems": {
+      "deprecated": true,
+      "type": "array",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    }
+  },
+  "required": [
+    "template",
+    "title",
+    "header",
+    "sections",
+    "footer"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "link": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://example.com/story"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "href": {
+              "type": "string",
+              "format": "uri",
+              "examples": [
+                "https://example.com/story"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "examples": [
+                "Story"
+              ]
+            },
+            "category": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            },
+            "role": {
+              "type": "string",
+              "examples": [
+                "primary"
+              ]
+            },
+            "intent": {
+              "type": "string",
+              "examples": [
+                "read"
+              ]
+            },
+            "interest": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            }
+          },
+          "required": [
+            "href",
+            "label",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

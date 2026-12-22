@@ -10,6 +10,7 @@ import { injectStrategicSignalsShare } from '../lib/newsletter-core/strategic-si
 import { renderStrategicSignalsText } from '../lib/newsletter-core/strategic-signals-text.mjs';
 
 import fs from 'fs';
+import { templateOrigin } from '../lib/newsletter-core/template-origin.mjs';
 import { compactTrackingProvenanceAttributes, omitRedundantCanonicalContentIds } from '../lib/newsletter-core/tracking-html.mjs';
 import path from 'path';
 import { execSync } from 'child_process';
@@ -1195,9 +1196,12 @@ async function buildNewsletter() {
     }
 
     const sourceFrontmatter = isMarkdown ? (matter(sourceTextForWarnings).data || {}) : sourceNewsletterData;
+    // Preserve the copy's own paths and manifest identity while using the
+    // same component-specific processing as its source.
+    const renderer = templateOrigin(REPO_ROOT, templateName);
     // Signals requires the authored subject, including when it is missing or
     // blank. Other templates retain the standalone converter's title fallback.
-    if (isMarkdown && templateName === STRATEGIC_SIGNALS_TEMPLATE) {
+    if (isMarkdown && renderer === STRATEGIC_SIGNALS_TEMPLATE) {
       sourceNewsletterData.title = sourceFrontmatter.title;
     }
     const effectivePublicationMode = requestedPublicationMode || sourceFrontmatter.publicationMode || 'public-issue';
@@ -1232,7 +1236,7 @@ async function buildNewsletter() {
       publicationMode: effectivePublicationMode,
     });
     const previewMode = args.includes('--preview') || process.env.NEWSLETTER_PREVIEW === '1';
-    const isStrategicSignals = templateName === STRATEGIC_SIGNALS_TEMPLATE;
+    const isStrategicSignals = renderer === STRATEGIC_SIGNALS_TEMPLATE;
     if (isStrategicSignals) {
       outputName = requestedOutputName || newsletterData.issueId;
       await injectStrategicSignalsShare(newsletterData, {
@@ -1411,12 +1415,12 @@ async function buildNewsletter() {
     const sectionStyleMapWithAdjacencyOverrides =
       isStrategicSignals
         ? existingSectionStyleMap
-        : templateName === 'dense-discovery'
+        : renderer === 'dense-discovery'
         ? {
             ...mergeDenseDiscoverySectionStyleOverrides(existingSectionStyleMap, adjacencyMailSectionOverrides),
             ...adjacencyJobsMailSectionOverrides,
           }
-        : templateName === 'near-future-lab-daily-headlines'
+        : renderer === 'near-future-lab-daily-headlines'
         ? {
             ...mergeDailyHeadlinesSectionStyleOverrides(existingSectionStyleMap, adjacencyMailSectionOverrides),
             ...adjacencyJobsMailSectionOverrides,
@@ -1814,9 +1818,9 @@ async function buildNewsletter() {
           section.backgroundStyleInline = resolveSectionBackgroundStyle(incomingContainerStyles).inlineStyle;
           // Calendar cards need space inside their border. Other Daily Headlines
           // sections keep their existing gutter; authored insets take precedence.
-          const isDailyCalendar = templateName === 'near-future-lab-daily-headlines' && section.type === 'calendar_event';
+          const isDailyCalendar = renderer === 'near-future-lab-daily-headlines' && section.type === 'calendar_event';
           const contentPadding = resolveSectionContentPadding(
-            templateName === 'near-future-lab-daily-headlines'
+            renderer === 'near-future-lab-daily-headlines'
               ? { contentPadding: isDailyCalendar ? '0 16px' : '0', ...incomingContainerStyles }
               : incomingContainerStyles,
           );
@@ -1921,7 +1925,7 @@ async function buildNewsletter() {
             { withoutImportant: mobileLockTypographyProperties },
           );
           if (section.type === 'speculative-job') {
-            if (templateName === 'near-future-lab-daily-headlines') {
+            if (renderer === 'near-future-lab-daily-headlines') {
               section.speculativeJobPadding = resolveDailyHeadlinesJobPadding(incomingContainerStyles);
             }
             const sectionContentStyles = {
@@ -1983,7 +1987,7 @@ async function buildNewsletter() {
                   { withoutImportant: mobileLockTypographyProperties },
                 );
                 item.speculativeJobCtaStylesInline = section.speculativeJobCtaStylesInline;
-                if (templateName === 'dense-discovery') {
+                if (renderer === 'dense-discovery') {
                   const backgroundDetails = prepareSpeculativeJobBackground(item);
                   if (backgroundDetails) console.log(backgroundDetails);
                 }
@@ -2069,7 +2073,7 @@ async function buildNewsletter() {
                 withoutImportant: mobileLockTypographyProperties,
               });
               article.articleLedeStylesInline = article.articleContentStylesInline;
-              if (templateName === 'near-future-lab-daily-headlines') {
+              if (renderer === 'near-future-lab-daily-headlines') {
                 styleDailyHeadlinesArticleLinks(article, linkStyles);
               }
             });
@@ -2571,7 +2575,7 @@ async function buildNewsletter() {
           : { ...defaultIntroContentStyles };
 
       const lockedIntroTypographyProperties =
-        templateName === 'dense-discovery'
+        renderer === 'dense-discovery'
           ? DENSE_DISCOVERY_LOCKED_INTRO_TYPOGRAPHY_PROPERTIES
           : [];
       const resolvedIntroContentStyles = resolveIntroContentStyles({
@@ -2704,7 +2708,7 @@ async function buildNewsletter() {
     try {
       process.chdir(REPO_ROOT);
       console.log(`📍 Build directory: ${process.cwd()}`);
-      if (templateName === 'popup-jobs-mail') {
+      if (renderer === 'popup-jobs-mail') {
         const popupJobsBuildDirName = `build_popup_jobs_mail_${process.pid}_${Date.now()}`;
         popupJobsBuildDir = await buildPopupJobsMailTemplate({
           repoRoot: REPO_ROOT,
@@ -2751,7 +2755,7 @@ async function buildNewsletter() {
     }
     reportMobileFitWarnings(hardenedBuiltHtml.warnings);
     const compiledHtml = compactTrackingProvenanceAttributes(
-      templateName === 'dense-discovery'
+      renderer === 'dense-discovery'
         ? releaseDarkModeTextColors(omitRedundantCanonicalContentIds(hardenedBuiltHtml.html), newsletterData.darkModePolicy)
         : hardenedBuiltHtml.html,
     );
@@ -2762,7 +2766,7 @@ async function buildNewsletter() {
     );
     assertDeclaredTemplateImagesRendered({
       newsletterData,
-      templateName,
+      templateName: renderer,
       renderedHtml: finalOutputRaw,
     });
     const mobileTypographyVerification = verifyMobileTypographyLock({
@@ -2782,7 +2786,7 @@ async function buildNewsletter() {
     }
     assertDarkModeContrast({
       html: finalOutputRaw,
-      templateName,
+      templateName: renderer,
       policy: newsletterData.darkModePolicy,
     });
     assertRenderedSpeculativeJobs(finalOutputRaw, newsletterData);

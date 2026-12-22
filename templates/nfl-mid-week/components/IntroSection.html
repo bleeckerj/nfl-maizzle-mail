@@ -17,17 +17,19 @@
     </table>
 
     <!-- View Online Link -->
+    <if condition="intro.viewOnlineLink">
     <table align="left" border="0" cellpadding="0" cellspacing="0" class="force-row browser" style="border-spacing: 0;mso-table-lspace: 0pt;mso-table-rspace: 0pt;text-align: left;width: 100%;max-width: 640px;" width="100%">
       <tbody>
         <tr>
           <td class="padt10 padr20 padl20" style="border-collapse: collapse;padding-top: 10px;padding-right: 20px;padding-left: 20px;" valign="top">
             <p class="small grey" style="font-size: 14px;line-height: 19px;font-weight: 400;color: #707070 !important;padding: 0;margin: 0;margin-bottom: 15px;">
-              <a class="grey" href="{{ intro.viewOnlineLink || '#' }}" style="text-decoration: underline;color: #707070 !important;">View/share online</a> →
+              <a class="grey" href="{{ intro.viewOnlineLink }}" style="text-decoration: underline;color: #707070 !important;">View/share online</a> →
             </p>
           </td>
         </tr>
       </tbody>
     </table>
+    </if>
   </td>
 </tr>
 

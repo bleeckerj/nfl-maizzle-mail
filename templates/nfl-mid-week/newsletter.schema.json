@@ -1,0 +1,1526 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "nfl-mid-week",
+  "type": "object",
+  "properties": {
+    "template": {
+      "const": "nfl-mid-week"
+    },
+    "title": {
+      "type": "string",
+      "examples": [
+        "Newsletter title"
+      ]
+    },
+    "preheader": {
+      "type": "string",
+      "examples": [
+        "Inbox preview"
+      ]
+    },
+    "header": {
+      "type": "object",
+      "properties": {
+        "containerStyles": {
+          "type": "object",
+          "properties": {
+            "backgroundColor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "examples": [
+                "#ffffff"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "logoTop": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "logoBottom": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "logoLink": {
+          "$ref": "#/definitions/link"
+        },
+        "featuredImage": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "featuredArtist": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "examples": [
+                "Artist"
+              ]
+            },
+            "link": {
+              "$ref": "#/definitions/link"
+            }
+          },
+          "required": [
+            "name",
+            "link"
+          ],
+          "additionalProperties": false
+        },
+        "author": {
+          "type": "string",
+          "examples": [
+            "Author"
+          ]
+        },
+        "quote": {
+          "type": "string",
+          "examples": [
+            "Quotation"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "intro": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "examples": [
+            "Article title"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "examples": [
+            "<p>Write your text here.</p>"
+          ]
+        },
+        "viewOnlineLink": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://example.com/story"
+          ],
+          "x-nfl-starter-omit": true
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "sponsor"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "subtitle": {
+                      "type": "string",
+                      "examples": [
+                        "subtitle"
+                      ]
+                    },
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    },
+                    "readMoreText": {
+                      "type": "string",
+                      "examples": [
+                        "read More Text"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "containerStyles": {
+                "type": "object",
+                "properties": {
+                  "backgroundColor": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "examples": [
+                      "#ffffff"
+                    ]
+                  },
+                  "borderRadius": {
+                    "type": "string",
+                    "examples": [
+                      "0px"
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "sponsorLink": {
+                "$ref": "#/definitions/link"
+              },
+              "sponsorLabel": {
+                "type": "string",
+                "examples": [
+                  "sponsor Label"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "dispatch"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "subtitle": {
+                      "type": "string",
+                      "examples": [
+                        "subtitle"
+                      ]
+                    },
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    },
+                    "readMoreText": {
+                      "type": "string",
+                      "examples": [
+                        "read More Text"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "containerStyles": {
+                "type": "object",
+                "properties": {
+                  "backgroundColor": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "examples": [
+                      "#ffffff"
+                    ]
+                  },
+                  "borderRadius": {
+                    "type": "string",
+                    "examples": [
+                      "0px"
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "dispatchLink": {
+                "$ref": "#/definitions/link"
+              },
+              "dispatchLabel": {
+                "type": "string",
+                "examples": [
+                  "dispatch Label"
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "examples": [
+                    "News"
+                  ]
+                },
+                "minItems": 0
+              },
+              "signalsLabel": {
+                "type": "string",
+                "examples": [
+                  "signals Label"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "apps-sites"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "subtitle": {
+                      "type": "string",
+                      "examples": [
+                        "subtitle"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    },
+                    "readMoreLink": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "readMoreText": {
+                      "type": "string",
+                      "examples": [
+                        "read More Text"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "containerStyles": {
+                "type": "object",
+                "properties": {
+                  "backgroundColor": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "examples": [
+                      "#ffffff"
+                    ]
+                  },
+                  "borderRadius": {
+                    "type": "string",
+                    "examples": [
+                      "0px"
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "itemSpacing": {
+                "type": "string",
+                "examples": [
+                  "16px"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "apps-sites-single-column"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "subtitle": {
+                      "type": "string",
+                      "examples": [
+                        "subtitle"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    },
+                    "readMoreLink": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "readMoreText": {
+                      "type": "string",
+                      "examples": [
+                        "read More Text"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "quote"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "quote": {
+                      "type": "string",
+                      "examples": [
+                        "quote"
+                      ]
+                    },
+                    "author": {
+                      "type": "string",
+                      "examples": [
+                        "author"
+                      ]
+                    },
+                    "authorLink": {
+                      "$ref": "#/definitions/link"
+                    }
+                  },
+                  "required": [
+                    "quote"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "indie-mag"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    },
+                    "details": {
+                      "type": "string",
+                      "examples": [
+                        "details"
+                      ]
+                    },
+                    "note": {
+                      "type": "string",
+                      "examples": [
+                        "note"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "indie-mag-single-column"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    },
+                    "details": {
+                      "type": "string",
+                      "examples": [
+                        "details"
+                      ]
+                    },
+                    "note": {
+                      "type": "string",
+                      "examples": [
+                        "note"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "books-accessories"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "subtitle": {
+                      "type": "string",
+                      "examples": [
+                        "subtitle"
+                      ]
+                    },
+                    "authorName": {
+                      "type": "string",
+                      "examples": [
+                        "author Name"
+                      ]
+                    },
+                    "authorLabel": {
+                      "type": "string",
+                      "examples": [
+                        "author Label"
+                      ]
+                    },
+                    "authorLink": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "isbn": {
+                      "type": "string",
+                      "examples": [
+                        "isbn"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    },
+                    "linkText": {
+                      "type": "string",
+                      "examples": [
+                        "link Text"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "byline": {
+                "type": "string",
+                "examples": [
+                  "byline"
+                ]
+              },
+              "bylineLink": {
+                "$ref": "#/definitions/link"
+              },
+              "authorLabel": {
+                "type": "string",
+                "examples": [
+                  "author Label"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "food-for-thought"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "channel": {
+                      "type": "string",
+                      "examples": [
+                        "channel"
+                      ]
+                    },
+                    "category": {
+                      "type": "string",
+                      "examples": [
+                        "category"
+                      ]
+                    },
+                    "sharedBy": {
+                      "type": "string",
+                      "examples": [
+                        "shared By"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "aesthetically-pleasing"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "title": {
+                      "type": "string",
+                      "examples": [
+                        "Article title"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    },
+                    "linkText": {
+                      "type": "string",
+                      "examples": [
+                        "link Text"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "image"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "description": {
+                "type": "string",
+                "examples": [
+                  "description"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "classifieds"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "string",
+                      "examples": [
+                        "content"
+                      ]
+                    },
+                    "link": {
+                      "$ref": "#/definitions/link"
+                    },
+                    "linkText": {
+                      "type": "string",
+                      "examples": [
+                        "link Text"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "content"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "description": {
+                "type": "string",
+                "examples": [
+                  "description"
+                ]
+              },
+              "bookingLink": {
+                "$ref": "#/definitions/link"
+              },
+              "bookingText": {
+                "type": "string",
+                "examples": [
+                  "booking Text"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "animated-image"
+              },
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "format": "uri",
+                      "examples": [
+                        "https://fpoimg.com/600x400?text=Image"
+                      ]
+                    },
+                    "description": {
+                      "type": "string",
+                      "examples": [
+                        "description"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "image"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "containerStyles": {
+          "type": "object",
+          "properties": {
+            "backgroundColor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "examples": [
+                "#ffffff"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "logo": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "logoLink": {
+          "$ref": "#/definitions/link"
+        },
+        "unsubscribeLink": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "[unsubscribe]"
+          ]
+        },
+        "archiveUrl": {
+          "$ref": "#/definitions/link"
+        },
+        "shareUrl": {
+          "$ref": "#/definitions/link"
+        },
+        "emailShare": {
+          "$ref": "#/definitions/link"
+        },
+        "linkedInFollowUrl": {
+          "$ref": "#/definitions/link"
+        },
+        "address": {
+          "type": "string",
+          "examples": [
+            "<p>Write your text here.</p>"
+          ]
+        },
+        "colophon": {
+          "type": "string",
+          "examples": [
+            "<p>Write your text here.</p>"
+          ]
+        },
+        "gratitude": {
+          "type": "string",
+          "examples": [
+            "Write your text here."
+          ]
+        },
+        "gratitudeHtml": {
+          "type": "string",
+          "examples": [
+            "<p>Write your text here.</p>"
+          ]
+        },
+        "socialLinks": {
+          "type": "object",
+          "properties": {
+            "applepodcasts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Article title"
+                    ]
+                  },
+                  "url": {
+                    "$ref": "#/definitions/link"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
+            "discord": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Article title"
+                    ]
+                  },
+                  "url": {
+                    "$ref": "#/definitions/link"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
+            "github": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Article title"
+                    ]
+                  },
+                  "url": {
+                    "$ref": "#/definitions/link"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
+            "instagram": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Article title"
+                    ]
+                  },
+                  "url": {
+                    "$ref": "#/definitions/link"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
+            "linkedin": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Article title"
+                    ]
+                  },
+                  "url": {
+                    "$ref": "#/definitions/link"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
+            "patreon": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Article title"
+                    ]
+                  },
+                  "url": {
+                    "$ref": "#/definitions/link"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
+            "spotify": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Article title"
+                    ]
+                  },
+                  "url": {
+                    "$ref": "#/definitions/link"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
+            "substack": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Article title"
+                    ]
+                  },
+                  "url": {
+                    "$ref": "#/definitions/link"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            },
+            "youtube": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "examples": [
+                      "Article title"
+                    ]
+                  },
+                  "url": {
+                    "$ref": "#/definitions/link"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "footerCta": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "eyebrow": {
+              "type": "string",
+              "examples": [
+                "More"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "examples": [
+                "Write your text here."
+              ]
+            },
+            "primaryAction": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "examples": [
+                    "Read more"
+                  ]
+                },
+                "url": {
+                  "$ref": "#/definitions/link"
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "secondaryAction": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "examples": [
+                    "Read more"
+                  ]
+                },
+                "url": {
+                  "$ref": "#/definitions/link"
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "enabled"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "unsubscribeLink"
+      ],
+      "additionalProperties": false
+    },
+    "themeColors": {
+      "type": "object",
+      "description": "Override individual colors from the selected theme. Omitted values inherit the template palette.",
+      "x-nfl-starter-use-example": true,
+      "examples": [
+        {}
+      ],
+      "properties": {
+        "header": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "examples": [
+            "#ffffff"
+          ]
+        },
+        "footer": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "examples": [
+            "#ffffff"
+          ]
+        },
+        "linkAccent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "examples": [
+            "#333333"
+          ]
+        },
+        "sponsor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "examples": [
+            "#ffffff"
+          ]
+        },
+        "animatedImage": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "examples": [
+            "#ffffff"
+          ]
+        },
+        "classifieds": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "examples": [
+            "#ffffff"
+          ]
+        },
+        "dispatch": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "examples": [
+            "#ffffff"
+          ]
+        },
+        "quote": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "examples": [
+            "#ffffff"
+          ]
+        },
+        "apps-sites": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "examples": [
+            "#ffffff"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "colorTheme": {
+      "type": "string",
+      "examples": [
+        "current"
+      ]
+    }
+  },
+  "required": [
+    "template",
+    "title",
+    "header",
+    "intro",
+    "sections",
+    "footer"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "link": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://example.com/story"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "href": {
+              "type": "string",
+              "format": "uri",
+              "examples": [
+                "https://example.com/story"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "examples": [
+                "Story"
+              ]
+            },
+            "category": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            },
+            "role": {
+              "type": "string",
+              "examples": [
+                "primary"
+              ]
+            },
+            "intent": {
+              "type": "string",
+              "examples": [
+                "read"
+              ]
+            },
+            "interest": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            }
+          },
+          "required": [
+            "href",
+            "label",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

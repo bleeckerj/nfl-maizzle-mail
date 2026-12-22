@@ -15,6 +15,9 @@ This repo ships an [MCP server](https://modelcontextprotocol.io/) at `scripts/mc
 |---|---|
 | `decompile_email` | Run a full decompilation. Long-running (1-5 min); emits `notifications/progress` updates if the client supplied a `progressToken`. |
 | `list_templates` | List installed templates with palette overview. |
+| `read_template_source` | Inspect editable source files and the template fingerprint. |
+| `duplicate_template` | Preview or save a new template with its own schema and local includes. |
+| `edit_template` | Preview or save grouped replacements and new component files. |
 | `get_template_schema` | Return the JSON schema for a template's data shape. |
 | `get_template_authoring_guide` | Read the template guide or schema summary. |
 | `get_template_authoring_contract` | Inspect editable fields, style controls and presets. |
@@ -27,7 +30,7 @@ This repo ships an [MCP server](https://modelcontextprotocol.io/) at `scripts/mc
 | `build_correspondence` | Render correspondence from structured inputs. |
 | `add_section` | Insert a section. Writes by default. |
 
-After updating dependencies, reconnect the stdio client. See the [tool reference](MCP-TOOL-REFERENCE.md) for arguments and examples. Run `node --test tests/newsletter-core/markdown-mcp.test.mjs` to exercise the registry, starter generation, edits and SDK connection.
+After updating dependencies, reconnect the stdio client. See the [tool reference](MCP-TOOL-REFERENCE.md) for arguments and examples. Run `node --test tests/newsletter-core/markdown-mcp.test.mjs tests/newsletter-core/template-mcp.test.mjs` to exercise the registry, starter generation, edits and SDK connection.
 
 ## Resources exposed
 

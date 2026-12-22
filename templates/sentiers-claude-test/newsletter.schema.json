@@ -1,0 +1,335 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "sentiers-claude-test",
+  "type": "object",
+  "properties": {
+    "template": {
+      "const": "sentiers-claude-test"
+    },
+    "title": {
+      "type": "string",
+      "examples": [
+        "Newsletter title"
+      ]
+    },
+    "preheader": {
+      "type": "string",
+      "examples": [
+        "Inbox preview"
+      ]
+    },
+    "logo_image": {
+      "type": "string",
+      "format": "uri",
+      "examples": [
+        "https://fpoimg.com/600x400?text=Image"
+      ]
+    },
+    "logo_alt": {
+      "type": "string",
+      "examples": [
+        "logo alt"
+      ]
+    },
+    "issue_number": {
+      "type": "string",
+      "examples": [
+        "issue number"
+      ]
+    },
+    "this_week_summary": {
+      "type": "string",
+      "examples": [
+        "this week summary"
+      ]
+    },
+    "year_ago_link": {
+      "$ref": "#/definitions/link"
+    },
+    "year_ago_text": {
+      "type": "string",
+      "examples": [
+        "year ago text"
+      ]
+    },
+    "membership_prompt": {
+      "type": "string",
+      "examples": [
+        "membership prompt"
+      ]
+    },
+    "url": {
+      "$ref": "#/definitions/link"
+    },
+    "commentary": {
+      "type": "string",
+      "examples": [
+        "commentary"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "examples": [
+        "message"
+      ]
+    },
+    "button_url": {
+      "$ref": "#/definitions/link"
+    },
+    "button_text": {
+      "type": "string",
+      "examples": [
+        "button text"
+      ]
+    },
+    "section_title": {
+      "type": "string",
+      "examples": [
+        "section title"
+      ]
+    },
+    "newsletter_name": {
+      "type": "string",
+      "examples": [
+        "newsletter name"
+      ]
+    },
+    "curator_url": {
+      "$ref": "#/definitions/link"
+    },
+    "curator_name": {
+      "type": "string",
+      "examples": [
+        "curator name"
+      ]
+    },
+    "about_text": {
+      "type": "string",
+      "examples": [
+        "about text"
+      ]
+    },
+    "why_received_url": {
+      "$ref": "#/definitions/link"
+    },
+    "preferences_url": {
+      "$ref": "#/definitions/link"
+    },
+    "company_name": {
+      "type": "string",
+      "examples": [
+        "company name"
+      ]
+    },
+    "address_line1": {
+      "type": "string",
+      "examples": [
+        "address line1"
+      ]
+    },
+    "address_line2": {
+      "type": "string",
+      "examples": [
+        "address line2"
+      ]
+    },
+    "city_state_zip": {
+      "type": "string",
+      "examples": [
+        "city state zip"
+      ]
+    },
+    "country": {
+      "type": "string",
+      "examples": [
+        "country"
+      ]
+    },
+    "publisher_name": {
+      "type": "string",
+      "examples": [
+        "publisher name"
+      ]
+    },
+    "publisher_url": {
+      "$ref": "#/definitions/link"
+    },
+    "subscriber_email": {
+      "type": "string",
+      "examples": [
+        "reader@example.com"
+      ]
+    },
+    "unsubscribe_url": {
+      "type": "string",
+      "minLength": 1,
+      "examples": [
+        "[unsubscribe]"
+      ]
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "examples": [
+              "Quotation"
+            ]
+          },
+          "highlight": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "emoji": {
+            "type": "string",
+            "examples": [
+              "↗"
+            ]
+          },
+          "url": {
+            "$ref": "#/definitions/link"
+          },
+          "title": {
+            "type": "string",
+            "examples": [
+              "Article title"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "examples": [
+              "Write your text here."
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "view_online_url": {
+      "type": "string",
+      "format": "uri",
+      "examples": [
+        "https://example.com/story"
+      ],
+      "x-nfl-starter-omit": true
+    },
+    "issueNumber": {
+      "deprecated": true,
+      "type": "string",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    },
+    "sections": {
+      "deprecated": true,
+      "type": "array",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    },
+    "header": {
+      "deprecated": true,
+      "type": "object",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    },
+    "footer": {
+      "deprecated": true,
+      "type": "object",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    },
+    "articleItems": {
+      "deprecated": true,
+      "type": "array",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    }
+  },
+  "required": [
+    "template",
+    "title",
+    "logo_image",
+    "issue_number",
+    "this_week_summary",
+    "url",
+    "commentary",
+    "links",
+    "unsubscribe_url"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "link": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://example.com/story"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "href": {
+              "type": "string",
+              "format": "uri",
+              "examples": [
+                "https://example.com/story"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "examples": [
+                "Story"
+              ]
+            },
+            "category": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            },
+            "role": {
+              "type": "string",
+              "examples": [
+                "primary"
+              ]
+            },
+            "intent": {
+              "type": "string",
+              "examples": [
+                "read"
+              ]
+            },
+            "interest": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            }
+          },
+          "required": [
+            "href",
+            "label",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

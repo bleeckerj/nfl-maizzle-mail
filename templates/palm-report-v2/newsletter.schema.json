@@ -1,0 +1,423 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "palm-report-v2",
+  "type": "object",
+  "properties": {
+    "template": {
+      "const": "palm-report-v2"
+    },
+    "title": {
+      "type": "string",
+      "examples": [
+        "Newsletter title"
+      ]
+    },
+    "preheader": {
+      "type": "string",
+      "examples": [
+        "Inbox preview"
+      ]
+    },
+    "header": {
+      "type": "object",
+      "properties": {
+        "logoImage": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "logoLink": {
+          "$ref": "#/definitions/link"
+        }
+      },
+      "required": [
+        "logoImage"
+      ],
+      "additionalProperties": false
+    },
+    "hero": {
+      "type": "object",
+      "properties": {
+        "gifUrl": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        }
+      },
+      "required": [
+        "gifUrl"
+      ],
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string",
+          "examples": [
+            "001"
+          ]
+        }
+      },
+      "required": [
+        "number"
+      ],
+      "additionalProperties": false
+    },
+    "editorial": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "examples": [
+            "<p>Write your text here.</p>"
+          ]
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "examples": [
+                  "Article title"
+                ]
+              },
+              "url": {
+                "$ref": "#/definitions/link"
+              }
+            },
+            "required": [
+              "title",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "examples": [
+              "Article title"
+            ]
+          },
+          "featuredImage": {
+            "type": "string",
+            "format": "uri",
+            "examples": [
+              "https://fpoimg.com/600x400?text=Image"
+            ]
+          },
+          "featuredImageLink": {
+            "$ref": "#/definitions/link"
+          },
+          "description": {
+            "type": "string",
+            "examples": [
+              "Write your text here."
+            ]
+          },
+          "additionalImages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "examples": [
+                    "https://fpoimg.com/600x400?text=Image"
+                  ]
+                },
+                "link": {
+                  "$ref": "#/definitions/link"
+                }
+              },
+              "required": [
+                "url",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "brands": {
+      "type": "object",
+      "properties": {
+        "headerImage": {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://fpoimg.com/600x400?text=Image"
+          ]
+        },
+        "introText": {
+          "type": "string",
+          "examples": [
+            "Write your text here."
+          ]
+        },
+        "brandList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "$ref": "#/definitions/link"
+              },
+              "name": {
+                "type": "string",
+                "examples": [
+                  "Brand"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "examples": [
+                  "Write your text here."
+                ]
+              }
+            },
+            "required": [
+              "url",
+              "name",
+              "description"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "headerImage",
+        "introText",
+        "brandList"
+      ],
+      "additionalProperties": false
+    },
+    "social": {
+      "type": "object",
+      "properties": {
+        "linkUrl": {
+          "$ref": "#/definitions/link"
+        },
+        "handle": {
+          "type": "string",
+          "examples": [
+            "@name"
+          ]
+        }
+      },
+      "required": [
+        "linkUrl",
+        "handle"
+      ],
+      "additionalProperties": false
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "socialLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "string",
+                "examples": [
+                  "Social"
+                ]
+              },
+              "url": {
+                "$ref": "#/definitions/link"
+              },
+              "icon": {
+                "type": "string",
+                "format": "uri",
+                "examples": [
+                  "https://fpoimg.com/600x400?text=Image"
+                ]
+              }
+            },
+            "required": [
+              "platform",
+              "url",
+              "icon"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "companyInfo": {
+          "type": "string",
+          "examples": [
+            "Write your text here."
+          ]
+        },
+        "subscriptionInfo": {
+          "type": "string",
+          "examples": [
+            "Write your text here."
+          ]
+        },
+        "unsubscribeLink": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "[unsubscribe]"
+          ]
+        }
+      },
+      "required": [
+        "socialLinks",
+        "companyInfo",
+        "subscriptionInfo",
+        "unsubscribeLink"
+      ],
+      "additionalProperties": false
+    },
+    "globalStyles": {
+      "type": "object",
+      "properties": {
+        "embedded": {
+          "type": "string",
+          "examples": [
+            "body { color: #333333 }"
+          ]
+        }
+      },
+      "required": [
+        "embedded"
+      ],
+      "additionalProperties": false
+    },
+    "issueNumber": {
+      "deprecated": true,
+      "type": "string",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    },
+    "date": {
+      "deprecated": true,
+      "type": "string",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    },
+    "sections": {
+      "deprecated": true,
+      "type": "array",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    },
+    "intro": {
+      "deprecated": true,
+      "type": "object",
+      "description": "Legacy sample field. Use the current component inputs for new drafts."
+    }
+  },
+  "required": [
+    "template",
+    "title",
+    "header",
+    "hero",
+    "issue",
+    "editorial",
+    "links",
+    "categories",
+    "brands",
+    "social",
+    "footer"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "link": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "examples": [
+            "https://example.com/story"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "href": {
+              "type": "string",
+              "format": "uri",
+              "examples": [
+                "https://example.com/story"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "examples": [
+                "Story"
+              ]
+            },
+            "category": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            },
+            "role": {
+              "type": "string",
+              "examples": [
+                "primary"
+              ]
+            },
+            "intent": {
+              "type": "string",
+              "examples": [
+                "read"
+              ]
+            },
+            "interest": {
+              "type": "string",
+              "examples": [
+                "editorial"
+              ]
+            }
+          },
+          "required": [
+            "href",
+            "label",
+            "category"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

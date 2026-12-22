@@ -1,4 +1,5 @@
 {
+  "template": "new-yorker",
   "title": "From the Archive",
   "preheader": "Read our \"Literary Lives\" collection.",
   "collectionTitle": "From the Archive",
@@ -25,6 +26,7 @@
             "description": "Those Hemingway wrote, and those he didn't.",
             "author": "Joan Didion",
         "articleUrl": "http://links.newyorker.mkt4334.com/ctt?kn=23&ms=MTU0MDQ5MTgS1"
+          }
     }
   ],
   "header": {

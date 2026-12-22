@@ -745,9 +745,9 @@ function formatYamlValue(value, indent = '') {
   }
 
   if (Array.isArray(value)) {
-    if (value.length === 0) return '[]';
-    // Return placeholder - actual formatting handled by caller
-    return '[]';
+    // Nested collections such as moreBlocks[].items have no outer array
+    // writer. JSON flow syntax preserves the full list in YAML.
+    return JSON.stringify(value);
   }
 
   if (typeof value === 'object') {

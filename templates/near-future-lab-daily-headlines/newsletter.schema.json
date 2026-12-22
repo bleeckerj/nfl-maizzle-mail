@@ -746,6 +746,7 @@
                   },
                   "body_blocks": {
                     "type": "array",
+                    "x-nfl-starter-use-example": true,
                     "description": "Ordered text, image, and inventory-backed ad blocks within one intro. Rendered after an optional legacy statement. Keep the lead image in image_src; use image blocks for photographs between paragraphs.",
                     "items": {
                       "anyOf": [

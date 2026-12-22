@@ -3260,7 +3260,7 @@
                   "items": {
                     "type": "string",
                     "examples": [
-                      "Entry text"
+                      "<p>Footer note</p>"
                     ]
                   }
                 },

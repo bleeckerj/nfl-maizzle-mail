@@ -1,18 +1,23 @@
 ---
 title: "{{ title }}"
-preheader: "{{ preheader || 'Email preview text' }}"
+preheader: "{{ preheader }}"
 ---
 
-<extends src="layouts/main.html">
+<extends src="templates/sentiers-factory-test/layouts/main.html">
   <block name="template">
-    
-    <component src="components/Header.html"></component>
-
-    <component src="components/Articles.html"></component>
-
-    <component src="components/LinkList.html"></component>
-
-    <component src="components/Footer.html"></component>
-    
+    <img src="{{ header.logoUrl }}" alt="{{ title }}" style="max-width:100%;height:auto">
+    <p>{{ header.issueNumber }}</p>
+    <each loop="section, sectionIndex in sections">
+      <if condition="section.title"><h2>{{ section.title }}</h2></if>
+      <if condition="section.type === 'article'">
+        <each loop="article, articleIndex in section.items">
+          <component src="templates/sentiers-factory-test/components/Article.html" locals='{"sectionIndex":{{ sectionIndex }},"articleIndex":{{ articleIndex }}}'></component>
+        </each>
+      </if>
+      <if condition="section.type === 'link-list'">
+        <component src="templates/sentiers-factory-test/components/LinkList.html" locals='{"sectionIndex":{{ sectionIndex }}}'></component>
+      </if>
+    </each>
+    <a href="{{ footer.unsubscribeLink }}">Unsubscribe</a>
   </block>
 </extends>

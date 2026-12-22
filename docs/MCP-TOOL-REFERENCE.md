@@ -2,14 +2,14 @@
 
 Full reference for every tool and resource the `nfl-maizzle-mail` MCP server exposes. Use this as context when prompting an LLM that has the server connected, or when calling the server directly via JSON-RPC.
 
-This doc describes the server at `scripts/mcp-server.mjs` (version 0.3.0). For client setup (Claude Desktop, Claude Code, Codex), see [MCP-SETUP.md](MCP-SETUP.md). For the underlying workflow, see [PRODUCT.md](PRODUCT.md).
+This doc describes the server at `scripts/mcp-server.mjs` (version 0.4.0). For client setup (Claude Desktop, Claude Code, Codex), see [MCP-SETUP.md](MCP-SETUP.md). For the underlying workflow, see [PRODUCT.md](PRODUCT.md).
 
 ---
 
 ## Server identity
 
 - **Name:** `nfl-maizzle-mail`
-- **Version:** 0.3.0
+- **Version:** 0.4.0
 - **Transport:** stdio
 - **Capabilities:** `tools`, `resources`
 - **Repo root:** auto-resolved from `import.meta.url` (cwd-independent)
@@ -19,7 +19,7 @@ This doc describes the server at `scripts/mcp-server.mjs` (version 0.3.0). For c
 
 ## Tools
 
-13 tools total. All paths in arguments are resolved relative to the repo root (where `scripts/mcp-server.mjs` lives) unless absolute.
+16 tools total. All paths in arguments are resolved relative to the repo root (where `scripts/mcp-server.mjs` lives) unless absolute.
 
 ### `decompile_email`
 
@@ -113,6 +113,34 @@ Pass `name` for the maintained AUTHORING.md or the same generated guide as the r
 ### `get_template_authoring_contract`
 
 Pass `name` to inspect editable fields, required fields, email style schemas and the names of each section's style controls. Add `section_type` to see the projected section schema, nested style definitions and matching template defaults. Use the guide for precedence, renderer behavior and locked mobile typography. A schema can accept arbitrary CSS keys that the component ignores.
+
+### Template source tools
+
+Use `read_template_source` with `name` to list the active source files and get a SHA-256 fingerprint. Add `file` to read one of those files. The fingerprint covers the whole editable template. Shared dependencies have their own source.
+
+Use `duplicate_template` with `name` and a new lowercase, hyphenated `new_name`. The copy keeps local layouts and components, CSS, canonical schema, manifest, style presets, guides and starter files. It binds includes to its own directory. Archived captures, legacy schemas, sample issues, reports, binary assets and scripts stay behind. The schema's `x-nfl-template-origin` preserves the original renderer family and inherited mobile typography checks. The copy has its own identity in the output manifests.
+
+Use `edit_template` with `name` and ordered `edits`. Each `find` must match exactly once. Omit `find` to add a component, layout, stylesheet, authoring guide, style file or manifest. Supply all related edits in one request, including schema and authoring updates for a changed data field.
+
+```json
+{
+  "name": "edit_template",
+  "arguments": {
+    "name": "solar-copy",
+    "edits": [
+      {
+        "file": "components/Header.html",
+        "find": ">View online</a>",
+        "replace": ">Read online</a>"
+      }
+    ]
+  }
+}
+```
+
+Both operations preview by default. Review `changedFiles`, `sharedIncludes`, `renderer` and `mobileLock`. To save, repeat the request with `save: true` and `expected_sha256` equal to the preview's `sourceSha256`. Read the template again after a conflict. Existing destinations are protected.
+
+Checks cover include references, template identity, the generated starter and applicable mobile typography rules. Run the canonical build with a representative draft to verify the rendered result. The source tools do not send mail or change the approval ledger.
 
 ### `create_newsletter_markdown`
 
@@ -270,7 +298,7 @@ cat <<'EOF' | node scripts/mcp-server.mjs
 EOF
 ```
 
-Expected: stderr shows `[nfl-maizzle-mail MCP] ready. repo_root=..., tools=13`, then four JSON-RPC responses on stdout.
+Expected: stderr shows `[nfl-maizzle-mail MCP] ready. repo_root=..., tools=16`, then four JSON-RPC responses on stdout.
 
 ---
 
