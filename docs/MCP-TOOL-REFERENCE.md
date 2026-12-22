@@ -2,14 +2,14 @@
 
 Full reference for every tool and resource the `nfl-maizzle-mail` MCP server exposes. Use this as context when prompting an LLM that has the server connected, or when calling the server directly via JSON-RPC.
 
-This doc describes the server at `scripts/mcp-server.mjs` (version 0.2.0). For client setup (Claude Desktop, Claude Code, Codex), see [MCP-SETUP.md](MCP-SETUP.md). For the underlying workflow, see [PRODUCT.md](PRODUCT.md).
+This doc describes the server at `scripts/mcp-server.mjs` (version 0.3.0). For client setup (Claude Desktop, Claude Code, Codex), see [MCP-SETUP.md](MCP-SETUP.md). For the underlying workflow, see [PRODUCT.md](PRODUCT.md).
 
 ---
 
 ## Server identity
 
 - **Name:** `nfl-maizzle-mail`
-- **Version:** 0.2.0
+- **Version:** 0.3.0
 - **Transport:** stdio
 - **Capabilities:** `tools`, `resources`
 - **Repo root:** auto-resolved from `import.meta.url` (cwd-independent)
@@ -19,7 +19,7 @@ This doc describes the server at `scripts/mcp-server.mjs` (version 0.2.0). For c
 
 ## Tools
 
-7 tools total. All paths in arguments are resolved relative to the repo root (where `scripts/mcp-server.mjs` lives) unless absolute.
+13 tools total. All paths in arguments are resolved relative to the repo root (where `scripts/mcp-server.mjs` lives) unless absolute.
 
 ### `decompile_email`
 
@@ -83,39 +83,7 @@ Decompile a source HTML email into a complete Maizzle template + Markdown skelet
 
 ### `list_templates`
 
-List all templates installed under `templates/` with each template's component palette overview. Useful before authoring — tells the LLM which templates are available and what types each supports.
-
-**Input schema:** No parameters.
-
-**Returns:** `{ templates: [{ name, dir, hasReport, hasAuthoringGuide, palette: [{ type, displayName, sectionIndexes?, confidence? }] }] }`
-
-**Palette field:**
-- `null` if no metadata could be derived (the template has no schema or report)
-- `[]` if metadata exists but no component types were derivable
-- Populated array for decompiler-generated templates AND hand-built templates with a `section-styles.json`
-
-**Example return (abbreviated, real call):**
-
-```json
-{
-  "templates": [
-    { "name": "dense-discovery", "dir": "templates/dense-discovery", "hasReport": false,
-      "hasAuthoringGuide": false,
-      "palette": [
-        { "type": "feature", "displayName": "Feature Section" },
-        { "type": "dispatch", "displayName": "Dispatch Section" }
-      ] },
-    { "name": "new-yorker-sample", "dir": "templates/new-yorker-sample", "hasReport": true,
-      "hasAuthoringGuide": false,
-      "palette": [
-        { "type": "article_card_pair", "displayName": "Article Card Pair",
-          "sectionIndexes": [3, 4, 5], "confidence": 0.97 }
-      ] }
-  ]
-}
-```
-
----
+Call without arguments. Check `hasSchema` before authoring. The palette comes from the canonical schema when present. An empty palette can indicate a template that uses root fields. Templates without a canonical schema return a null capability. Their style or classifier metadata is for inspection only. Check `hasSectionStyles`, `hasAuthoringGuide` and the publication modes separately.
 
 ### `get_template_schema`
 
@@ -140,64 +108,41 @@ Return the JSON Schema describing the data shape a newsletter Markdown file must
 
 ### `get_template_authoring_guide`
 
-Return the per-template authoring guide. Returns `templates/<name>/AUTHORING.md` if present (Phase A deliverable). Falls back to a synthesized markdown summary derived from the schema and decompilation report — usable, but less opinionated than the full AUTHORING.md will be.
+Pass `name` for the maintained AUTHORING.md or the same generated guide as the resource. A missing canonical schema produces a migration notice.
 
-**Input schema:**
+### `get_template_authoring_contract`
 
-| Param | Required | Type |
-|---|---|---|
-| `name` | yes | string |
+Pass `name` to inspect editable fields, required fields, email style schemas and the names of each section's style controls. Add `section_type` to see the projected section schema, nested style definitions and matching template defaults. Use the guide for precedence, renderer behavior and locked mobile typography. A schema can accept arbitrary CSS keys that the component ignores.
 
-**Returns:** Markdown text. Always meaningful even without AUTHORING.md — the fallback includes section types, slot definitions, confidence scores, mobile font lock note, and authoring instructions.
+### `create_newsletter_markdown`
 
-**Example fallback return (abbreviated):**
+Pass `name` and optionally an ordered `sections` array and `edits`. The result includes the Markdown, its SHA-256 and the section count. The generator uses the template's current schema and example values. Replace placeholders and verify destinations before building. Use `save: true` with `output_md_path` to create a new file in an existing directory. Existing files are protected.
 
-```markdown
-# new-yorker-sample — authoring guide (fallback)
+### `read_newsletter_markdown`
 
-> AUTHORING.md has not been generated for this template yet (Phase A pending).
-> This is a minimal summary derived from the schema and decompilation report.
+Pass `content_md_path` to get the source and its `sha256`. For managed issues use the Backoffice Markdown master. Keep a single authoritative draft.
 
-## Section types
+### `edit_newsletter_markdown`
 
-### `article_card_pair` — Article Card Pair
+Pass `content_md_path` and ordered `edits`. Paths are arrays of field names and zero-based indexes. Use `set` for a field and `insert` for a new list entry. Supply `value` for both. Set an absent enclosing style object first. Use `remove` for an existing path. For `copy` and `move`, supply the source in `from` and the destination list index in `path`. For example, moving the first of three sections to the end uses index 2 after removal.
 
-Slots: `left_section_label`, `left_image_href`, `left_image_src`, ...
+Preview a Dense Discovery theme and link change on a single-column section.
 
-Confidence: 97%
-...
-
-## Mobile font lock
-Bumps body type larger on screens ≤ 599px.
-
-## How to author
-1. Copy the source-rebuilt skeleton: content/new-yorker-sample-source.md
-2. Edit the sections: array...
+```json
+{
+  "content_md_path": "content/issue.md",
+  "edits": [
+    {"op": "set", "path": ["themeColors", "linkAccent"], "value": "#ff9933"},
+    {"op": "set", "path": ["sections", 0, "linkStyles", "color"], "value": "#333333"}
+  ]
+}
 ```
 
----
+The preview returns the proposed Markdown. To apply it, repeat the operations with `save: true` and `expected_sha256` from the original read. A changed source fails the check. YAML formatting may normalize. Review comments and line wrapping in the preview. The Markdown body stays intact. Supply a new `output_md_path` to copy a draft, with optional edits. An unedited copy preserves the source bytes. Copying does not duplicate template code or change issue identifiers.
 
 ### `validate_newsletter_markdown`
 
-Schema-validate a newsletter Markdown file before building. Wraps `scripts/lint-template.mjs`.
-
-**Input schema:**
-
-| Param | Required | Type | Description |
-|---|---|---|---|
-| `content_md_path` | yes | string | Path to the Markdown file |
-| `template` | no | string | Template name override (otherwise read from `template:` frontmatter) |
-
-**Returns:** Lint output as a single text block. Includes both real errors and stylistic warnings.
-
-**Warnings that are usually noise:**
-
-- "Section title is empty"
-- "Section has no items array"
-
-These come from a legacy linter that assumes the dense-discovery `title+items[]` convention. Decompiler-generated templates use flat slots and produce these warnings for every section — safe to ignore. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
-
----
+Pass `content_md_path` and an optional matching `template`. The check uses the renderer's canonical schema. Success returns the stage, source fingerprint and compatibility warnings. Failures set MCP `isError` and return `success: false` with errors. Schema validation allows compact registry references such as `jobRef`. Run the canonical build to expand references and check images, links and rendered output.
 
 ### `build_newsletter`
 
@@ -231,46 +176,15 @@ Run the canonical newsletter build pipeline against a content Markdown file. **T
 
 ### `add_section`
 
-Insert a new section into an existing newsletter Markdown file. LLM-driven authoring helper — validates the type against the template palette, warns on missing/unknown slots, writes back valid YAML frontmatter.
+Pass `content_md_path`, `type`, and `item_values` containing the other section fields. Optional `position` accepts `start`, `end` (default), or the zero-based index after which to insert. An optional `template` must match the source. This existing tool writes by default. Pass `save: false` for a preview and supply `expected_sha256` to detect stale reads. Invalid positions, undeclared fields and schema errors stop the write.
 
-**Input schema:**
+### `build_campaign_email`
 
-| Param | Required | Type | Description |
-|---|---|---|---|
-| `content_md_path` | yes | string | Target markdown file |
-| `type` | yes | string | Section type (must exist in the template's palette) |
-| `item_values` | yes | object | Slot name → value map |
-| `position` | no | `"start"` \| `"end"` \| integer | Where to insert. `"end"` (default), `"start"`, or insert AFTER the section at the given 0-based index. |
-| `template` | no | string | Template override (otherwise read from frontmatter) |
+Pass `content_md_path` for a campaign declaring its template and campaign publication mode. Optional inputs are `template`, `campaign_name` and `output_dir`. The build returns paths for the HTML and link and content manifests.
 
-**Returns:**
+### `build_correspondence`
 
-```json
-{
-  "file": "content/your-issue.md",
-  "template": "new-yorker-sample",
-  "sectionType": "article_card_pair",
-  "insertedAtIndex": 4,
-  "totalSections": 5,
-  "warnings": ["missing slot \"left_image_href\" (link_url) — ..."],
-  "recommendation": "Run validate_newsletter_markdown to confirm the file is buildable."
-}
-```
-
-**Slot validation behavior:**
-
-- If the template was decompiled (classifier output available), each missing slot triggers a warning AND each unknown slot triggers a warning. Authoring proceeds either way — warnings don't block insertion.
-- For hand-built templates without a classifier output, slot validation is skipped (the slot manifest isn't known).
-
-**Common errors:**
-
-| Error | Meaning | Fix |
-|---|---|---|
-| `cannot resolve template` | No `template:` in frontmatter and no `template` arg | Pass `template` explicitly |
-| `unknown section type "X" for template "Y". Available: ...` | Type isn't in the template palette | Pick from the available list |
-| `no palette found for template "X"` | Template has neither classifier output nor section-styles.json | The template might be incomplete or non-decompiler — check with `list_templates` |
-
----
+Pass `subject` and `bodyMarkdown` or `bodyHtml` as structured inputs. Inspect the tool schema for theme, sender, signature and shared item options. It returns rendered content without dispatching email.
 
 ## Resources
 
@@ -293,7 +207,7 @@ nfl-maizzle-mail://template/<name>/<kind>
 
 ### Listing
 
-`resources/list` returns every available resource across all installed templates. On a typical setup with 14 templates, this returns 30+ entries (some templates lack a schema or section-styles, so not every kind exists for every template).
+`resources/list` returns every available resource across all installed templates.
 
 ### Reading
 
@@ -356,7 +270,7 @@ cat <<'EOF' | node scripts/mcp-server.mjs
 EOF
 ```
 
-Expected: stderr shows `[nfl-maizzle-mail MCP] ready. repo_root=..., tools=7`, then four JSON-RPC responses on stdout.
+Expected: stderr shows `[nfl-maizzle-mail MCP] ready. repo_root=..., tools=13`, then four JSON-RPC responses on stdout.
 
 ---
 

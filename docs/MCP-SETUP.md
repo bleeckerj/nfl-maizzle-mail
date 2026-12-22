@@ -16,10 +16,18 @@ This repo ships an [MCP server](https://modelcontextprotocol.io/) at `scripts/mc
 | `decompile_email` | Run a full decompilation. Long-running (1-5 min); emits `notifications/progress` updates if the client supplied a `progressToken`. |
 | `list_templates` | List installed templates with palette overview. |
 | `get_template_schema` | Return the JSON schema for a template's data shape. |
-| `get_template_authoring_guide` | Return AUTHORING.md (or a fallback summary if Phase A hasn't generated it yet). |
-| `validate_newsletter_markdown` | Schema check a content/ markdown file before building. |
-| `build_newsletter` | Run the canonical `build-newsletter.mjs` pipeline (link tracking, mobile font hardening, schema validation). |
-| `add_section` | Insert a new section into an existing content Markdown file. Validates type against the palette; warns on missing/unknown slots. Use this for LLM-driven incremental authoring ("add an article_card_pair for this URL"). |
+| `get_template_authoring_guide` | Read the template guide or schema summary. |
+| `get_template_authoring_contract` | Inspect editable fields, style controls and presets. |
+| `create_newsletter_markdown` | Preview a schema-generated starter or save a new file. |
+| `read_newsletter_markdown` | Load a draft and its source fingerprint. |
+| `edit_newsletter_markdown` | Preview, copy or save validated nested edits. |
+| `validate_newsletter_markdown` | Check the renderer's canonical schema. |
+| `build_newsletter` | Build a regular issue. |
+| `build_campaign_email` | Build a campaign and return artifact paths. |
+| `build_correspondence` | Render correspondence from structured inputs. |
+| `add_section` | Insert a section. Writes by default. |
+
+After updating dependencies, reconnect the stdio client. See the [tool reference](MCP-TOOL-REFERENCE.md) for arguments and examples. Run `node --test tests/newsletter-core/markdown-mcp.test.mjs` to exercise the registry, starter generation, edits and SDK connection.
 
 ## Resources exposed
 
@@ -27,7 +35,7 @@ Per template installed under `templates/`, the server registers these URIs (visi
 
 | URI pattern | What it returns |
 |---|---|
-| `nfl-maizzle-mail://template/<name>/authoring-guide` | `AUTHORING.md` if present, otherwise a synthesized fallback derived from the schema + decompilation report. |
+| `nfl-maizzle-mail://template/<name>/authoring-guide` | `AUTHORING.md` if present, otherwise a synthesized fallback derived from the current authoring schema. |
 | `nfl-maizzle-mail://template/<name>/section-styles` | `section-styles.json` (design tokens + mobile font lock). |
 | `nfl-maizzle-mail://template/<name>/schema` | `newsletter.schema.json` (JSON Schema for the data shape). |
 | `nfl-maizzle-mail://template/<name>/decompilation-report` | Raw decompilation report (only present for decompiler-generated templates). |

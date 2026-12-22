@@ -18,6 +18,7 @@ const sectionTypes = [
   'newsletter_masthead',
   'intro_statement',
   'ad-block',
+  'aesthetically-pleasing',
   'short-take',
   'speculative-job',
   'calendar_event',

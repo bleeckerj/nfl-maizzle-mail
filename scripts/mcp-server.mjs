@@ -37,7 +37,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const server = new Server(
   {
     name: 'nfl-maizzle-mail',
-    version: '0.2.0',
+    version: '0.3.0',
   },
   {
     capabilities: {

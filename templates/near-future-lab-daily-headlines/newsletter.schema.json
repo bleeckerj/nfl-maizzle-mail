@@ -2304,6 +2304,7 @@
                         },
                         "link": {
                           "$ref": "#/definitions/trackedLink",
+                          "x-nfl-starter-use-example": true,
                           "examples": [{ "href": "https://nearfuturelaboratory.com", "label": "Studio photograph", "category": "editorial" }]
                         },
                         "readMoreText": {

@@ -15,6 +15,7 @@
  */
 
 import fs from 'fs';
+import { isDeepStrictEqual } from 'node:util';
 import { assertSocialCardStarterSchema, requiresCompleteSocialCard } from '../lib/newsletter-core/social-card-starter.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -287,6 +288,12 @@ function assertStarterCompleteness(markdown, sourceSchema, nonNullablePaths = ne
     }
 
     const resolvedSchema = resolveGenerationSchema(propSchema, { schema, value });
+    // A complete schema example can select one of several alternative link
+    // destinations. Require that exact example and still run AJV afterward.
+    if (resolvedSchema['x-nfl-starter-use-example'] === true) {
+      if (!isDeepStrictEqual(value, resolvedSchema.examples?.[0])) missing.push(location);
+      return;
+    }
     if (Array.isArray(value)) {
       const itemSchema = resolvedSchema.items || {};
       for (const [index, item] of value.entries()) {
