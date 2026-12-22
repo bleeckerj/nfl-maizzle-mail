@@ -11,6 +11,9 @@
       "contentStyles": { "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif", "color": "#24130c", "fontSize": "19px", "lineHeight": "27px" }
     },
     "ad-block": { "name": "Interstitial ads" },
+    "short-take": { "name": "Short Take" },
+    "calendar_event": { "name": "Calendar invitation" },
+    "aesthetically-pleasing": { "name": "Closing image" },
     "feature": {
       "name": "Image with text",
       "contentStyles": { "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif", "color": "#24130c", "fontSize": "17px", "lineHeight": "24px" }

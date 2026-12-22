@@ -1,0 +1,20 @@
+<script props>
+  ({ card: props.sections[props.sectionIndex].items[0] })
+</script>
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" data-short-take-id="{{ card.shortTakeId }}" style="table-layout:fixed;border:2px solid #24130c;background:#ffffff">
+  <tbody>
+    <if condition="card.brandRail">
+      <component src="templates/dense-discovery/components/ShortTakeBrandRail.html" locals='{"shortTakeBrandRail":true,"shortTakeCardWidth":564}'></component>
+    </if>
+    <tr><td style="font-size:0;line-height:0">
+      <img src="{{ card.image }}" width="564" alt="{{ card.imageAlt }}" style="display:block;width:100%;height:auto;border:0">
+    </td></tr>
+    <tr><td style="padding:18px;color:#24130c">
+      <h2 class="solar-heading" style="margin-bottom:12px;font-size:{{ card.headlineFontSize || '24px' }};line-height:{{ card.headlineLineHeight || '30px' }}">{{ card.headline }}</h2>
+      <div class="email-short-take-body solar-copy" style="font-family:Helvetica,Arial,sans-serif;font-size:{{ card.bodyFontSize }};line-height:{{ card.bodyLineHeight }}">{{{ card.caption }}}</div>
+      <if condition="card.link">
+        <p style="margin:16px 0 0;font:700 15px/21px Helvetica,Arial,sans-serif"><a href="{{ card.link }}" style="color:#24130c;text-decoration:underline">{{ card.bottomLeft || 'Read more' }}</a></p>
+      </if>
+    </td></tr>
+  </tbody>
+</table>

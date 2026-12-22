@@ -1,8 +1,17 @@
 <each loop="section, sectionIndex in sections">
   <tr>
-    <td class="solar-pad" bgcolor="{{ section.type === 'feature' || section.type === 'ad-block' ? '#ffffff' : '#ffbd03' }}" style="padding-top:{{ sectionIndex > 0 && ['single-column','inline_cta','image'].includes(section.type) && ['single-column','inline_cta','image'].includes(sections[sectionIndex - 1].type) ? '6px' : '22px' }};padding-bottom:22px;{{ section.type === 'ad-block' && section.show_bottom_rule ? 'border-bottom:1px solid #24130c;' : '' }}">
-      <if condition="section.title">
-        <h2 class="solar-heading solar-sub" style="font-size:36px;line-height:38px;margin-bottom:16px">{{ section.title }}</h2>
+    <td class="solar-pad" data-section="{{ section.type }}" bgcolor="{{ ['feature','ad-block','short-take','aesthetically-pleasing'].includes(section.type) ? '#ffffff' : '#ffbd03' }}" style="padding-top:{{ sectionIndex > 0 && ['single-column','inline_cta','image'].includes(section.type) && ['single-column','inline_cta','image'].includes(sections[sectionIndex - 1].type) ? '6px' : '22px' }};padding-bottom:22px;{{ section.type === 'ad-block' && section.show_bottom_rule ? 'border-bottom:1px solid #24130c;' : '' }}">
+      <if condition="section.type !== 'calendar_event' && (section.title || section.section_label)">
+        <h2 class="solar-heading solar-sub" style="font-size:36px;line-height:38px;margin-bottom:16px">{{ section.title || section.section_label }}</h2>
+      </if>
+      <if condition="section.type === 'calendar_event'">
+        <component src="templates/solar/components/CalendarEvent.html" locals='{"sectionIndex":{{ sectionIndex }}}'></component>
+      </if>
+      <if condition="section.type === 'short-take'">
+        <component src="templates/solar/components/ShortTake.html" locals='{"sectionIndex":{{ sectionIndex }}}'></component>
+      </if>
+      <if condition="section.type === 'aesthetically-pleasing'">
+        <component src="templates/solar/components/ClosingImage.html" locals='{"sectionIndex":{{ sectionIndex }}}'></component>
       </if>
       <if condition="section.type === 'inline_cta'">
         <if condition="section.statement">
@@ -14,7 +23,7 @@
           </td></tr>
         </table>
       </if>
-      <if condition="section.items">
+      <if condition="['single-column','feature','image','ad-block'].includes(section.type)">
         <each loop="item in section.items">
           <if condition="loop.index > 0">
             <div style="height:24px;font-size:1px;line-height:24px">&nbsp;</div>

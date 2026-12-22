@@ -1,0 +1,19 @@
+<script props>
+  ({ closing: props.sections[props.sectionIndex] })
+</script>
+<if condition="closing.description">
+  <div class="solar-copy" style="margin-bottom:18px;font:18px/25px Helvetica,Arial,sans-serif">{{{ closing.description }}}</div>
+</if>
+<each loop="photo in closing.items">
+  <if condition="loop.index > 0"><div style="height:24px;line-height:24px;font-size:1px">&nbsp;</div></if>
+  <if condition="photo.link">
+    <a href="{{ photo.link }}" style="display:block"><img src="{{ photo.image.src }}" width="568" alt="{{ photo.image.alt }}" style="width:100%;height:auto;display:block;border:0"></a>
+  </if>
+  <if condition="!photo.link">
+    <img src="{{ photo.image.src }}" width="568" alt="{{ photo.image.alt }}" style="width:100%;height:auto;display:block;border:0">
+  </if>
+  <if condition="photo.image.caption"><p class="image-caption" style="font:14px/19px Helvetica,Arial,sans-serif;margin:10px 0 0">{{ photo.image.caption }}</p></if>
+  <if condition="photo.title"><h3 class="solar-heading" style="font-size:26px;line-height:28px;margin-top:16px">{{ photo.title }}</h3></if>
+  <if condition="photo.description"><div class="solar-copy" style="font:17px/24px Helvetica,Arial,sans-serif;margin-top:10px">{{{ photo.description }}}</div></if>
+  <if condition="photo.link && photo.readMoreText"><p style="font:700 16px/22px Helvetica,Arial,sans-serif;margin:12px 0 0"><a href="{{ photo.link }}">{{ photo.readMoreText }}</a></p></if>
+</each>

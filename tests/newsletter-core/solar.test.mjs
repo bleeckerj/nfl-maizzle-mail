@@ -10,6 +10,7 @@ import { JSDOM } from 'jsdom';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import matter from 'gray-matter';
+import { normalizeCalendarEventSections } from '../../lib/newsletter-core/calendar-events.mjs';
 import { normalizeNewsletterLinkTracking } from '../../lib/newsletter-core/link-tracking-metadata.mjs';
 
 const read = name => readFileSync(new URL('../../templates/solar/' + name, import.meta.url), 'utf8');
@@ -29,6 +30,7 @@ const text = { type: 'single-column', items: [{ description: 'One line.' }] };
 async function merge(data) {
   assert.ok(validate(data), JSON.stringify(validate.errors));
   const locals = structuredClone(data);
+  normalizeCalendarEventSections(locals, { outputName: 'solar', outputDir: 'out' });
   normalizeNewsletterLinkTracking(locals);
   return (await render(read('newsletter.html'), { maizzle: { locals, inlineCSS: true } })).html;
 }
@@ -65,9 +67,51 @@ test('Solar omits the entire online row and preserves repeated sections and trac
   assert.doesNotMatch(await merge(base), /View online|\[object Object\]/);
 });
 
+const event = { type: 'calendar_event', title: 'Evening session', startsAt: '2027-01-15T20:30:00-08:00',
+  durationMinutes: 90, timezone: 'America/Los_Angeles', url: 'https://example.com/rsvp', eventLabel: 'RSVP' };
+const closing = { type: 'aesthetically-pleasing', items: [{ image: { src: image.src, alt: image.alt, caption: 'Map' }, link: image.link }] };
+
+test('Solar calendar uses the local day, matching UTC times and separate RSVP and calendar links', async () => {
+  const data = { ...base, sections: [event] };
+  const { events } = normalizeCalendarEventSections(structuredClone(data), { outputName: 'solar', outputDir: 'out' });
+  assert.throws(() => normalizeCalendarEventSections(structuredClone({ ...base, sections: [event, { ...event }] })), /unique id/);
+  assert.match(events[0].content, /DTSTART:20270116T043000Z/);
+  assert.match(events[0].content, /DTEND:20270116T060000Z/);
+  const doc = new JSDOM(await merge(data)).window.document;
+  const url = new URL(doc.links[0].href);
+  assert.match(doc.body.textContent, /JAN 15/);
+  assert.equal(url.host, 'calendar.google.com');
+  assert.equal(url.searchParams.get('dates'), '20270116T043000Z/20270116T060000Z');
+  assert.equal(url.searchParams.get('ctz'), event.timezone);
+  assert.equal(doc.links[1].href, event.url);
+  assert.equal(doc.links[1].textContent.trim(), 'RSVP');
+  const href = 'https://example.com/event.ics';
+  for (const calendarLink of [href, { href, label: 'Calendar' }]) {
+    const custom = { ...event, calendarLink, calendarLabel: 'Save event' };
+    delete custom.url;
+    const result = new JSDOM(await merge({ ...base, sections: [custom] })).window.document;
+    assert.equal(result.links[0].href, href);
+    assert.equal(result.links[0].textContent.trim(), 'Save event');
+    assert.equal(result.links.length, 2);
+  }
+  assert.equal(validate({ ...base, sections: [{ ...event, startsAt: '2027-01-15T20:30:00' }] }), false);
+});
+
+test('Solar honors the closing image heading, label fallback and untitled image', async () => {
+  const labeled = { ...closing, section_label: 'Label' };
+  const sections = [closing, labeled, { ...labeled, title: 'Heading' }];
+  const doc = new JSDOM(await merge({ ...base, sections })).window.document;
+  assert.deepEqual([...doc.querySelectorAll('h2')].map(h => h.textContent.trim()), ['Label', 'Heading']);
+  assert.equal(doc.images.length, 3);
+  for (const img of doc.images) {
+    assert.equal(img.alt, image.alt);
+    assert.equal(img.closest('a').href, image.link);
+  }
+});
+
 test('Solar keeps shared edges, full images and a wrapping button at desktop and phone widths', async () => {
   const html = await merge({ ...base, title: 'A longer headline that wraps on a narrow screen',
-    sections: [text, feature, { ...action, primaryAction: { ...action.primaryAction, label: 'A longer label that wraps onto another line on small screens' } }] });
+    sections: [text, feature, event, closing, { ...action, primaryAction: { ...action.primaryAction, label: 'A longer label that wraps onto another line on small screens' } }] });
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage();
@@ -81,7 +125,7 @@ test('Solar keeps shared edges, full images and a wrapping button at desktop and
         const rect = selector => document.querySelector(selector).getBoundingClientRect();
         const img = rect('img');
         const left = rect('h1').left;
-        const edges = ['.solar-copy', 'img', 'a[href$="guide"]', 'a[href="[unsubscribe]"]'].map(s => rect(s).left);
+        const edges = ['.solar-copy', 'img', 'a[href$="guide"]', 'a[href="[unsubscribe]"]', '[data-section="aesthetically-pleasing"] img', '[data-section="calendar_event"] p'].map(s => rect(s).left);
         // The image sits two pixels inside the shared frame edge.
         edges[1] -= 2;
         return { edges, left, w: document.documentElement.scrollWidth, ratio: img.width / img.height,

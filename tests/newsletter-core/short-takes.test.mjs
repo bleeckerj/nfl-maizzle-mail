@@ -357,6 +357,21 @@ test('Daily Headlines ignores legacy snapshots when rendering stacked email', ()
   });
 });
 
+test('Solar keeps caption links separate from the Short Take button and respects the brand rail setting', () => {
+  withInventory([record({
+    caption: '<a href="https://example.com/inside">Source</a>',
+    url: 'https://example.com/details',
+    lockup: { brandRail: false },
+  })], ({ repoRoot }) => {
+    const newsletter = { template: 'solar', sections: [section()] };
+    hydrateShortTakeSections(newsletter, repoRoot, { logger: { log() {} } });
+    const [card] = newsletter.sections[0].items;
+    assert.ok(card.caption.includes('href="https://example.com/inside"'));
+    assert.equal(card.link.href, 'https://example.com/details');
+    assert.equal(card.brandRail, false);
+  });
+});
+
 // A new Short Take renderer must accept the same four controls in its source
 // schema, discovery metadata and runtime validation.
 test('Short Take schemas and runtime agree on individual pixel dimensions', () => {
@@ -383,6 +398,7 @@ test('Short Take schemas and runtime agree on individual pixel dimensions', () =
       addFormats(ajv);
       const check = ajv.compile(schema);
       const data = (overrides) => ({
+        ...(template === 'solar' ? { publicationMode: 'campaign', preheader: 'Short Take sizes', footer: { unsubscribeLink: '[unsubscribe]' } } : {}),
         template, title: 'Sizes', sections: [{ type: 'short-take', items: [{ shortTakeId: 'short-take-one', ...overrides }] }],
       });
       assert.ok(check(data(sizes)), template);

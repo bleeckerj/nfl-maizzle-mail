@@ -1,0 +1,21 @@
+<script props>
+  ({ eventCard: props.sections[props.sectionIndex] })
+</script>
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="table-layout:fixed;border-top:2px solid #24130c">
+  <tr>
+    <td class="solar-stack" width="32%" valign="top" style="padding-top:18px">
+      <p style="font:700 15px/21px Helvetica,Arial,sans-serif;margin:0 0 4px;text-transform:uppercase">{{ eventCard.displayWeekday }}</p>
+      <p class="solar-heading" style="font-size:32px;line-height:35px">{{ eventCard.displayDate }}</p>
+      <p style="font:700 16px/22px Helvetica,Arial,sans-serif;margin:8px 0 0">{{ eventCard.displayTime }}</p>
+    </td>
+    <td class="solar-stack" valign="top" style="padding:18px 0 0 20px">
+      <if condition="eventCard.eyebrow && eventCard.eyebrow !== 'Calendar Event'"><p style="font:700 14px/19px Helvetica,Arial,sans-serif;margin:0 0 6px">{{ eventCard.eyebrow }}</p></if>
+      <h2 class="solar-heading solar-sub" style="font-size:34px;line-height:36px">{{ eventCard.title }}</h2>
+      <if condition="eventCard.subtitle"><p style="font:700 18px/24px Helvetica,Arial,sans-serif;margin:8px 0 0">{{ eventCard.subtitle }}</p></if>
+      <if condition="eventCard.location"><p style="font:16px/22px Helvetica,Arial,sans-serif;margin:8px 0 0">{{ eventCard.location }}</p></if>
+      <if condition="eventCard.description"><p style="font:17px/24px Helvetica,Arial,sans-serif;margin:12px 0 0">{{ eventCard.description }}</p></if>
+      <p style="margin:18px 0 0"><a href="{{ eventCard.calendarLink }}" style="display:inline-block;background:#24130c;color:#ffbd03;border-radius:40px;padding:12px 18px;text-decoration:none;font:700 16px/22px Helvetica,Arial,sans-serif">{{ eventCard.calendarLabel }}</a></p>
+      <if condition="eventCard.eventLink"><p style="font:700 16px/22px Helvetica,Arial,sans-serif;margin:14px 0 0"><a href="{{ eventCard.eventLink }}">{{ eventCard.eventLabel }}</a></p></if>
+    </td>
+  </tr>
+</table>

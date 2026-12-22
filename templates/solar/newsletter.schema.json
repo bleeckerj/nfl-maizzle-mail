@@ -20,6 +20,127 @@
       "items": {
         "oneOf": [
           {
+            "type": "object",
+            "description": "One Short Take from Editorial with its optional brand rail and destination.",
+            "x-nfl-authoring": {
+              "itemFields": ["shortTakeId", "headlineFontSize", "headlineLineHeight", "bodyFontSize", "bodyLineHeight"],
+              "requiredItemFields": ["shortTakeId"]
+            },
+            "required": [
+              "type",
+              "items"
+            ],
+            "properties": {
+              "type": {
+                "const": "short-take"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "shortTakeId"
+                  ],
+                  "properties": {
+                    "shortTakeId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "examples": [
+                        "example-short-take-id"
+                      ]
+                    },
+                    "headlineFontSize": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*px$",
+                      "description": "Headline font size for this Short Take only. Omit to keep the template default.",
+                      "examples": [
+                        "26px"
+                      ],
+                      "x-nfl-starter-omit": true
+                    },
+                    "headlineLineHeight": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*px$",
+                      "description": "Headline line height for this Short Take only. Omit to keep the template default.",
+                      "examples": [
+                        "32px"
+                      ],
+                      "x-nfl-starter-omit": true
+                    },
+                    "bodyFontSize": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*px$",
+                      "description": "Body font size for this Short Take only. Omit to keep the template default.",
+                      "default": "16px",
+                      "examples": [
+                        "18px"
+                      ],
+                      "x-nfl-starter-omit": true
+                    },
+                    "bodyLineHeight": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*px$",
+                      "description": "Body line height for this Short Take only. Omit to keep the template default.",
+                      "default": "20px",
+                      "examples": [
+                        "24px"
+                      ],
+                      "x-nfl-starter-omit": true
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["type", "items"],
+            "properties": {
+              "type": { "const": "aesthetically-pleasing" },
+              "title": { "$ref": "#/definitions/heading" },
+              "section_label": { "type": "string", "x-nfl-starter-omit": true },
+              "description": { "$ref": "#/definitions/copy" },
+              "items": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["image"],
+                  "properties": {
+                    "image": { "$ref": "#/definitions/closingImage" },
+                    "title": { "$ref": "#/definitions/heading" },
+                    "description": { "$ref": "#/definitions/copy" },
+                    "link": { "$ref": "#/definitions/link" },
+                    "readMoreText": { "type": "string", "examples": ["Read more"] }
+                  },
+                  "dependencies": { "readMoreText": ["link"] }
+                }
+              }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false,
+            "required": ["type", "title", "startsAt", "timezone", "durationMinutes"],
+            "properties": {
+              "type": { "const": "calendar_event" },
+              "title": { "$ref": "#/definitions/heading" },
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "examples": ["calendar-event"] },
+              "eyebrow": { "type": "string", "examples": ["Event"] },
+              "subtitle": { "type": "string", "examples": ["Event subtitle"] },
+              "startsAt": { "type": "string", "format": "date-time", "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$", "examples": ["2027-01-15T10:00:00-08:00"] },
+              "durationMinutes": { "type": "integer", "minimum": 1, "examples": [60] },
+              "timezone": { "type": "string", "pattern": "\\S", "examples": ["America/Los_Angeles"] },
+              "location": { "type": "string", "examples": ["Online"] },
+              "description": { "$ref": "#/definitions/copy" },
+              "url": { "$ref": "#/definitions/link", "x-nfl-starter-omit": true },
+              "eventLabel": { "type": "string", "x-nfl-starter-omit": true },
+              "calendarLink": { "$ref": "#/definitions/link", "x-nfl-starter-omit": true },
+              "calendarLabel": { "type": "string", "x-nfl-starter-omit": true }
+            }
+          },
+          {
             "type": "object", "additionalProperties": false, "required": ["type", "items"],
             "properties": {
               "type": { "const": "single-column" },
@@ -123,6 +244,15 @@
           }
         }
       ]
+    },
+    "closingImage": {
+      "type": "object", "required": ["src", "alt"], "additionalProperties": false,
+      "properties": {
+        "src": { "$ref": "#/definitions/url" },
+        "alt": { "type": "string", "pattern": "\\S" },
+        "caption": { "type": "string" }
+      },
+      "examples": [{ "src": "https://fpoimg.com/1200x800?text=Image", "alt": "Replace with an image description", "caption": "Image caption" }]
     },
     "image": {
       "type": "object", "required": ["src", "alt"], "additionalProperties": false,
