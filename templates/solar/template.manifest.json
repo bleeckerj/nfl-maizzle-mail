@@ -1,0 +1,8 @@
+{
+  "template": "solar",
+  "supportedPublicationModes": ["campaign"],
+  "starterSource": "schema",
+  "supportedSections": ["single-column", "feature", "image", "inline_cta", "ad-block"],
+  "registryHydrations": ["ad-block"],
+  "footerBehavior": { "campaign": "Address and unsubscribe link. A supplied online_url enables View online in the header." }
+}

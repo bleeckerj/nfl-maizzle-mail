@@ -1,0 +1,18 @@
+<script props>
+  // Resolve by index to preserve captions and alt text containing punctuation.
+  (() => {
+    const section = props.sections[props.sectionIndex];
+    return { image: section.items[props.itemIndex].image, width: section.type === 'feature' ? 350 : 564 };
+  })()
+</script>
+<div style="border:2px solid #24130c;border-radius:6px;box-shadow:5px 6px 0 #24130c;background:#ffffff;font-size:0;line-height:0">
+  <if condition="image.link">
+    <a href="{{ image.link }}" style="display:block"><img src="{{ image.src }}" alt="{{ image.alt }}" width="{{ width }}" style="display:block;width:100%;height:auto;border:0"></a>
+  </if>
+  <if condition="!image.link">
+    <img src="{{ image.src }}" alt="{{ image.alt }}" width="{{ width }}" style="display:block;width:100%;height:auto;border:0">
+  </if>
+</div>
+<if condition="image.caption">
+  <p style="font:14px/19px Helvetica,Arial,sans-serif;margin:16px 0 0">{{ image.caption }}</p>
+</if>

@@ -1,0 +1,26 @@
+<if condition="typeof online_url !== 'undefined' && online_url">
+  <tr><td align="right" class="solar-pad" style="padding-top:12px;padding-bottom:12px;border-bottom:2px solid #24130c">
+    <a href="{{ online_url }}" data-link-label="View online" data-link-category="issue-nav" style="font:14px/20px Helvetica,Arial,sans-serif;text-decoration:underline">View online</a>
+  </td></tr>
+</if>
+<tr><td class="solar-pad" style="border-bottom:2px solid #24130c">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed">
+    <tr>
+      <td style="padding:32px 20px 32px 0">
+        <h1 class="solar-heading solar-title" style="font-size:58px;line-height:57px">{{ title }}</h1>
+      </td>
+      <td class="solar-angle" width="26%" valign="middle">
+        <!-- Separate cells keep the stripes visible in clients that omit transforms. -->
+        <table role="presentation" aria-hidden="true" width="100%" cellspacing="0" cellpadding="0" border="0" style="table-layout:fixed;transform:skewX(-22deg)">
+          <tr>
+            <td bgcolor="#ffffff" height="96" style="font-size:0;line-height:0">&nbsp;</td>
+            <td bgcolor="#ff9333" height="96" style="font-size:0;line-height:0">&nbsp;</td>
+            <td bgcolor="#f54b19" height="96" style="font-size:0;line-height:0">&nbsp;</td>
+            <td bgcolor="#ab2017" height="96" style="font-size:0;line-height:0">&nbsp;</td>
+            <td bgcolor="#24130c" height="96" style="font-size:0;line-height:0">&nbsp;</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</td></tr>

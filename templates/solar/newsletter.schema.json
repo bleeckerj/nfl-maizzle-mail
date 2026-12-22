@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Solar",
+  "type": "object",
+  "required": ["template", "publicationMode", "title", "preheader", "sections", "footer"],
+  "properties": {
+    "template": { "const": "solar" },
+    "publicationMode": { "const": "campaign" },
+    "title": { "type": "string", "pattern": "\\S", "examples": ["Email title"] },
+    "preheader": { "type": "string", "pattern": "\\S", "examples": ["Inbox preview text"] },
+    "online_url": {
+      "description": "Optional web version. Leave empty to omit the entire View online row.",
+      "anyOf": [{ "const": "" }, { "type": "null" }, { "$ref": "#/definitions/url" }],
+      "x-nfl-starter-omit": true
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "x-nfl-starter-sections": ["single-column"],
+      "items": {
+        "oneOf": [
+          {
+            "type": "object", "additionalProperties": false, "required": ["type", "items"],
+            "properties": {
+              "type": { "const": "single-column" },
+              "title": { "$ref": "#/definitions/heading" },
+              "items": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["description"],
+                  "properties": {
+                    "description": { "$ref": "#/definitions/copy" }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["type", "items"],
+            "properties": {
+              "type": { "const": "feature" },
+              "title": { "$ref": "#/definitions/heading" },
+              "items": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["image", "description"],
+                  "properties": {
+                    "image": { "$ref": "#/definitions/image" },
+                    "title": { "$ref": "#/definitions/heading" },
+                    "description": { "$ref": "#/definitions/copy" }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["type", "items"],
+            "properties": {
+              "type": { "const": "image" },
+              "title": { "$ref": "#/definitions/heading" },
+              "items": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["image"],
+                  "properties": { "image": { "$ref": "#/definitions/image" } }
+                }
+              }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["type", "primaryAction"],
+            "properties": {
+              "type": { "const": "inline_cta" },
+              "statement": { "$ref": "#/definitions/copy" },
+              "primaryAction": {
+                "type": "object", "additionalProperties": false, "required": ["label", "url"],
+                "properties": {
+                  "label": { "type": "string", "pattern": "\\S", "examples": ["Read more"] },
+                  "url": { "$ref": "#/definitions/link" }
+                }
+              }
+            }
+          },
+          {
+            "type": "object", "additionalProperties": false, "required": ["type", "items"],
+            "properties": {
+              "type": { "const": "ad-block" },
+              "title": { "$ref": "#/definitions/heading" },
+              "show_bottom_rule": { "type": "boolean", "default": false },
+              "items": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["adId"],
+                  "properties": { "adId": { "type": "string", "pattern": "\\S", "examples": ["four-design-fiction-interstitial-01"] } }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "footer": {
+      "type": "object", "required": ["unsubscribeLink"], "additionalProperties": false,
+      "properties": {
+        "address": { "type": "string", "pattern": "\\S", "default": "Near Future Laboratory, Venice Beach, California" },
+        "unsubscribeLink": { "const": "[unsubscribe]" }
+      }
+    }
+  },
+  "definitions": {
+    "heading": { "type": "string", "pattern": "\\S", "examples": ["Section heading"] },
+    "copy": { "type": "string", "pattern": "\\S", "examples": ["Write your text here."] },
+    "url": { "type": "string", "format": "uri", "pattern": "^https?://[^\\s]+$", "examples": ["https://example.com/"] },
+    "link": {
+      "oneOf": [
+        { "$ref": "#/definitions/url" },
+        {
+          "type": "object", "required": ["href"],
+          "properties": {
+            "href": { "$ref": "#/definitions/url" },
+            "label": { "type": "string", "examples": ["Link label"] },
+            "category": { "type": "string", "examples": ["software"] }
+          }
+        }
+      ]
+    },
+    "image": {
+      "type": "object", "required": ["src", "alt"], "additionalProperties": false,
+      "properties": {
+        "src": { "$ref": "#/definitions/url" },
+        "alt": { "type": "string", "pattern": "\\S" },
+        "caption": { "type": "string" },
+        "link": { "$ref": "#/definitions/link" }
+      },
+      "examples": [{ "src": "https://fpoimg.com/1200x800?text=Image", "alt": "Replace with an image description", "caption": "Image caption", "link": { "href": "https://example.com/", "label": "Image link", "category": "software" } }]
+    }
+  }
+}

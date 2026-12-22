@@ -1,0 +1,12 @@
+---
+title: "{{ title }}"
+preheader: "{{ preheader || '' }}"
+---
+
+<extends src="templates/solar/layouts/main.html">
+  <block name="template">
+    <component src="templates/solar/components/Header.html"></component>
+    <component src="templates/solar/components/Sections.html"></component>
+    <component src="templates/solar/components/Footer.html"></component>
+  </block>
+</extends>

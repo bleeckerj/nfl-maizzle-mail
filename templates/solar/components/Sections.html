@@ -1,0 +1,48 @@
+<each loop="section, sectionIndex in sections">
+  <tr>
+    <td class="solar-pad" bgcolor="{{ section.type === 'feature' || section.type === 'ad-block' ? '#ffffff' : '#ffbd03' }}" style="padding-top:{{ sectionIndex > 0 && ['single-column','inline_cta','image'].includes(section.type) && ['single-column','inline_cta','image'].includes(sections[sectionIndex - 1].type) ? '6px' : '22px' }};padding-bottom:22px;{{ section.type === 'ad-block' && section.show_bottom_rule ? 'border-bottom:1px solid #24130c;' : '' }}">
+      <if condition="section.title">
+        <h2 class="solar-heading solar-sub" style="font-size:36px;line-height:38px;margin-bottom:16px">{{ section.title }}</h2>
+      </if>
+      <if condition="section.type === 'inline_cta'">
+        <if condition="section.statement">
+          <div class="solar-copy" style="margin-bottom:14px;{{{ section.contentStylesInline }}}">{{{ section.statement }}}</div>
+        </if>
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="max-width:100%">
+          <tr><td bgcolor="#24130c" align="center" style="border-radius:40px;mso-padding-alt:14px 24px">
+            <a href="{{ section.primaryAction.url }}" style="display:inline-block;background:#24130c;border:2px solid #24130c;border-radius:40px;padding:12px 22px;color:#ffbd03;font:700 19px/24px Helvetica,Arial,sans-serif;text-decoration:none">{{ section.primaryAction.label }}</a>
+          </td></tr>
+        </table>
+      </if>
+      <if condition="section.items">
+        <each loop="item in section.items">
+          <if condition="loop.index > 0">
+            <div style="height:24px;font-size:1px;line-height:24px">&nbsp;</div>
+          </if>
+          <if condition="section.type === 'ad-block'">
+            <component src="templates/dense-discovery/components/AdCard.html" locals='{"cardSectionIndex":{{ sectionIndex }},"cardItemIndex":{{ loop.index }}}'></component>
+          </if>
+          <if condition="section.type !== 'ad-block'">
+            <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+              <tr>
+                <if condition="item.image">
+                  <td class="solar-stack" valign="top" width="{{ section.type === 'feature' ? '62%' : '100%' }}">
+                    <component src="templates/solar/components/Image.html" locals='{"sectionIndex":{{ sectionIndex }},"itemIndex":{{ loop.index }}}'></component>
+                  </td>
+                </if>
+                <if condition="item.description">
+                  <td class="solar-stack {{ item.image ? 'solar-detail' : '' }}" valign="top" style="{{ item.image ? 'padding-left:24px;' : '' }}">
+                    <if condition="item.title">
+                      <h3 class="solar-heading" style="font-size:26px;line-height:28px;margin-bottom:10px">{{ item.title }}</h3>
+                    </if>
+                    <div class="solar-copy" style="{{{ section.contentStylesInline }}}">{{{ item.description }}}</div>
+                  </td>
+                </if>
+              </tr>
+            </table>
+          </if>
+        </each>
+      </if>
+    </td>
+  </tr>
+</each>
