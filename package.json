@@ -29,7 +29,8 @@
     "gallery:build": "node scripts/template-gallery.mjs build",
     "catalog:build": "node scripts/build-newsletter-catalog.mjs",
     "test:gallery": "node --test tests/template-gallery/*.test.mjs",
-    "test:newsletter-contracts": "node --test --test-concurrency=2 tests/newsletter-core/authoring-contract.test.mjs tests/newsletter-core/template-schema-contract.test.mjs tests/newsletter-core/schema-starter-completeness.test.mjs tests/newsletter-core/daily-headlines-social-card-starter.test.mjs tests/newsletter-core/starter-placeholder-semantics.test.mjs tests/newsletter-core/inline-cta.test.mjs"
+    "test:newsletter-contracts": "node --test --test-concurrency=2 tests/newsletter-core/authoring-contract.test.mjs tests/newsletter-core/template-schema-contract.test.mjs tests/newsletter-core/schema-starter-completeness.test.mjs tests/newsletter-core/daily-headlines-social-card-starter.test.mjs tests/newsletter-core/starter-placeholder-semantics.test.mjs tests/newsletter-core/inline-cta.test.mjs && npm run test:newsletter-guides",
+    "test:newsletter-guides": "node scripts/build-newsletter-section-guides.mjs --check"
   },
   "keywords": [
     "email",

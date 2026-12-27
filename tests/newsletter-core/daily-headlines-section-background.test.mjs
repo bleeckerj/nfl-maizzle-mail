@@ -8,12 +8,23 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { parse, stringify } from 'yaml';
 import { resolveSectionBackgroundStyle } from '../../lib/newsletter-core/section-background.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const BUILD_SCRIPT = path.join(REPO_ROOT, 'scripts', 'build-newsletter.mjs');
+
+function documentedImageExample(type) {
+  const guide = readFileSync(path.join(REPO_ROOT, 'templates/near-future-lab-daily-headlines/AUTHORING.md'), 'utf8');
+  const entry = guide.split('### `' + type + '`\n')[1]?.split('\n### ')[0];
+  const example = entry?.match(/\*\*Linked image with a caption, dividers, and gradient\*\*\n\n```yaml\n([\s\S]*?)\n```/);
+  assert.ok(example, `Missing the styled ${type} example in AUTHORING.md`);
+  const { sections } = parse(example[1]);
+  assert.equal(sections[0].type, type);
+  return stringify(sections).trimEnd().split('\n').map(line => `  ${line}`);
+}
 
 test('Daily Headlines accepts W31-style gradient values in backgroundColor', () => {
   const gradient = 'radial-gradient(circle at 14% 18%, rgba(255, 116, 216, 0.18) 0, rgba(255, 116, 216, 0) 28%), linear-gradient(135deg, #edf6ff 0%, #fff3fb 100%)';
@@ -109,14 +120,8 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
         '          src: https://images.example.test/photo-' + index + '.jpg',
         '          alt: Studio photograph',
       ]),
-    // A standalone image renders identically under either section name.
-    ...['image', 'aesthetically-pleasing'].flatMap(type => [
-      `  - type: ${type}`,
-      '    items:',
-      '      - image:',
-      '          src: https://images.example.test/standalone.jpg',
-      '          alt: Standalone photograph',
-    ]),
+    // Render the actual guide examples for both names and compare their HTML.
+    ...['image', 'aesthetically-pleasing'].flatMap(documentedImageExample),
     '  - type: email_footer',
     '    address: Near Future Laboratory',
     'footer:',
@@ -156,13 +161,16 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     const photos = document.querySelectorAll('[data-section="aesthetically-pleasing"]');
     assert.deepEqual(Array.from(photos, photo =>
       Array.from(photo.querySelectorAll('h2'), heading => heading.textContent.trim())
-    ), [['Studio'], ['Park'], ['Lake'], [], [], []]);
+    ), [['Studio'], ['Park'], ['Lake'], [], ['Studio Notes'], ['Studio Notes']]);
     assert.deepEqual(Array.from(photos, (photo) => {
       const rows = [...photo.tBodies[0].rows];
       return [rows[0].cells[0].style.borderTopWidth === '1px', rows.at(-1).cells[0].style.borderBottomWidth === '1px'];
-    }), [[true, false], [false, true], [false, false], [true, true], [false, false], [false, false]]);
+    }), [[true, false], [false, true], [false, false], [true, true], [true, true], [true, true]]);
     assert.equal(photos[4].outerHTML, photos[5].outerHTML);
-    assert.equal(photos[4].querySelector('img').alt, 'Standalone photograph');
+    assert.equal(photos[4].querySelector('img').alt, 'A drafting table beside an open studio window.');
+    assert.equal(photos[4].querySelector('.image-caption').textContent.trim(), 'The studio in the afternoon.');
+    assert.equal(photos[4].querySelector('img').closest('a').href, 'https://example.com/studio');
+    assert.match(photos[4].getAttribute('style'), /linear-gradient\(135deg/);
 
 
     // Keep both callouts on the same content edges as the surrounding rules.

@@ -166,6 +166,10 @@ Some useful scripts are not exposed as package aliases.
 | `scripts/mcp-server.mjs` | Exposes repository operations through Model Context Protocol. |
 | `scripts/send-ses-test.mjs` | Sends a built HTML file through SES using configured credentials. |
 
+## Template section references
+
+The [newsletter section guide index](docs/newsletter-section-guides.md) links to both guides for every installed template. Each section entry includes its fields, placement guidelines, and multiple YAML examples.
+
 ## Dense Discovery Section Guide
 
 The Dense Discovery template has a generated section guide that shows authored Markdown frontmatter, authored element paths, and rendered HTML output for every section branch.

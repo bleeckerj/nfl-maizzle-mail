@@ -36,6 +36,8 @@ Include:
 
 The template README should state the author-owned fields, build-owned fields, supported section types, and verification command.
 
+Keep a complete section reference in both `README.md` and `AUTHORING.md`. Include three or more distinct examples for every section name and fixed payload group, and demonstrate every optional authorable field. Use separate examples for mutually exclusive inputs. Update the marked reference with `node scripts/build-newsletter-section-guides.mjs --write <template-name>` and run `npm run test:newsletter-guides` to check the entire catalog. The script refreshes only the reference and retains the existing walkthroughs.
+
 ## Canonical Build Path
 
 Use the canonical build script for real verification:
