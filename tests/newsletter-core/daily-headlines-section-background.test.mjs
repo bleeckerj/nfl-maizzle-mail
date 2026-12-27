@@ -109,6 +109,14 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
         '          src: https://images.example.test/photo-' + index + '.jpg',
         '          alt: Studio photograph',
       ]),
+    // A standalone image renders identically under either section name.
+    ...['image', 'aesthetically-pleasing'].flatMap(type => [
+      `  - type: ${type}`,
+      '    items:',
+      '      - image:',
+      '          src: https://images.example.test/standalone.jpg',
+      '          alt: Standalone photograph',
+    ]),
     '  - type: email_footer',
     '    address: Near Future Laboratory',
     'footer:',
@@ -148,11 +156,13 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     const photos = document.querySelectorAll('[data-section="aesthetically-pleasing"]');
     assert.deepEqual(Array.from(photos, photo =>
       Array.from(photo.querySelectorAll('h2'), heading => heading.textContent.trim())
-    ), [['Studio'], ['Park'], ['Lake'], []]);
+    ), [['Studio'], ['Park'], ['Lake'], [], [], []]);
     assert.deepEqual(Array.from(photos, (photo) => {
       const rows = [...photo.tBodies[0].rows];
       return [rows[0].cells[0].style.borderTopWidth === '1px', rows.at(-1).cells[0].style.borderBottomWidth === '1px'];
-    }), [[true, false], [false, true], [false, false], [true, true]]);
+    }), [[true, false], [false, true], [false, false], [true, true], [false, false], [false, false]]);
+    assert.equal(photos[4].outerHTML, photos[5].outerHTML);
+    assert.equal(photos[4].querySelector('img').alt, 'Standalone photograph');
 
 
     // Keep both callouts on the same content edges as the surrounding rules.

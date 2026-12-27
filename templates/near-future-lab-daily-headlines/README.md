@@ -2,9 +2,166 @@
 
 Use [AUTHORING.md](AUTHORING.md) for everyday newsletter editing and the [MCP coverage audit](../../docs/mcp-coverage-audit-2026-10-19.md) for current tool limitations. This README documents component behavior and maintenance details.
 
-## Closing image heading
+## Standalone image section
 
-For `aesthetically-pleasing`, use either `title: One Minute Park` or `section_label: One Minute Park` alongside `type`. A nonempty `title` takes precedence. See the [closing image example](AUTHORING.md#closing-image).
+Use `type: image` in `sections` for one or more standalone images. The existing `aesthetically-pleasing` name accepts the same fields and renders the same component.
+
+```yaml
+sections:
+  - type: image
+    items:
+      - image:
+          src: https://example.com/studio.jpg
+          alt: A drafting table beside an open studio window.
+```
+
+Each image requires a URL and descriptive alt text. For a heading, set `title` or `section_label`. A nonempty `title` takes precedence. See the [closing image example](AUTHORING.md#closing-image) for captions and dividers.
+
+## Section examples
+
+Every supported top-level `sections` type has an example below. Copy the entry you need under your issue's existing `sections:` line. Replace the example URLs and copy, and select the ad, Short Take, and job references for the issue. The `example.com` URLs are placeholders.
+
+```yaml
+sections:
+  # Banner ad and View in browser link above the masthead.
+  - type: masthead_ad_bar
+    viewOnlineLink:
+      href: https://example.com/issues/weekly
+      label: View this issue in your browser
+      category: newsletter
+    sponsorLink:
+      href: https://example.com/sponsor
+      label: Visit the sponsor
+      category: sponsor
+    ad_src_desktop: https://example.com/banner-desktop.jpg
+    ad_src_mobile: https://example.com/banner-mobile.jpg
+
+  # Publication artwork and dateline. Use the approved artwork URLs.
+  - type: newsletter_masthead
+    logoLink:
+      href: https://nearfuturelaboratory.com
+      label: Near Future Laboratory home
+      category: operations
+    logo_src: https://example.com/publication-logo.png
+    logo_alt: Near Future Laboratory
+    title_src: https://example.com/newsletter-title.png
+    title_alt: Daily Headlines
+    dateline: 'June 6, 2026, 6:00 a.m. Pacific time'
+
+  # Text-only editor's note.
+  - type: intro_statement
+    label: From the Editor
+    statement: 'This issue covers field trials and repairs for farm equipment.'
+
+  # Centered divider illustration at 45% of the available width.
+  - type: visual_dingbat
+    image_src: https://example.com/wrench-illustration.png
+    image_alt: A line drawing of an adjustable wrench.
+
+  # Standalone sponsor card populated from ad inventory.
+  - type: ad-block
+    title: Sponsor
+    items:
+      - adId: the-manual-pb-interstitial-01
+
+  # Standalone Short Take populated from its inventory entry.
+  - type: short-take
+    items:
+      - shortTakeId: handbook-of-homemade-compute
+
+  # Calendar card with an RSVP link. The build creates the calendar file.
+  - type: calendar_event
+    id: office-hours
+    title: Office Hours
+    startsAt: '2026-12-04T09:00:00-08:00'
+    durationMinutes: 90
+    timezone: America/Los_Angeles
+    location: Zoom
+    eventLabel: RSVP
+    url:
+      href: https://example.com/events/office-hours
+      label: Office Hours RSVP
+      category: events
+
+  # Job card populated from the company/role source reference.
+  - type: speculative-job
+    title: Tomorrow's Jobs Today
+    items:
+      - jobRef: fdaa/platform-counter-inference-analyst
+
+  # Article group with one linked story.
+  - type: section_article_group
+    section_label: Top News
+    articles:
+      - headline: Field trials begin for repairable irrigation controls
+        lede: The first trials are scheduled at three farms.
+        link:
+          href: https://example.com/news/irrigation-controls
+          label: Read about the field trials
+          category: editorial
+
+  # Older standalone follow-up link. For a new article group, use its more_link.
+  - type: section_more_link
+    link_label: See more news
+    link:
+      href: https://example.com/news
+      label: See more news
+      category: editorial
+
+  # Older inline ad format with direct artwork URLs.
+  - type: inline_ad_block
+    label_src: https://example.com/ad-label.png
+    ad_src_desktop: https://example.com/inline-ad-desktop.jpg
+    ad_src_mobile: https://example.com/inline-ad-mobile.jpg
+    sponsorLink:
+      href: https://example.com/sponsor
+      label: Visit the sponsor
+      category: sponsor
+
+  # Older hidden pixel row. Use only for an issue that calls for this markup.
+  - type: tracking_pixel_row
+    pixels_html: |-
+      <td><img src="https://example.com/pixel.gif" width="2" height="6" alt=""></td>
+
+  # Sharing panel. For a managed issue, use the publication registry URL.
+  - type: share_this
+    online_url: https://example.com/issues/weekly
+    email_label: Forward by email
+    online_label: Open online
+
+  # Inline callout with one tracked button.
+  - type: inline_cta
+    eyebrow: Daily Headlines
+    statement: Subscribe to receive the next issue by email.
+    primaryAction:
+      label: Subscribe
+      url:
+        href: https://example.com/subscribe
+        label: Subscribe to Daily Headlines
+        category: subscribe
+        intent: subscribe
+
+  # Image only, with the section and item headings omitted.
+  - type: image
+    items:
+      - image:
+          src: https://example.com/studio.jpg
+          alt: A drafting table beside an open studio window.
+
+  # The same standalone image section under its original name.
+  - type: aesthetically-pleasing
+    title: Today's Office
+    items:
+      - image:
+          src: https://example.com/studio.jpg
+          alt: A drafting table beside an open studio window.
+          caption: The studio in the afternoon.
+
+  # Footer with a mailing address and the standard unsubscribe label.
+  - type: email_footer
+    address: Near Future Laboratory, Venice Beach, CA
+    unsubscribe_label: Unsubscribe
+```
 
 ## Section backgrounds
 
@@ -209,6 +366,8 @@ sections:
 ```
 
 ## Section Types
+
+See [Section examples](#section-examples) for copyable YAML for every type. The notes below describe the core issue components.
 
 `newsletter_masthead`
 : Required for normal issues. Renders the publication/logo image, newsletter title image, dateline, and the build-injected `View/share online` link at the top of the email.

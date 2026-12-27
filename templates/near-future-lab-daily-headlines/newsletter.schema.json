@@ -2252,11 +2252,12 @@
               },
               {
                 "type": "object",
-                "title": "Aesthetically Pleasing",
-                "description": "An image-led section, often placed immediately before the footer.",
+                "title": "Standalone Image",
+                "description": "One or more images as a standalone section. Use image or its alias aesthetically-pleasing.",
                 "properties": {
                   "type": {
-                    "const": "aesthetically-pleasing"
+                    "enum": ["image", "aesthetically-pleasing"],
+                    "description": "Use image for a standalone image section. Both names accept the same fields."
                   },
                   "show_top_rule": {
                     "type": "boolean",

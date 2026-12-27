@@ -230,7 +230,9 @@ The legacy `indie-mag-single-column` name remains supported as an alias for `sin
 
 Daily Headlines, Dense Discovery and Brain Dead support [Short Take typography](docs/AUTHORING-A-NEWSLETTER.md#short-take-typography). Short Take body text defaults to 16px with a 20px line height on desktop and phones. Set any of `headlineFontSize`, `headlineLineHeight`, `bodyFontSize` and `bodyLineHeight` beside `shortTakeId` for this card. Use positive whole pixels such as `16px`. Leave out a field to keep its template default.
 
-For `image` and legacy `animated-image` sections, `itemTitlePlacement` selects
+In Daily Headlines, use `type: image` for a [standalone image section](templates/near-future-lab-daily-headlines/README.md#standalone-image-section). The `aesthetically-pleasing` name also works. See the [Daily Headlines section examples](templates/near-future-lab-daily-headlines/README.md#section-examples) for every accepted type.
+
+In Dense Discovery, for `image` and legacy `animated-image` sections, `itemTitlePlacement` selects
 the visible item-title treatment: `above-image`, `below-image-centered`, or
 `below-image-before-description`. The default is `below-image-before-description`.
 

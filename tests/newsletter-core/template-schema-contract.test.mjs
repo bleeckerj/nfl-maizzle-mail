@@ -19,6 +19,7 @@ const sectionTypes = [
   'intro_statement',
   'ad-block',
   'aesthetically-pleasing',
+  'image',
   'short-take',
   'speculative-job',
   'calendar_event',
@@ -49,6 +50,19 @@ test('Daily Headlines schema exposes every section variant to the skeleton gener
   assert.deepEqual(discovered, [...sectionTypes].sort());
 });
 
+test('both Daily Headlines guides show valid YAML for every top-level section type', () => {
+  const catalogs = ['README.md', 'AUTHORING.md'].map(filename => {
+    const guide = readFileSync(path.join(TEMPLATE_ROOT, filename), 'utf8');
+    const yaml = guide.match(/^## Section examples\n[\s\S]*?^```yaml\n([\s\S]*?)^```/m)?.[1];
+    assert.ok(yaml, `${filename} is missing its section examples`);
+    const { sections } = matter(`---\n${yaml}---\n`).data;
+    assert.deepEqual(sections.map(section => section.type).sort(), [...sectionTypes].sort(), filename);
+    validateNewsletter({ template: TEMPLATE, sections });
+    return sections;
+  });
+  assert.deepEqual(catalogs[0], catalogs[1]);
+});
+
 test('schema-derived Daily Headlines starter validates as Markdown frontmatter', () => {
   const output = execFileSync(
     process.execPath,
@@ -63,6 +77,7 @@ test('schema-derived Daily Headlines starter validates as Markdown frontmatter',
       'ad-block',
       'short-take',
       'section_article_group',
+      'image',
       'share_this',
       'inline_cta',
       'email_footer',
