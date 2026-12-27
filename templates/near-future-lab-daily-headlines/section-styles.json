@@ -55,7 +55,7 @@
       },
       "contentStyles": {
         "color": "#37435b",
-        "fontFamily": "Share Tech Mono, monospace",
+        "fontFamily": "Share Tech Mono, Courier New, Courier, monospace",
         "fontSize": "11px",
         "fontWeight": "300",
         "lineHeight": "13px",
@@ -73,7 +73,7 @@
         "fontSize": "13px",
         "fontWeight": "700",
         "lineHeight": "1.15",
-        "fontFamily": "Arial, sans-serif"
+        "fontFamily": "Share Tech Mono, Courier New, Courier, monospace"
       },
       "linkStyles": {
         "color": "#333",

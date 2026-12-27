@@ -10,11 +10,11 @@
         <tr><td style="padding:0 0 {{ itemIndex === section.items.length - 1 ? '0' : '12px' }};">
           <component src="templates/dense-discovery/components/AdCard.html" locals='{"cardSectionIndex":{{ adSectionIndex }},"cardItemIndex":{{ itemIndex }}}'></component>
           <if condition="item.renderMode === 'snapshot' || item.hideAdFooter">
-            <p class="signals-text" style="margin:10px 0 0;color:#253247;font:15px/22px Arial,Helvetica,sans-serif;">
+            <p data-ad-fragment class="signals-text" style="margin:10px 0 0;color:#253247;font:15px/22px Arial,Helvetica,sans-serif;">
               <a class="signals-link" href="{{ item.readMoreLink || item.link }}" style="color:#244ba8;font-weight:700;text-decoration:underline;">{{ item.title || item.imageAlt }}</a>
             </p>
             <if condition="item.renderMode === 'snapshot'">
-              <div class="signals-text" style="margin:6px 0 0;color:#253247;font:15px/22px Arial,Helvetica,sans-serif;">{{{ item.description }}}</div>
+              <div data-ad-fragment class="signals-text" style="margin:6px 0 0;color:#253247;font:15px/22px Arial,Helvetica,sans-serif;">{{{ item.description }}}</div>
             </if>
           </if>
         </td></tr>

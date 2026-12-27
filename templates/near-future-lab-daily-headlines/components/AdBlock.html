@@ -10,12 +10,12 @@
   })()
 </script>
       <if condition="adSection.backgroundStyleInline && adSection.show_top_rule !== false"><table border="0" cellpadding="0" cellspacing="0" style="width:100%" role="presentation"><tbody><tr><td height="10"></td></tr><tr><td style="border-top:1px solid #dcdcdc"></td></tr></tbody></table></if>
-      <table border="0" cellpadding="0" cellspacing="0" style="width:100%;{{{ adSection.backgroundStyleInline }}}" role="presentation" class="mob-text{{ darkModePolicy && darkModePolicy.flatten ? ' dm-surface dm-text' : '' }}"><tbody><if condition="!adSection.backgroundStyleInline && adSection.show_top_rule !== false"><tr><td height="10"></td></tr><tr><td style="border-top:1px solid #dcdcdc;padding-top:15px"></td></tr></if><if condition="adSection.show_top_rule === false"><tr><td style="padding-top:15px"></td></tr></if><if condition="adSection.backgroundStyleInline && adSection.show_top_rule !== false"><tr><td style="padding-top:15px"></td></tr></if>
+      <table border="0" cellpadding="0" cellspacing="0" style="width:100%;{{{ adSection.backgroundStyleInline }}}" role="presentation" class="daily-ad{{ darkModePolicy && darkModePolicy.flatten ? ' dm-surface dm-text' : '' }}"><tbody><if condition="!adSection.backgroundStyleInline && adSection.show_top_rule !== false"><tr><td height="10"></td></tr><tr><td style="border-top:1px solid #dcdcdc;padding-top:15px"></td></tr></if><if condition="adSection.show_top_rule === false"><tr><td style="padding-top:15px"></td></tr></if><if condition="adSection.backgroundStyleInline && adSection.show_top_rule !== false"><tr><td style="padding-top:15px"></td></tr></if>
         <if condition="adSection.title">
           <tr><td style="padding:0 0 10px;{{{ adSection.contentPaddingInline }}}"><h2 class="ad-section-title" style="font:700 17px/24px arial,sans-serif;color:#000;margin:0;padding:0">{{ adSection.title }}</h2></td></tr>
         </if>
         <if condition="adSection.description">
-          <tr><td style="padding:0 0 12px;{{{ adSection.contentPaddingInline }}}"><div style="margin:0">{{{ adSection.description }}}</div></td></tr>
+          <tr><td style="padding:0 0 12px;{{{ adSection.contentPaddingInline }}}"><div class="mob-text" style="margin:0">{{{ adSection.description }}}</div></td></tr>
         </if>
         <each loop="item in adSection.items">
           <tr><td style="{{{ adSection.contentPaddingInline }}}">
