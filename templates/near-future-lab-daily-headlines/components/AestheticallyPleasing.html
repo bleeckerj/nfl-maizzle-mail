@@ -3,6 +3,9 @@
 </script>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-section="aesthetically-pleasing" class="mob-text{{ darkModePolicy && darkModePolicy.flatten ? ' dm-surface dm-text' : '' }}" style="width:100%;{{{ section.backgroundStyleInline }}}">
   <tbody>
+    <if condition="section.show_top_rule === true">
+      <tr><td style="border-top:1px solid #dcdcdc;height:1px;line-height:1px;font-size:1px"></td></tr>
+    </if>
     <if condition="section.title || section.section_label">
       <tr><td style="padding:12px 0 13px;border-top:9px solid #000;border-bottom:1px solid #000;{{{ section.contentPaddingInline }}}"><h2 style="margin:0;font:700 17px/24px Arial,sans-serif">{{ section.title || section.section_label }}</h2></td></tr>
     </if>
@@ -19,5 +22,8 @@
         <if condition="item.link && item.readMoreText"><p style="margin:8px 0 0;font:17px/25px Georgia,serif"><a href="{{ item.link }}">{{ item.readMoreText }}</a></p></if>
       </td></tr>
     </each>
+    <if condition="section.show_bottom_rule === true">
+      <tr><td style="border-bottom:1px solid #dcdcdc;height:1px;line-height:1px;font-size:1px"></td></tr>
+    </if>
   </tbody>
 </table>

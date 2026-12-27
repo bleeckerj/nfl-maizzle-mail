@@ -94,8 +94,13 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     '  - type: share_this',
     '    statement: Share this later.',
     '    email_href: "mailto:?subject=Custom"',
-    // Render both heading spellings, their precedence, and an image without a heading.
-    ...[['title: Studio'], ['section_label: Park'], ['title: Lake', 'section_label: River'], []]
+    // Exercise both heading spellings and each combination of image dividers.
+    ...[
+      ['title: Studio', 'show_top_rule: true'],
+      ['section_label: Park', 'show_bottom_rule: true'],
+      ['title: Lake', 'section_label: River'],
+      ['show_top_rule: true', 'show_bottom_rule: true'],
+    ]
       .flatMap((fields, index) => [
         '  - type: aesthetically-pleasing',
         ...fields.map(field => '    ' + field),
@@ -144,6 +149,11 @@ test('Daily Headlines sections render a solid fallback and optional gradient wit
     assert.deepEqual(Array.from(photos, photo =>
       Array.from(photo.querySelectorAll('h2'), heading => heading.textContent.trim())
     ), [['Studio'], ['Park'], ['Lake'], []]);
+    assert.deepEqual(Array.from(photos, (photo) => {
+      const rows = [...photo.tBodies[0].rows];
+      return [rows[0].cells[0].style.borderTopWidth === '1px', rows.at(-1).cells[0].style.borderBottomWidth === '1px'];
+    }), [[true, false], [false, true], [false, false], [true, true]]);
+
 
     // Keep both callouts on the same content edges as the surrounding rules.
     for (const slot of ['share_this', 'footer_cta']) {

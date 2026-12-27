@@ -2258,6 +2258,16 @@
                   "type": {
                     "const": "aesthetically-pleasing"
                   },
+                  "show_top_rule": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Render a light horizontal rule above the image section."
+                  },
+                  "show_bottom_rule": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Render a light horizontal rule below the image section."
+                  },
                   "section_label": {
                     "type": "string",
                     "description": "Heading above the images when title is missing or empty.",

@@ -599,3 +599,5 @@ Place an `aesthetically-pleasing` section immediately before `email_footer` for 
 ```
 
 Use `items[].link` for a clickable image. Add `readMoreText` to show a separate text link to the same destination. The section and its items can each have a title and description.
+
+For an image interstitial between sections, omit the heading and caption. The optional `show_top_rule` and `show_bottom_rule` fields each default to `false`. Set either to `true` to draw a 1 px divider on the corresponding edge.
