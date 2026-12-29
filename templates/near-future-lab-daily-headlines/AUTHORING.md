@@ -4575,7 +4575,7 @@ Configure socialcard in the top-level fields shown below. The template supplies 
 | `socialCard.logoPosition.nudge.west` | Optional | number | Adds leftward movement. Default `0`. |
 | `socialCard.logoPosition.nudge.north` | Optional | number | Adds upward movement. Default `0`. |
 | `socialCard.logoPosition.nudge.south` | Optional | number | Adds downward movement; 1 reaches the lower padded edge. Default `0`. |
-| `socialCard.baseFontSizePt` | Optional | number or null | Shared point size multiplied by each line's font scale. Omit to use 33 points. Default `null`. |
+| `socialCard.baseFontSizePt` | Optional | number or null | Shared point size multiplied by each line's font scale. Omit to use 33 points. Default `33`. |
 | `socialCard.topLineFontSizePt` | Optional | number or null | Absolute point size for the top line. Overrides the shared base and scale. Default `null`. |
 | `socialCard.middleLineFontSizePt` | Optional | number or null | Absolute point size for the middle line. Overrides the shared base and scale. Default `null`. |
 | `socialCard.bottomLineFontSizePt` | Optional | number or null | Absolute point size for the bottom line. Overrides the shared base and scale. Default `null`. |
@@ -4636,7 +4636,7 @@ socialCard:
       west: 0
       north: 0
       south: 0
-  baseFontSizePt: null
+  baseFontSizePt: 33
   topLineFontSizePt: null
   middleLineFontSizePt: null
   bottomLineFontSizePt: null
@@ -4691,7 +4691,7 @@ socialCard:
       west: 0
       north: 0
       south: 0
-  baseFontSizePt: null
+  baseFontSizePt: 33
   topLineFontSizePt: null
   middleLineFontSizePt: null
   bottomLineFontSizePt: null
@@ -4746,7 +4746,7 @@ socialCard:
       west: 0
       north: 0
       south: 0
-  baseFontSizePt: null
+  baseFontSizePt: 33
   topLineFontSizePt: null
   middleLineFontSizePt: null
   bottomLineFontSizePt: null
@@ -4824,7 +4824,7 @@ socialCard:
 
 ```yaml
 socialCard:
-  baseFontSizePt: 16
+  baseFontSizePt: null
 ```
 
 **Example 10**

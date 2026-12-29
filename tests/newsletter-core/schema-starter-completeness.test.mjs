@@ -52,6 +52,7 @@ test('dense-discovery starters materialize the complete current schema', () => {
     );
   }
 
+  assert.equal(payload.socialCard.baseFontSizePt, 33);
   assert.equal(payload.socialCard.bottomLineFont, 'nfl-title-untitled');
   assert.equal(payload.socialCard.middleLineFont, 'nfl-subtitle');
   assert.equal(payload.socialCard.topLineFont, 'nfl-kicker');

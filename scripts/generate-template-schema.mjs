@@ -464,7 +464,7 @@ function applyDerivedSchemaOverrides(schema, entryAbsPath) {
       backgroundImage: {},
       logoUrl: {},
       logoPosition: socialCardLogoPositionSchema(),
-      baseFontSizePt: { type: ['number', 'null'], exclusiveMinimum: 0, default: null, description: "Shared point size multiplied by each line's font scale. Omit to use 33 points." },
+      baseFontSizePt: { type: ['number', 'null'], exclusiveMinimum: 0, default: 33, description: "Shared point size multiplied by each line's font scale. Omit to use 33 points." },
       topLineFontSizePt: { type: ['number', 'null'], exclusiveMinimum: 0, default: null, description: "Absolute point size for the top line. Overrides the shared base and scale." },
       middleLineFontSizePt: { type: ['number', 'null'], exclusiveMinimum: 0, default: null, description: "Absolute point size for the middle line. Overrides the shared base and scale." },
       bottomLineFontSizePt: { type: ['number', 'null'], exclusiveMinimum: 0, default: null, description: "Absolute point size for the bottom line. Overrides the shared base and scale." },

@@ -293,7 +293,7 @@
             "null"
           ],
           "exclusiveMinimum": 0,
-          "default": null,
+          "default": 33,
           "description": "Shared point size multiplied by each line's font scale. Omit to use 33 points."
         },
         "topLineFontSizePt": {

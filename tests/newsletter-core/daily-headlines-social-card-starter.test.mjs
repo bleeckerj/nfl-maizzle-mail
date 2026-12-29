@@ -33,6 +33,7 @@ test('CLI and contract bridge both generate a complete, schema-valid Daily Headl
   const contract = JSON.parse(execFileSync(process.execPath, ['scripts/newsletter-contract.mjs', '--template', 'near-future-lab-daily-headlines'], { cwd: root, encoding: 'utf8' }));
   for (const payload of [direct, contract.examples]) {
     checkControls(payload.socialCard, reference);
+    assert.equal(payload.socialCard.baseFontSizePt, 33);
     assert.equal(payload.socialCard.bottomLineFont, 'nfl-title-untitled');
     assert.equal(payload.socialCard.middleLineFont, 'nfl-subtitle');
     assert.equal(payload.socialCard.topLineFont, 'nfl-kicker');
