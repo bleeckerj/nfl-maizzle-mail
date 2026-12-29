@@ -287,6 +287,51 @@
           },
           "additionalProperties": false
         },
+        "baseFontSizePt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "default": null,
+          "description": "Shared point size multiplied by each line's font scale. Omit to use the preset sizes."
+        },
+        "topLineFontSizePt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "default": null,
+          "description": "Absolute point size for the top line. Overrides the shared base and scale."
+        },
+        "middleLineFontSizePt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "default": null,
+          "description": "Absolute point size for the middle line. Overrides the shared base and scale."
+        },
+        "bottomLineFontSizePt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "default": null,
+          "description": "Absolute point size for the bottom line. Overrides the shared base and scale."
+        },
+        "footerFontSizePt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "default": null,
+          "description": "Absolute point size for the footer. Overrides the shared base and scale."
+        },
         "topLineFont": {
           "type": "string",
           "default": "nfl-kicker",

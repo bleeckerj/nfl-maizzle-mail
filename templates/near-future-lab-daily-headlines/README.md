@@ -4575,6 +4575,11 @@ Configure socialcard in the top-level fields shown below. The template supplies 
 | `socialCard.logoPosition.nudge.west` | Optional | number | Adds leftward movement. Default `0`. |
 | `socialCard.logoPosition.nudge.north` | Optional | number | Adds upward movement. Default `0`. |
 | `socialCard.logoPosition.nudge.south` | Optional | number | Adds downward movement; 1 reaches the lower padded edge. Default `0`. |
+| `socialCard.baseFontSizePt` | Optional | number or null | Shared point size multiplied by each line's font scale. Omit to use the preset sizes. Default `null`. |
+| `socialCard.topLineFontSizePt` | Optional | number or null | Absolute point size for the top line. Overrides the shared base and scale. Default `null`. |
+| `socialCard.middleLineFontSizePt` | Optional | number or null | Absolute point size for the middle line. Overrides the shared base and scale. Default `null`. |
+| `socialCard.bottomLineFontSizePt` | Optional | number or null | Absolute point size for the bottom line. Overrides the shared base and scale. Default `null`. |
+| `socialCard.footerFontSizePt` | Optional | number or null | Absolute point size for the footer. Overrides the shared base and scale. Default `null`. |
 | `socialCard.topLineFont` | Optional | string | Font registry key for topLine. Takes precedence over kickerFont. Default `"nfl-kicker"`. |
 | `socialCard.topLineFontScale` | Optional | number or string | Multiplier for the preset font size of topLine. Takes precedence over kickerFontScale. Default `1`. Pattern `^(normal\|[0-9]+(?:\.[0-9]+)?%?)$`. |
 | `socialCard.middleLineFont` | Optional | string | Font registry key for middleLine. Takes precedence over subtitleFont. Default `"nfl-subtitle"`. |
@@ -4631,6 +4636,11 @@ socialCard:
       west: 0
       north: 0
       south: 0
+  baseFontSizePt: null
+  topLineFontSizePt: null
+  middleLineFontSizePt: null
+  bottomLineFontSizePt: null
+  footerFontSizePt: null
   topLineFont: nfl-kicker
   topLineFontScale: 1
   middleLineFont: nfl-subtitle
@@ -4681,6 +4691,11 @@ socialCard:
       west: 0
       north: 0
       south: 0
+  baseFontSizePt: null
+  topLineFontSizePt: null
+  middleLineFontSizePt: null
+  bottomLineFontSizePt: null
+  footerFontSizePt: null
   topLineFont: nfl-kicker
   topLineFontScale: 1
   middleLineFont: nfl-subtitle
@@ -4731,6 +4746,11 @@ socialCard:
       west: 0
       north: 0
       south: 0
+  baseFontSizePt: null
+  topLineFontSizePt: null
+  middleLineFontSizePt: null
+  bottomLineFontSizePt: null
+  footerFontSizePt: null
   topLineFont: nfl-kicker
   topLineFontScale: 1
   middleLineFont: nfl-subtitle
@@ -4804,103 +4824,98 @@ socialCard:
 
 ```yaml
 socialCard:
-  topLineFontScale: "16"
+  baseFontSizePt: 16
 ```
 
 **Example 10**
 
 ```yaml
 socialCard:
-  middleLineFontScale: "16"
+  topLineFontSizePt: 16
 ```
 
 **Example 11**
 
 ```yaml
 socialCard:
-  bottomLineFontScale: "16"
+  middleLineFontSizePt: 16
 ```
 
 **Example 12**
 
 ```yaml
 socialCard:
-  footer: null
+  bottomLineFontSizePt: 16
 ```
 
 **Example 13**
 
 ```yaml
 socialCard:
-  footerFont: Field Notes
+  footerFontSizePt: 16
 ```
 
 **Example 14**
 
 ```yaml
 socialCard:
-  footerFontScale: "16"
+  topLineFontScale: "16"
 ```
 
 **Example 15**
 
 ```yaml
 socialCard:
-  textColor: null
+  middleLineFontScale: "16"
 ```
 
 **Example 16**
 
 ```yaml
 socialCard:
-  mutedTextColor: null
+  bottomLineFontScale: "16"
 ```
 
 **Example 17**
 
 ```yaml
 socialCard:
-  kickerColor: null
+  footer: null
 ```
 
 **Example 18**
 
 ```yaml
 socialCard:
-  animation:
-    mode: Field Notes
+  footerFont: Field Notes
 ```
 
 **Example 19**
 
 ```yaml
 socialCard:
-  animation:
-    mode: Studio Notes
+  footerFontScale: "16"
 ```
 
 **Example 20**
 
 ```yaml
 socialCard:
-  animation:
-    mode: 2026-06-12
+  textColor: null
 ```
 
 **Example 21**
 
 ```yaml
 socialCard:
-  animation:
-    mode: "#ffffff"
+  mutedTextColor: null
 ```
 
 **Example 22**
 
 ```yaml
 socialCard:
-  animation:
-    mode: 16px
+  kickerColor: null
 ```
 
 **Example 23**
@@ -4908,7 +4923,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    mode: "16"
+    mode: Field Notes
 ```
 
 **Example 24**
@@ -4916,7 +4931,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    mode: "1"
+    mode: Studio Notes
 ```
 
 **Example 25**
@@ -4924,7 +4939,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    mode: full
+    mode: 2026-06-12
 ```
 
 **Example 26**
@@ -4932,7 +4947,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    mode: public
+    mode: "#ffffff"
 ```
 
 **Example 27**
@@ -4940,7 +4955,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    animeModule: null
+    mode: 16px
 ```
 
 **Example 28**
@@ -4948,10 +4963,50 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    duration: 2400
+    mode: "16"
 ```
 
 **Example 29**
+
+```yaml
+socialCard:
+  animation:
+    mode: "1"
+```
+
+**Example 30**
+
+```yaml
+socialCard:
+  animation:
+    mode: full
+```
+
+**Example 31**
+
+```yaml
+socialCard:
+  animation:
+    mode: public
+```
+
+**Example 32**
+
+```yaml
+socialCard:
+  animation:
+    animeModule: null
+```
+
+**Example 33**
+
+```yaml
+socialCard:
+  animation:
+    duration: 2400
+```
+
+**Example 34**
 
 ```yaml
 socialCard:
