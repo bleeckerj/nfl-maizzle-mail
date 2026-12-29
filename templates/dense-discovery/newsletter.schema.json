@@ -10059,6 +10059,37 @@
           },
           "additionalProperties": false
         },
+        "textNudge": {
+          "type": "object",
+          "description": "Translate the top, middle, and bottom lines in output pixels. Opposing directions subtract. The logo and footer stay in place.",
+          "properties": {
+            "north": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0,
+              "description": "Output pixels up."
+            },
+            "south": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0,
+              "description": "Output pixels down."
+            },
+            "east": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0,
+              "description": "Output pixels right."
+            },
+            "west": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0,
+              "description": "Output pixels left."
+            }
+          },
+          "additionalProperties": false
+        },
         "baseFontSizePt": {
           "type": [
             "number",

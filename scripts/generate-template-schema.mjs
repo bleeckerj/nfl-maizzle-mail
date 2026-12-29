@@ -464,6 +464,17 @@ function applyDerivedSchemaOverrides(schema, entryAbsPath) {
       backgroundImage: {},
       logoUrl: {},
       logoPosition: socialCardLogoPositionSchema(),
+      textNudge: {
+        type: 'object',
+        description: 'Translate the top, middle, and bottom lines in output pixels. Opposing directions subtract. The logo and footer stay in place.',
+        properties: {
+          north: { type: 'number', minimum: 0, default: 0, description: 'Output pixels up.' },
+          south: { type: 'number', minimum: 0, default: 0, description: 'Output pixels down.' },
+          east: { type: 'number', minimum: 0, default: 0, description: 'Output pixels right.' },
+          west: { type: 'number', minimum: 0, default: 0, description: 'Output pixels left.' },
+        },
+        additionalProperties: false,
+      },
       baseFontSizePt: { type: ['number', 'null'], exclusiveMinimum: 0, default: 33, description: "Shared point size multiplied by each line's font scale. Omit to use 33 points." },
       topLineFontSizePt: { type: ['number', 'null'], exclusiveMinimum: 0, default: null, description: "Absolute point size for the top line. Overrides the shared base and scale." },
       middleLineFontSizePt: { type: ['number', 'null'], exclusiveMinimum: 0, default: null, description: "Absolute point size for the middle line. Overrides the shared base and scale." },

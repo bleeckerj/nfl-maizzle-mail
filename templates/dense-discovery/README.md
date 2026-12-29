@@ -19310,6 +19310,11 @@ Configure socialcard in the top-level fields shown below. The template supplies 
 | `socialCard.logoPosition.nudge.west` | Optional | number | Adds leftward movement. Default `0`. |
 | `socialCard.logoPosition.nudge.north` | Optional | number | Adds upward movement. Default `0`. |
 | `socialCard.logoPosition.nudge.south` | Optional | number | Adds downward movement; 1 reaches the lower padded edge. Default `0`. |
+| `socialCard.textNudge` | Optional | object | Translate the top, middle, and bottom lines in output pixels. Opposing directions subtract. The logo and footer stay in place. |
+| `socialCard.textNudge.north` | Optional | number | Output pixels up. Default `0`. Range 0–open. |
+| `socialCard.textNudge.south` | Optional | number | Output pixels down. Default `0`. Range 0–open. |
+| `socialCard.textNudge.east` | Optional | number | Output pixels right. Default `0`. Range 0–open. |
+| `socialCard.textNudge.west` | Optional | number | Output pixels left. Default `0`. Range 0–open. |
 | `socialCard.baseFontSizePt` | Optional | number or null | Shared point size multiplied by each line's font scale. Omit to use 33 points. Default `33`. |
 | `socialCard.topLineFontSizePt` | Optional | number or null | Absolute point size for the top line. Overrides the shared base and scale. Default `null`. |
 | `socialCard.middleLineFontSizePt` | Optional | number or null | Absolute point size for the middle line. Overrides the shared base and scale. Default `null`. |
@@ -19370,6 +19375,11 @@ socialCard:
       west: 0
       north: 0
       south: 0
+  textNudge:
+    north: 0
+    south: 0
+    east: 0
+    west: 0
   baseFontSizePt: 33
   topLineFontSizePt: null
   middleLineFontSizePt: null
@@ -19425,6 +19435,11 @@ socialCard:
       west: 0
       north: 0
       south: 0
+  textNudge:
+    north: 0
+    south: 0
+    east: 0
+    west: 0
   baseFontSizePt: 33
   topLineFontSizePt: null
   middleLineFontSizePt: null
@@ -19480,6 +19495,11 @@ socialCard:
       west: 0
       north: 0
       south: 0
+  textNudge:
+    north: 0
+    south: 0
+    east: 0
+    west: 0
   baseFontSizePt: 33
   topLineFontSizePt: null
   middleLineFontSizePt: null
