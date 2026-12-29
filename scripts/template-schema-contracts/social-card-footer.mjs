@@ -21,7 +21,7 @@ export function socialCardFooterProperties() {
     footerFontScale: {
       type: 'number',
       default: 1,
-      description: 'Multiplier for the preset footer font size. Applies when footer text is present, authored through footer or footerCopy.',
+      description: 'Multiplier for the shared base font size. Applies when footer text is present, authored through footer or footerCopy.',
     },
   };
 }

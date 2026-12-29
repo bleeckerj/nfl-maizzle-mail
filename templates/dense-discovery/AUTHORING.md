@@ -19306,17 +19306,17 @@ Configure socialcard in the top-level fields shown below. The template supplies 
 | `socialCard.logoPosition.nudge.west` | Optional | number | Adds leftward movement. Default `0`. |
 | `socialCard.logoPosition.nudge.north` | Optional | number | Adds upward movement. Default `0`. |
 | `socialCard.logoPosition.nudge.south` | Optional | number | Adds downward movement; 1 reaches the lower padded edge. Default `0`. |
-| `socialCard.baseFontSizePt` | Optional | number or null | Shared point size multiplied by each line's font scale. Omit to use the preset sizes. Default `null`. |
+| `socialCard.baseFontSizePt` | Optional | number or null | Shared point size multiplied by each line's font scale. Omit to use 33 points. Default `null`. |
 | `socialCard.topLineFontSizePt` | Optional | number or null | Absolute point size for the top line. Overrides the shared base and scale. Default `null`. |
 | `socialCard.middleLineFontSizePt` | Optional | number or null | Absolute point size for the middle line. Overrides the shared base and scale. Default `null`. |
 | `socialCard.bottomLineFontSizePt` | Optional | number or null | Absolute point size for the bottom line. Overrides the shared base and scale. Default `null`. |
 | `socialCard.footerFontSizePt` | Optional | number or null | Absolute point size for the footer. Overrides the shared base and scale. Default `null`. |
 | `socialCard.topLineFont` | Optional | string | Font registry key for topLine. Takes precedence over kickerFont. Default `"nfl-kicker"`. |
-| `socialCard.topLineFontScale` | Optional | number | Multiplier for the preset font size of topLine. Takes precedence over kickerFontScale. Default `1`. |
+| `socialCard.topLineFontScale` | Optional | number | Multiplier for the shared base font size of topLine. Takes precedence over kickerFontScale. Default `1`. |
 | `socialCard.middleLineFont` | Optional | string | Font registry key for middleLine. Takes precedence over subtitleFont. Default `"nfl-subtitle"`. |
-| `socialCard.middleLineFontScale` | Optional | number | Multiplier for the preset font size of middleLine. Takes precedence over subtitleFontScale. Default `0.9`. |
+| `socialCard.middleLineFontScale` | Optional | number | Multiplier for the shared base font size of middleLine. Takes precedence over subtitleFontScale. Default `0.9`. |
 | `socialCard.bottomLineFont` | Optional | string | Font registry key for bottomLine. Takes precedence over titleFont. Default `"nfl-title-untitled"`. |
-| `socialCard.bottomLineFontScale` | Optional | number | Multiplier for the preset font size of bottomLine. Takes precedence over titleFontScale. Default `0.7`. |
+| `socialCard.bottomLineFontScale` | Optional | number | Multiplier for the shared base font size of bottomLine. Takes precedence over titleFontScale. Default `0.7`. |
 | `socialCard.kickerFont` | Legacy | string | Compatibility name for topLineFont. |
 | `socialCard.kickerFontScale` | Legacy | number | Compatibility name for topLineFontScale. |
 | `socialCard.subtitleFont` | Legacy | string | Compatibility name for middleLineFont. |
@@ -19326,7 +19326,7 @@ Configure socialcard in the top-level fields shown below. The template supplies 
 | `socialCard.footer` | Optional | string or null | Optional social-card footer text, separate from the email footer. HTML is converted to plain text. Omitted, empty, or null values hide the footer. An explicitly supplied footer takes precedence over footerCopy. Default `""`. |
 | `socialCard.footerCopy` | Legacy | string or null | Compatibility name for socialCard.footer. Existing sources remain supported; an explicitly supplied footer takes precedence, including empty or null values. Default `""`. |
 | `socialCard.footerFont` | Optional | string or null | Font registry key for social-card footer copy. Omitted, empty, or null values inherit the resolved subtitle font. Default `null`. |
-| `socialCard.footerFontScale` | Optional | number | Multiplier for the preset footer font size. Applies when footer text is present, authored through footer or footerCopy. Default `1`. |
+| `socialCard.footerFontScale` | Optional | number | Multiplier for the shared base font size. Applies when footer text is present, authored through footer or footerCopy. Default `1`. |
 | `socialCard.backgroundOpacity` | Optional | number | — |
 | `socialCard.backgroundHueRotate` | Optional | number | — |
 | `socialCard.backgroundSaturation` | Optional | number | — |

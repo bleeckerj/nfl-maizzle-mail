@@ -10066,7 +10066,7 @@
           ],
           "exclusiveMinimum": 0,
           "default": null,
-          "description": "Shared point size multiplied by each line's font scale. Omit to use the preset sizes."
+          "description": "Shared point size multiplied by each line's font scale. Omit to use 33 points."
         },
         "topLineFontSizePt": {
           "type": [
@@ -10112,7 +10112,7 @@
         "topLineFontScale": {
           "type": "number",
           "default": 1,
-          "description": "Multiplier for the preset font size of topLine. Takes precedence over kickerFontScale."
+          "description": "Multiplier for the shared base font size of topLine. Takes precedence over kickerFontScale."
         },
         "middleLineFont": {
           "type": "string",
@@ -10122,7 +10122,7 @@
         "middleLineFontScale": {
           "type": "number",
           "default": 0.9,
-          "description": "Multiplier for the preset font size of middleLine. Takes precedence over subtitleFontScale."
+          "description": "Multiplier for the shared base font size of middleLine. Takes precedence over subtitleFontScale."
         },
         "bottomLineFont": {
           "type": "string",
@@ -10132,7 +10132,7 @@
         "bottomLineFontScale": {
           "type": "number",
           "default": 0.7,
-          "description": "Multiplier for the preset font size of bottomLine. Takes precedence over titleFontScale."
+          "description": "Multiplier for the shared base font size of bottomLine. Takes precedence over titleFontScale."
         },
         "kickerFont": {
           "type": "string",
@@ -10192,7 +10192,7 @@
         "footerFontScale": {
           "type": "number",
           "default": 1,
-          "description": "Multiplier for the preset footer font size. Applies when footer text is present, authored through footer or footerCopy."
+          "description": "Multiplier for the shared base font size. Applies when footer text is present, authored through footer or footerCopy."
         },
         "backgroundOpacity": {
           "type": "number",
