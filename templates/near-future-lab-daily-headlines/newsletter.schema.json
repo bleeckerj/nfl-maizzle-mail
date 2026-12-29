@@ -292,28 +292,28 @@
           "description": "Translate the top, middle, and bottom lines in output pixels. Opposing directions subtract. The logo and footer stay in place.",
           "properties": {
             "north": {
-              "type": "number",
+              "type": ["number", "null"],
               "minimum": 0,
-              "default": 0,
-              "description": "Output pixels up."
+              "default": null,
+              "description": "Output pixels up, or null for no movement."
             },
             "south": {
-              "type": "number",
+              "type": ["number", "null"],
               "minimum": 0,
-              "default": 0,
-              "description": "Output pixels down."
+              "default": null,
+              "description": "Output pixels down, or null for no movement."
             },
             "east": {
-              "type": "number",
+              "type": ["number", "null"],
               "minimum": 0,
-              "default": 0,
-              "description": "Output pixels right."
+              "default": null,
+              "description": "Output pixels right, or null for no movement."
             },
             "west": {
-              "type": "number",
+              "type": ["number", "null"],
               "minimum": 0,
-              "default": 0,
-              "description": "Output pixels left."
+              "default": null,
+              "description": "Output pixels left, or null for no movement."
             }
           },
           "additionalProperties": false

@@ -19307,10 +19307,10 @@ Configure socialcard in the top-level fields shown below. The template supplies 
 | `socialCard.logoPosition.nudge.north` | Optional | number | Adds upward movement. Default `0`. |
 | `socialCard.logoPosition.nudge.south` | Optional | number | Adds downward movement; 1 reaches the lower padded edge. Default `0`. |
 | `socialCard.textNudge` | Optional | object | Translate the top, middle, and bottom lines in output pixels. Opposing directions subtract. The logo and footer stay in place. |
-| `socialCard.textNudge.north` | Optional | number | Output pixels up. Default `0`. Range 0–open. |
-| `socialCard.textNudge.south` | Optional | number | Output pixels down. Default `0`. Range 0–open. |
-| `socialCard.textNudge.east` | Optional | number | Output pixels right. Default `0`. Range 0–open. |
-| `socialCard.textNudge.west` | Optional | number | Output pixels left. Default `0`. Range 0–open. |
+| `socialCard.textNudge.north` | Optional | number or null | Output pixels up, or null for no movement. Default `null`. Range 0–open. |
+| `socialCard.textNudge.south` | Optional | number or null | Output pixels down, or null for no movement. Default `null`. Range 0–open. |
+| `socialCard.textNudge.east` | Optional | number or null | Output pixels right, or null for no movement. Default `null`. Range 0–open. |
+| `socialCard.textNudge.west` | Optional | number or null | Output pixels left, or null for no movement. Default `null`. Range 0–open. |
 | `socialCard.baseFontSizePt` | Optional | number or null | Shared point size multiplied by each line's font scale. Omit to use 33 points. Default `33`. |
 | `socialCard.topLineFontSizePt` | Optional | number or null | Absolute point size for the top line. Overrides the shared base and scale. Default `null`. |
 | `socialCard.middleLineFontSizePt` | Optional | number or null | Absolute point size for the middle line. Overrides the shared base and scale. Default `null`. |
@@ -19372,10 +19372,10 @@ socialCard:
       north: 0
       south: 0
   textNudge:
-    north: 0
-    south: 0
-    east: 0
-    west: 0
+    north: null
+    south: null
+    east: null
+    west: null
   baseFontSizePt: 33
   topLineFontSizePt: null
   middleLineFontSizePt: null
@@ -19432,10 +19432,10 @@ socialCard:
       north: 0
       south: 0
   textNudge:
-    north: 0
-    south: 0
-    east: 0
-    west: 0
+    north: null
+    south: null
+    east: null
+    west: null
   baseFontSizePt: 33
   topLineFontSizePt: null
   middleLineFontSizePt: null
@@ -19492,10 +19492,10 @@ socialCard:
       north: 0
       south: 0
   textNudge:
-    north: 0
-    south: 0
-    east: 0
-    west: 0
+    north: null
+    south: null
+    east: null
+    west: null
   baseFontSizePt: 33
   topLineFontSizePt: null
   middleLineFontSizePt: null
@@ -19565,102 +19565,102 @@ socialCard:
 
 ```yaml
 socialCard:
-  baseFontSizePt: null
+  textNudge:
+    north: 16
 ```
 
 **Example 9**
 
 ```yaml
 socialCard:
-  topLineFontSizePt: 16
+  textNudge:
+    south: 16
 ```
 
 **Example 10**
 
 ```yaml
 socialCard:
-  middleLineFontSizePt: 16
+  textNudge:
+    east: 16
 ```
 
 **Example 11**
 
 ```yaml
 socialCard:
-  bottomLineFontSizePt: 16
+  textNudge:
+    west: 16
 ```
 
 **Example 12**
 
 ```yaml
 socialCard:
-  footerFontSizePt: 16
+  baseFontSizePt: null
 ```
 
 **Example 13**
 
 ```yaml
 socialCard:
-  footer: null
+  topLineFontSizePt: 16
 ```
 
 **Example 14**
 
 ```yaml
 socialCard:
-  footerFont: Field Notes
+  middleLineFontSizePt: 16
 ```
 
 **Example 15**
 
 ```yaml
 socialCard:
-  textColor: null
+  bottomLineFontSizePt: 16
 ```
 
 **Example 16**
 
 ```yaml
 socialCard:
-  mutedTextColor: null
+  footerFontSizePt: 16
 ```
 
 **Example 17**
 
 ```yaml
 socialCard:
-  kickerColor: null
+  footer: null
 ```
 
 **Example 18**
 
 ```yaml
 socialCard:
-  animation:
-    mode: Field Notes
+  footerFont: Field Notes
 ```
 
 **Example 19**
 
 ```yaml
 socialCard:
-  animation:
-    mode: Studio Notes
+  textColor: null
 ```
 
 **Example 20**
 
 ```yaml
 socialCard:
-  animation:
-    mode: 2026-06-12
+  mutedTextColor: null
 ```
 
 **Example 21**
 
 ```yaml
 socialCard:
-  animation:
-    mode: "#ffffff"
+  kickerColor: null
 ```
 
 **Example 22**
@@ -19668,7 +19668,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    mode: 16px
+    mode: Field Notes
 ```
 
 **Example 23**
@@ -19676,7 +19676,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    mode: "16"
+    mode: Studio Notes
 ```
 
 **Example 24**
@@ -19684,7 +19684,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    mode: "1"
+    mode: 2026-06-12
 ```
 
 **Example 25**
@@ -19692,7 +19692,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    mode: full
+    mode: "#ffffff"
 ```
 
 **Example 26**
@@ -19700,7 +19700,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    mode: public
+    mode: 16px
 ```
 
 **Example 27**
@@ -19708,7 +19708,7 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    animeModule: null
+    mode: "16"
 ```
 
 **Example 28**
@@ -19716,10 +19716,42 @@ socialCard:
 ```yaml
 socialCard:
   animation:
-    duration: 2400
+    mode: "1"
 ```
 
 **Example 29**
+
+```yaml
+socialCard:
+  animation:
+    mode: full
+```
+
+**Example 30**
+
+```yaml
+socialCard:
+  animation:
+    mode: public
+```
+
+**Example 31**
+
+```yaml
+socialCard:
+  animation:
+    animeModule: null
+```
+
+**Example 32**
+
+```yaml
+socialCard:
+  animation:
+    duration: 2400
+```
+
+**Example 33**
 
 ```yaml
 socialCard:
